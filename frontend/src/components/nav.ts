@@ -26,3 +26,6 @@ export const APP_STORE_URL = "https://apps.apple.com/jp/app/mothership-remote/id
 
 // Homebrew の公式サイト（セットアップ動画「声で書く準備」の下と、ヘルプに出す）。日本語と英語で URL がちがう
 export const HOMEBREW_URL = { ja: "https://brew.sh/ja/", en: "https://brew.sh" } as const;
+
+// Mac 版（同じアプリ・ユニバーサル購入）。Mac App Store のページを開く
+export const MAC_APP_STORE_URL = "https://apps.apple.com/jp/app/mothership-remote/id6837504217?platform=mac";
