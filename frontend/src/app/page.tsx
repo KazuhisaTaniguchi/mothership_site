@@ -630,7 +630,7 @@ export default async function Home() {
               <p className="voice-said"><span>「テストが通ったら、</span><span>プルリクエストを</span><span>作ってください。」</span></p>
               <div className="voice-arrow">↓</div>
               <p className="voice-typed"><span className="vt-start"><span className="caret"></span></span><span className="vt-text">テストが通ったら、プルリクエストを作ってください。</span><span className="vt-end"><span className="caret"></span></span><span className="vt-sent">⏎ Enterで送信</span></p>
-              <div className="voice-buttons"><span className="vb vb-mic">🎤</span><span className="vb">⌫</span><span className="vb vb-enter">⏎</span><span className="vb">⇥</span><span className="vb"><small>コピー</small></span><span className="vb"><small>ペースト</small></span></div>
+              <div className="voice-buttons"><span className="voice-grip">≡</span><span className="vb vb-mic">🎤</span><span className="vb">⌫</span><span className="vb vb-enter">⏎</span><span className="vb">⇥</span><span className="vb"><small>コピー</small></span><span className="vb"><small>ペースト</small></span></div>
               <p className="voice-phase"><span><b>1</b>押す</span><span><b>2</b>話す</span><span><b>3</b>離すと、Macに文字が入る</span><span><b>4</b>Enterで送る。キーボードは出しません</span></p>
             </div>
             <p className="voice-visual-note">イメージ図です</p>
