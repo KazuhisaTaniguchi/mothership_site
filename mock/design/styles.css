@@ -1022,8 +1022,12 @@
 .voice-typed { background: var(--surface); color: var(--ink); text-align: left; border-radius: 14px; padding: 16px 18px; font-size: var(--text-body-sm); line-height: 1.7; }
 .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--blue); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.voice-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
-.vb { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .14); font-size: 19px; }
+.voice-buttons { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; }
+/* 右にもつまみと同じ幅を取り、ボタンの中心位置を保つ。 */
+.voice-grip, .voice-buttons::after { flex: 0 0 14px; }
+.voice-grip { color: var(--on-dark-4); font-size: 14px; font-weight: 400; }
+.voice-buttons::after { content: ""; }
+.vb { display: grid; place-items: center; width: 48px; min-width: 0; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .14); font-size: 19px; }
 .vb small { font-size: 9.5px; font-weight: var(--weight-bold); }
 .vb-mic { background: var(--rec); box-shadow: 0 0 0 7px rgba(var(--rec-rgb), .25); }
 .voice-visual-note { margin-top: 12px; font-size: var(--text-caption); color: var(--on-dark-4); }
@@ -1604,8 +1608,8 @@
   .forms-grid { grid-template-columns: 1fr; }
   .scene-list li { padding-left: 44px; }
   .fit-diagram { padding: 24px 12px; gap: 8px; }
-  .voice-buttons { gap: 6px; }
-  .vb { width: 40px; height: 40px; font-size: 16px; }
+  .voice-buttons { gap: 6px; margin-inline: -16px; }
+  .vb { width: 40px; font-size: 16px; }
   .vb small { font-size: 8.5px; }
 }
 
