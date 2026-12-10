@@ -57,7 +57,7 @@ const STRUCTURED_DATA = [
         "name": "閉じた画面でも使えますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "はい。閉じた画面（カバー画面）では、Macの画面と小さなトラックパッドで、進み具合を確かめられます。Galaxyの設定で、閉じてもアプリを続けて使えるようにしておきます。"
+          "text": "はい。カバー画面いっぱいにMacの画面が映ります。次のAndroid版では、画面を直接タップしたりスクロールしたりできます。Galaxyの設定で、閉じてもアプリを続けて使えるようにしておきます。"
         }
       },
       {
@@ -65,7 +65,7 @@ const STRUCTURED_DATA = [
         "name": "半分に折って使うには、どうしますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "つないだまま、半分に折って机に置きます。上の画面がMacの画面に、下の画面がショートカットとトラックパッドになります（⌨でキーボードに切り替え）。本のように持つと、左がMacの画面、右がトラックパッドとキーボードです。"
+          "text": "つないだまま半分に折っても、Macの画面がいっぱいに映ります。次のAndroid版では、設定「半分開いたときの画面」で上下・左右に分けて、片方をトラックパッドとキーボードにすることもできます。"
         }
       },
       {
@@ -330,15 +330,57 @@ export default async function Home() {
         <div className="section-head center">
           <p className="kicker">折りたたみスマホで</p>
           <h2 className="section-title" id="forms-title">形を変えると、<br className="sp" />画面も変わる。</h2>
-          <p className="section-lead">閉じて、開いて、折って。MOTHERSHIPは、折りたたみスマホの形に合わせて、Macの画面と操作の置き場所を変えます。</p>
+          <p className="section-lead">閉じて、開いて、折って。どの形でも、MOTHERSHIPはMacの画面を端まで映します。</p>
         </div>
         <div className="forms-grid">
-          <article className="fm fm-cover"><div className="fm-fig" role="img" aria-label="閉じたままの折りたたみスマホの図。細長いカバー画面いっぱいにMacの画面が映り、その上の左下に小さなトラックパッドが浮いている"><div className="fm-in" aria-hidden="true"><div className="fm-dev"><div className="fm-desk"><i className="fm-w1"></i><i className="fm-w2"></i></div><span className="fm-float"></span></div></div></div><p className="fm-tag">閉じたまま</p><h3>ポケットから出して、まず確かめる。</h3><p>カバー画面に、Macの画面と小さなトラックパッド。片手で、進み具合を確かめられます。</p></article>
-          <article className="fm fm-open"><div className="fm-fig" role="img" aria-label="開いた折りたたみスマホの図。広げた画面いっぱいに、Macの画面が映っている"><div className="fm-in" aria-hidden="true"><div className="fm-dev"><div className="fm-desk"><i className="fm-w1"></i><i className="fm-w2"></i></div><i className="fm-hinge"></i></div></div></div><p className="fm-tag">開く</p><h3>開けば、Macがこの画面の形になる。</h3><p>Macの中に、広げた画面と同じ形のモニターを用意。文字が、そのままの大きさで読めます。</p></article>
-          <article className="fm fm-table"><div className="fm-fig" role="img" aria-label="半分に折って机に置いた折りたたみスマホの図。上の画面にMacの画面、下の画面にトラックパッドとキーボード"><div className="fm-in" aria-hidden="true"><div className="fm-top"><div className="fm-desk"><i className="fm-w1"></i><i className="fm-w2"></i></div></div><div className="fm-bot"><div className="fm-ctl"><span className="fm-pad"></span><span className="fm-keys"><i></i><i></i><i></i></span></div></div></div></div><p className="fm-tag">半分に折って置く</p><h3>机に置けば、小さなノートパソコン。</h3><p>上の画面がMacの画面に、下の画面がショートカットとトラックパッドに。キーボードにも切り替えられます。</p></article>
-          <article className="fm fm-book"><div className="fm-fig" role="img" aria-label="本のように持った折りたたみスマホの図。左の画面にMacの画面、右の画面にトラックパッドとキーボード"><div className="fm-in" aria-hidden="true"><div className="fm-left"><div className="fm-desk"><i className="fm-w1"></i><i className="fm-w2"></i></div></div><div className="fm-right"><div className="fm-ctl"><span className="fm-pad"></span><span className="fm-keys"><i></i><i></i><i></i></span></div></div></div></div><p className="fm-tag">本のように持つ</p><h3>読みながら、もう片方で操作する。</h3><p>左にMacの画面、右にトラックパッドとキーボード。</p></article>
+          <article className="fm fm-cover">
+            <div className="fm-fig" role="img" aria-label="Macの画面がカバー画面いっぱいに映り、親指で確認ボタンを押す。左下の≡で音声入力のバーを開き、マイクを押す。">
+              <div className="fm-in" aria-hidden="true">
+                <div className="fm-dev">
+                  <div className="fm-desk">
+                    <div className="fm-ai"><b>AI</b><div className="fm-confirm">
+                      <span>確認</span><i className="fm-confirm-check">✓</i><i className="fm-tap fm-tap-confirm"></i>
+                    </div></div>
+                    <i className="fm-w2"></i>
+                  </div>
+                  <div className="fm-voice">
+                    <span className="fm-grip">≡</span>
+                    <span className="fm-voice-keys"><span className="fm-mic">🎤</span><span>⌫</span><span>↵</span><span>⇥</span><span>⌘C</span><span>⌘V</span></span>
+                    <i className="fm-tap fm-tap-grip"></i><i className="fm-tap fm-tap-mic"></i>
+                  </div>
+                  <div className="fm-connection"><span className="fm-grip">≡</span></div>
+                </div>
+              </div>
+            </div>
+            <p className="fm-tag">閉じたまま</p>
+            <h3>ポケットから出して、まず確かめる。</h3>
+            <p>カバー画面いっぱいに、Macの画面。片手でそのままタップして、進み具合を確かめられます。</p>
+          </article>
+          <article className="fm fm-open"><div className="fm-fig" role="img" aria-label="開いた折りたたみスマホの図。広げた画面いっぱいに、Macの画面が映っている"><div className="fm-in" aria-hidden="true"><div className="fm-dev"><div className="fm-desk"><i className="fm-w2"></i></div><i className="fm-hinge"></i></div></div></div><p className="fm-tag">開く</p><h3>開けば、Macがこの画面の形になる。</h3><p>Macの中に、広げた画面と同じ形のモニターを用意。文字が、そのままの大きさで読めます。</p></article>
+          <article className="fm fm-table">
+            <div className="fm-fig" role="img" aria-label="半分に折って机に置いた折りたたみスマホ。上下の画面をまたいで、Macの画面が続いている。">
+              <div className="fm-in" aria-hidden="true">
+                <div className="fm-top"><div className="fm-desk"><i className="fm-w2"></i></div></div>
+                <div className="fm-bot"><div className="fm-desk"><i className="fm-w2"></i></div></div>
+              </div>
+            </div>
+            <p className="fm-tag">半分に折って置く</p>
+            <h3>机に置いても、画面いっぱい。</h3>
+            <p>上下にわたって、Macの画面が映ります。Androidでは、設定「半分開いたときの画面」で分けると、下をトラックパッドとキーボードにできます。</p>
+          </article>
+          <article className="fm fm-book">
+            <div className="fm-fig" role="img" aria-label="本のように持った折りたたみスマホ。左右の画面をまたいで、Macの画面が続いている。">
+              <div className="fm-in" aria-hidden="true">
+                <div className="fm-left"><div className="fm-desk"><i className="fm-w2"></i></div></div>
+                <div className="fm-right"><div className="fm-desk"><i className="fm-w2"></i></div></div>
+              </div>
+            </div>
+            <p className="fm-tag">本のように持つ</p>
+            <h3>見開きいっぱいに、Macの画面。</h3>
+            <p>左右にわたって、Macの画面が映ります。Androidでは、設定で分けると、片方をトラックパッドとキーボードにできます。</p>
+          </article>
         </div>
-        <p className="note center">図はイメージです（実際の画面とは異なります）。Galaxy Z Fold7で動作を確認しています。</p>
+        <p className="note center">図はイメージです（実際の画面とは異なります）。Galaxy Z Fold7で動作を確認しています。Androidでは、図の表示は次のバージョンからです。</p>
       </div>
     </section>
 
@@ -597,7 +639,7 @@ export default async function Home() {
           <div className="voice-more">
             <ul className="ticks small on-dark">
               <li>音声入力のバーには、ボタンを6個まで置けます。はじめは、🎤・削除・Enter・Tab・コピー・ペースト。話して、Enterで送る。ここまで、キーボードは出しません。</li>
-              <li>バーのボタンは、よく使うキーに入れ替えられます（Esc、矢印、取り消す、Mission Controlなど）。バーは、好きな場所に動かせます。</li>
+              <li>バーのボタンは、よく使うキーに入れ替えられます（Esc、矢印、取り消す、Mission Controlなど）。バーは好きな場所に動かせて、≡を押すと畳んだり開いたりできます。</li>
               <li>言い直したいときは、押したまま指を外へ滑らせて離すと取り消せます。</li>
               <li>外付けキーボードの好きなキーを、「話すキー」にもできます。</li>
               <li>iPhone・iPad・Android（スマホ・タブレット）で使えます。</li>
@@ -615,9 +657,12 @@ export default async function Home() {
               <div className="vm vm-move">
                 <div className="vm-fig"><div className="vm-in">
                   <span className="vm-win"><b></b><i></i><i></i><i></i><i></i></span>
-                  <div className="vm-drag"><div className="vm-bar"><span className="vm-grip">≡</span><span className="vk vk-mic">🎤</span><span className="vk">⌫</span><span className="vk">⏎</span></div></div>
+                  <div className="vm-drag"><div className="vm-bar">
+                    <span className="vm-grip">≡</span>
+                    <span className="vm-move-keys"><span className="vk vk-mic">🎤</span><span className="vk">⌫</span><span className="vk">↵</span></span>
+                  </div></div>
                 </div></div>
-                <p><b>バーを、好きな場所へ</b>重なったら、指で動かす</p>
+                <p><b>バーを動かす、畳む</b>指で動かす。≡で開閉</p>
               </div>
               <div className="vm vm-swap">
                 <div className="vm-fig"><div className="vm-in">
@@ -990,7 +1035,7 @@ export default async function Home() {
 
             <article className="feature">
               {/* 図：折りたたみスマホ（10 秒で 1 周：折って机に置く → 下でなぞるとポインターが動く → キーを打つと上の画面に文字） */}
-              <div className="of-fig of-fd" role="img" aria-label="折りたたみスマホの図。半分に折って机に置くと、上の画面にMacの画面が映り、下の画面がトラックパッドとキーボードになる。下でなぞるとポインターが動き、キーを打つと上の画面に文字が入る。">
+              <div className="of-fig of-fd" role="img" aria-label="半分に折って机に置いた折りたたみスマホ。設定で画面を分けると、上にMacの画面が映り、下がトラックパッドとキーボードになる。下でなぞるとポインターが動き、キーを打つと上の画面に文字が入る。">
                 <div className="of-in" aria-hidden="true">
                   <div className="ofd-top">
                     <div className="ofd-mac"><i className="ofd-menu"></i><div className="ofd-win"><b></b><p><span className="ofd-typed">了解です。</span><i className="ofd-caret"></i></p></div><i className="ofd-ptr"></i></div>
@@ -1005,13 +1050,13 @@ export default async function Home() {
                       </div>
                     </div>
                   </div>
-                  <span className="of-cap ofd-cap ofd-cap1">半分に折って、机に置く</span>
+                  <span className="of-cap ofd-cap ofd-cap1">設定で、画面を上下に分ける</span>
                   <span className="of-cap ofd-cap ofd-cap2">下でなぞると、ポインターが動く</span>
                   <span className="of-cap ofd-cap ofd-cap3">キーを打つと、上の画面に文字が入る</span>
                 </div>
               </div>
               <h3>折りたたみスマホが、小さなMacになる。</h3>
-              <p>半分に折って机に置くと、上の画面がMacのモニターに、下の画面がトラックパッドとキーボードになります。</p>
+              <p>Androidでは、半分に折ったときの画面を設定で分けられます。上にMacの画面が映り、下はトラックパッドとキーボードになります。</p>
               <p className="fine">Galaxy Z Fold7で動作を確認しています。</p>
             </article>
           </div>
@@ -1034,7 +1079,7 @@ export default async function Home() {
           <div className="device-grid">
             <article className="device is-host"><p className="role">操作されるMac</p><h3>MOTHERSHIP HOST</h3><p>macOS 14以降<br /><small>Appleシリコン・Intel搭載のMacに対応</small></p></article>
             <article className="device"><p className="role">操作する側</p><h3>Android</h3><p>MOTHERSHIP<br /><small>Android 13以降。スマホ・タブレット・折りたたみに対応</small></p></article>
-            <article className="device"><p className="role">操作する側</p><h3>iPhone・iPad</h3><p>MOTHERSHIP<br /><small>iOS 27・iPadOS 27以降</small></p></article>
+            <article className="device"><p className="role">操作する側</p><h3>iPhone・iPad</h3><p>MOTHERSHIP<br /><small>iOS 27・iPadOS 27以降<br />折りたたみのiPhone Duoにも対応</small></p></article>
             <article className="device"><p className="role">操作する側</p><h3>別のMac</h3><p>MOTHERSHIP<br /><small>macOS 15以降・Appleシリコン・Intel搭載のMac</small></p></article>
           </div>
           <p className="note center">操作できるのはMacだけです。WindowsやLinuxのパソコンは操作できません。</p>
@@ -1171,8 +1216,8 @@ export default async function Home() {
 <h3 className="faq-group">折りたたみスマホ</h3>
           <div className="faq-list">
             <details><summary>どの折りたたみスマホで使えますか？</summary><p>Android 13以降の折りたたみスマホで動く作りです。実機で動作を確かめたのは、Galaxy Z Fold7です。ほかの機種は、確かめたものから順にお知らせします。</p></details>
-            <details><summary>閉じた画面でも使えますか？</summary><p>はい。閉じた画面（カバー画面）では、Macの画面と小さなトラックパッドで、進み具合を確かめられます。Galaxyの設定で、閉じてもアプリを続けて使えるようにしておきます。</p></details>
-            <details><summary>半分に折って使うには、どうしますか？</summary><p>つないだまま、半分に折って机に置きます。上の画面がMacの画面に、下の画面がショートカットとトラックパッドになります（⌨でキーボードに切り替え）。本のように持つと、左がMacの画面、右がトラックパッドとキーボードです。</p></details>
+            <details><summary>閉じた画面でも使えますか？</summary><p>はい。カバー画面いっぱいにMacの画面が映ります。次のAndroid版では、画面を直接タップしたりスクロールしたりできます。Galaxyの設定で、閉じてもアプリを続けて使えるようにしておきます。</p></details>
+            <details><summary>半分に折って使うには、どうしますか？</summary><p>つないだまま半分に折っても、Macの画面がいっぱいに映ります。次のAndroid版では、設定「半分開いたときの画面」で上下・左右に分けて、片方をトラックパッドとキーボードにすることもできます。</p></details>
             <details><summary>GalaxyのDeXや、ふつうの画面共有と何がちがいますか？</summary><p>DeXは、スマホのアプリをパソコンのような大きな画面で使う機能です。MOTHERSHIPは、家のMacを、スマホから操作するアプリです。ふつうの画面共有はMacの画面を縮めて映しますが、MOTHERSHIPはMacの中に手もとの画面と同じ形のモニターを足して、文字をそのまま読める大きさで映します。</p></details>
             <details><summary>Claude CodeやCodexを、外から操作できますか？</summary><p>はい。MOTHERSHIPはMacの画面をそのまま映して動かすので、ターミナルで動くClaude CodeやCodexも、いつもどおり操作できます。外出先から使うには、MacとスマホにTailscaleを入れておきます。MOTHERSHIPに、AIの機能は入っていません。</p></details>
           </div>
