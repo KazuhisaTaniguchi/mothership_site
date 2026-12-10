@@ -18,7 +18,7 @@ export const NAV_ITEMS_EN = [
 
 // ダウンロード（/#download）へのリンクの文言（日本語）。ヘッダー・フッター・HERO・404 がここを使う。
 // 2026-11-24：iPhone・iPad版をApp Storeで公開したので、「配信予定」から「ダウンロード」に変えた
-// App Store の URL は日本のストア。ほかの国のストアで公開されたら、英語版（mock/design_en）にもリンクを入れる
+// App Store の URL は日本のストア（日本語のページ用）。英語のページは下の *_EN を使う
 export const DOWNLOAD_LINK = { href: "/#download", label: "ダウンロード", cta: "ダウンロード" } as const;
 
 // iPhone・iPad版（App Store）
@@ -29,3 +29,7 @@ export const HOMEBREW_URL = { ja: "https://brew.sh/ja/", en: "https://brew.sh" }
 
 // Mac 版（同じアプリ・ユニバーサル購入）。Mac App Store のページを開く
 export const MAC_APP_STORE_URL = "https://apps.apple.com/jp/app/mothership-remote/id6837504217?platform=mac";
+
+// 英語のページ用（国コードを指定しない App Store URL）
+export const APP_STORE_URL_EN = "https://apps.apple.com/app/mothership-remote/id6837504217";
+export const MAC_APP_STORE_URL_EN = "https://apps.apple.com/app/mothership-remote/id6837504217?platform=mac";

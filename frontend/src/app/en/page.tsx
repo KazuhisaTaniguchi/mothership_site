@@ -16,7 +16,7 @@ const STRUCTURED_DATA = [
     "name": "MOTHERSHIP",
     "alternateName": "MOTHERSHIP REMOTE",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 14+",
+    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+",
     "description": TOP.description,
     "url": "https://mothershipremote.com/en/",
     "image": "https://mothershipremote.com/og-en.png",

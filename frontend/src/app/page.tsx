@@ -30,7 +30,7 @@ const STRUCTURED_DATA = [
     "alternateName": "MOTHERSHIP REMOTE",
     "inLanguage": "ja",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 14+",
+    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+",
     "description": "Galaxy Z Foldなどの折りたたみスマホから、家のMacをリモート操作。端末の形に合わせた画面で文字がそのまま読め、直しは声で（Aqua Voiceに対応）。Claude CodeやCodexなど、MacのAIの進み具合も手もとで。iPhone・iPad・Macからも使えます。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
     "url": "https://mothershipremote.com/",
     "image": "https://mothershipremote.com/og.png",

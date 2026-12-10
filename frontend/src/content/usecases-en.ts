@@ -1,12 +1,12 @@
 // 用途別のページの英語版（/en/…）。2026-11-25 追加。日本語は src/content/usecases.ts（スラッグは同じ）。
-// 事実は、英語のトップページとヘルプに書いてあることだけ。配信の状態（いまは日本の App Store。Android・Mac は近日公開）を変えたら、ここも直す。
-// 価格は金額を書かない（英語圏では、まだ売っていないため）。
-import { APP_STORE_URL } from "@/components/nav";
+// 事実は、英語のトップページとヘルプに書いてあることだけ。配信の状態を変えたら、ここも直す。
+// 英語版では価格の金額を書かない。
+import { APP_STORE_URL_EN, MAC_APP_STORE_URL_EN } from "@/components/nav";
 import type { UseCase } from "@/content/usecases";
 
 const A = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
-const availability = `<p>MOTHERSHIP for iPhone and iPad is on the ${A(APP_STORE_URL, "App Store")}. It's currently available in Japan, with more countries on the way. The Android and Mac apps are coming soon.</p>`;
+const availability = `<p>MOTHERSHIP for iPhone and iPad is on the ${A(APP_STORE_URL_EN, "App Store")}. The Mac app is on the ${A(MAC_APP_STORE_URL_EN, "Mac App Store")}. The Android app is coming soon.</p>`;
 
 const outside = (device: string) => ({
   h2: "Connecting when you're away from home",
@@ -42,7 +42,7 @@ const setup = (device: string, os: string) => ({
   h2: "Getting started in 3 steps",
   html: `<ol>
 <li>Install <a href="/en/#download">MOTHERSHIP HOST</a> on your Mac at home (macOS 14 or later, Apple silicon or Intel). Turn on the two permissions it asks for: Screen Recording and Accessibility.</li>
-<li>Install MOTHERSHIP on your ${device} from the ${A(APP_STORE_URL, "App Store")} (${os}).</li>
+<li>Install MOTHERSHIP on your ${device} from the ${A(APP_STORE_URL_EN, "App Store")} (${os}).</li>
 <li>Scan the QR code shown on your Mac to register your ${device}, then tap Connect.</li>
 </ol>
 <p>You'll find an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
@@ -53,14 +53,14 @@ const aiSetup = {
   h2: "Getting started with MOTHERSHIP",
   html: `<ol>
 <li>Install <a href="/en/#download">MOTHERSHIP HOST</a> on your Mac at home (macOS 14 or later, Apple silicon or Intel).</li>
-<li>Install MOTHERSHIP on your iPhone or iPad from the ${A(APP_STORE_URL, "App Store")}.</li>
+<li>Install MOTHERSHIP on your iPhone or iPad from the ${A(APP_STORE_URL_EN, "App Store")}.</li>
 <li>Scan the QR code shown on your Mac to register your device, then tap Connect.</li>
 </ol>
 <p>To use it away from home, install Tailscale on your Mac and your phone (<a href="/en/help/#outside">Use it away from home</a>). To give instructions by voice, install Aqua Voice and BlackHole 2ch on your Mac (<a href="/en/help/#voice">Set up voice input</a>).</p>
 ${availability}`,
 };
 
-const STORE = { label: "Get it on the App Store", href: APP_STORE_URL };
+const STORE = { label: "Get it on the App Store", href: APP_STORE_URL_EN };
 
 export const USE_CASES_EN: UseCase[] = [
   {
@@ -239,7 +239,7 @@ export const USE_CASES_EN: UseCase[] = [
         h2: "Getting started in 3 steps",
         html: `<ol>
 <li>Install <a href="/en/#download">MOTHERSHIP HOST</a> on your Mac mini (macOS 14 or later, Apple silicon or Intel). Turn on the two permissions it asks for: Screen Recording and Accessibility.</li>
-<li>Install MOTHERSHIP on your iPad or iPhone from the ${A(APP_STORE_URL, "App Store")} (iOS 27 / iPadOS 27 or later).</li>
+<li>Install MOTHERSHIP on your iPad or iPhone from the ${A(APP_STORE_URL_EN, "App Store")} (iOS 27 / iPadOS 27 or later).</li>
 <li>Scan the QR code shown on your Mac mini to register your device, then tap Connect.</li>
 </ol>
 <p>You'll do the first-time setup (the two permissions and the QR code) while looking at the Mac mini's own screen. There's an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
