@@ -99,7 +99,7 @@ R += [('.hx-list', A(KF('hx-list', [(2.65, 'opacity: 1; transform: scale(1)' + E
       # ぼかし（filter）は、拡大のあいだだけ掛ける。ずっと掛けておくと、枠を回したあとの文字がにじむ（filter の層を拡大・縮小して描くため）
       ('.hx-desk', AA([KF('hx-desk', [(2.72, 'opacity: 0; ' + FITIN + EO), (3.2, 'opacity: 1; ' + NORM), (14.35, 'opacity: 1; ' + NORM + EIO), (15.0, 'opacity: 1; ' + ZOOM)]),
                        KF('hx-sharp', [(0, 'filter: none'), (14.34, 'filter: none'), (14.35, 'filter: blur(0)' + EIO), (15.0, 'filter: blur(.05em)'), (15.15, 'filter: blur(.05em)' + SOFT), (15.45, 'filter: blur(0)'), (15.46, 'filter: none')])])),
-      ('.hx-vbar', A(KF('hx-vbar', [(2.95, 'opacity: 0; transform: translate(-50%, 1em)' + EO), (3.4, 'opacity: 1; transform: translate(-50%, 0)')])))]
+      ('.hx-bars', A(KF('hx-bars', [(2.95, 'opacity: 0; transform: translate(-50%, 1em)' + EO), (3.4, 'opacity: 1; transform: translate(-50%, 0)')])))]
 
 # ---- 2. AI の進み具合（3.1–5.5）：行が 1 本ずつ伸びる。5 本目は「Allow」のあと ----
 for i, s in enumerate([3.3, 3.65, 4.0, 4.35, 6.3], 1):
@@ -118,7 +118,7 @@ REC = 'background: var(--rec); box-shadow: 0 0 0 .35em rgba(var(--rec-rgb), .3)'
 IDLE = 'background: #263257; box-shadow: 0 0 0 0 rgba(var(--rec-rgb), 0)'
 ring = [(8.44, 'opacity: 0; transform: scale(1)')]
 for p in (8.45, 8.97, 9.49): ring += [(p, 'opacity: .75; transform: scale(1)' + EO), (p + .5, 'opacity: 0; transform: scale(2.1)'), (p + .51, 'opacity: 0; transform: scale(1)')]
-mic = lambda dx, dy, s: 'transform: translate(%sem, %sem) scale(%s)' % (fmt(13.75 + dx), fmt(29.4 + dy), s)
+mic = lambda dx, dy, s: 'transform: translate(%sem, %sem) scale(%s)' % (fmt(8.89 + dx), fmt(29.61 + dy), s)
 R += [('.hx-f-mic', A(KF('hx-f-mic', [(7.95, 'opacity: 0; ' + mic(.5, .8, 1.25) + EO), (8.26, 'opacity: 1; ' + mic(0, 0, 1) + SOFT), (8.36, 'opacity: 1; ' + mic(0, 0, .82)), (10.0, 'opacity: 1; ' + mic(0, 0, .82) + SOFT), (10.12, 'opacity: 1; ' + mic(0, 0, 1) + EIO), (10.42, 'opacity: 0; ' + mic(.3, .5, 1.15))]))),
       ('.hx-mic', A(KF('hx-mic', [(8.35, IDLE + SOFT), (8.48, REC), (10.0, REC + SOFT), (10.18, IDLE)]))),
       ('.hx-mic::after', A(KF('hx-micring', ring))),
@@ -129,7 +129,7 @@ R += [('.hx-f-mic', A(KF('hx-f-mic', [(7.95, 'opacity: 0; ' + mic(.5, .8, 1.25) 
       ('.hx-me2', A(KF('hx-me2', [(10.97, 'opacity: 0; transform: translateY(.6em) scale(.94)' + EO), (11.35, 'opacity: 1; transform: translateY(0) scale(1)')]))),
       ('.hx-top4', A(KF('hx-top4', [(11.4, 'background: #8fb0e8; box-shadow: 0 0 0 0 rgba(var(--blue-rgb), 0)' + SOFT), (11.75, 'background: var(--blue); box-shadow: 0 0 0 .3em rgba(var(--blue-rgb), .3)')]))),
       ('.hx-top4 s', A(KF('hx-toptag', [(11.55, 'opacity: 0' + SOFT), (11.85, 'opacity: 1')])))]
-R += TAP('f-enter', 18.75, 29.4, 10.9)
+R += TAP('f-enter', 12.75, 29.61, 10.9)
 
 # ---- 5. 縦に持ち替える（12.0–12.95）。枠（.hx-open）を 90 度回し、中身（.hx-scr）は同じ角度だけ逆に回して正立させたまま、横長 → 縦長に変える ----
 t1, tm, t2 = 12.0, 12.475, 12.95

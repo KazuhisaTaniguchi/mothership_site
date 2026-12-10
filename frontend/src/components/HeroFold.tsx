@@ -11,7 +11,7 @@ export function HeroFold() {
   const [paused, setPaused] = useState(false);
   return (
     <div className={paused ? "hx is-paused" : "hx"}>
-      <div className="hx-fig" role="img" aria-label="Galaxy Z Fold7で、家のMacのAIを動かす様子のイメージ。家のMacでAIが作業していて、Macから電波が届く。Fold7を開いて家のMacにつなぐと、Macの画面が広げた画面いっぱいに映る。AIが確認を待っているので、指で「許可」を押し、スクロールして結果を確かめる。🎤を押して「いちばん売上が高い月を、目立たせてください。」と話すと、AIへの指示の欄に文字が入る。縦に持ち替えると、Macの画面が新しい形にぴったり合う。2本の指で広げると売上のグラフが拡大され、くっきり映し直される。閉じると、カバー画面いっぱいに売上のグラフの窓が映る。"><div className="hx-intro" aria-hidden="true">
+      <div className="hx-fig" role="img" aria-label="Galaxy Z Fold7で、家のMacのAIを動かす様子のイメージ。家のMacでAIが作業していて、Macから電波が届く。Fold7を開いて家のMacにつなぐと、Macの画面が広げた画面いっぱいに映る。画面の下に、左端に≡の付いた音声入力のバーと接続のツールバーが浮かぶ。AIが確認を待っているので、指で「許可」を押し、スクロールして結果を確かめる。🎤を押して「いちばん売上が高い月を、目立たせてください。」と話すと、AIへの指示の欄に文字が入る。縦に持ち替えると、Macの画面が新しい形にぴったり合う。2本の指で広げると売上のグラフが拡大され、くっきり映し直される。閉じると、カバー画面いっぱいに売上のグラフの窓が映る。"><div className="hx-intro" aria-hidden="true">
       <i className="hx-wave"></i><i className="hx-wave"></i><i className="hx-wave"></i><i className="hx-wave"></i><i className="hx-wave"></i><i className="hx-wave"></i>
       <div className="hx-mac"><div className="hx-mscr"><i className="hx-mmb"></i><div className="hx-mwin"><b></b><i></i><i></i><i></i></div><div className="hx-mchart"><b></b><em><i></i><i></i><i></i><i className="hx-mtop"></i><i></i></em></div><i className="hx-mdot"></i></div><i className="hx-mneck"></i><i className="hx-mfoot"></i></div>
       <span className="hx-cap hx-c0"><i>家のMacで、AIが作業中</i></span>
@@ -35,7 +35,10 @@ export function HeroFold() {
       </div>
       <div className="hx-rep"><b><i></i><i></i><i></i></b><p>売上レポート</p><em><i><u>45万</u></i><i><u>70万</u></i><i><u>55万</u></i><i className="hx-top4"><u>92万</u><s>最高</s></i><i><u>62万</u></i></em><span className="hx-plab"><i>6月</i><i>7月</i><i>8月</i><i>9月</i><i>10月</i></span></div>
       </div>
-      <div className="hx-vbar"><span className="hx-mic">🎤</span><span>⌫</span><span className="hx-enter">⏎</span><span>⇥</span><span>⌘C</span><span>⌘V</span></div>
+      <div className="hx-bars">
+        <div className="hx-bar"><span className="hx-grip">≡</span><span className="hx-mic">🎤</span><span>⌫</span><span className="hx-enter">↵</span><span>⇥</span><span>⌘C</span><span>⌘V</span></div>
+        <div className="hx-bar"><span className="hx-grip">≡</span><span>⌨</span><span><i className="hx-mouse"></i></span><span><i className="hx-hide"></i></span><span><i className="hx-displays"></i></span><span>⋯</span><span className="hx-end">×</span></div>
+      </div>
       </div>
       <div className="hx-list"><p className="hx-lt">登録済みの Mac</p><div className="hx-row"><i className="hx-mico"></i><p><b>Mac mini（自宅）</b><small><i></i>自宅 LAN で接続できます</small></p><em className="hx-conn"><span>接続</span></em><span className="hx-wait">接続中…</span></div></div>
       <i className="hx-hinge"></i>
@@ -55,9 +58,12 @@ export function HeroFold() {
       </div>
       <div className="hx-rep"><b><i></i><i></i><i></i></b><p>売上レポート</p><em><i><u>45万</u></i><i><u>70万</u></i><i><u>55万</u></i><i className="hx-top4"><u>92万</u><s>最高</s></i><i><u>62万</u></i></em><span className="hx-plab"><i>6月</i><i>7月</i><i>8月</i><i>9月</i><i>10月</i></span></div>
       </div>
-      <div className="hx-vbar"><span className="hx-mic">🎤</span><span>⌫</span><span className="hx-enter">⏎</span><span>⇥</span><span>⌘C</span><span>⌘V</span></div>
+      <div className="hx-bars">
+        <div className="hx-bar"><span className="hx-grip">≡</span><span className="hx-mic">🎤</span><span>⌫</span><span className="hx-enter">↵</span><span>⇥</span><span>⌘C</span><span>⌘V</span></div>
+        <div className="hx-bar"><span className="hx-grip">≡</span><span>⌨</span><span><i className="hx-mouse"></i></span><span><i className="hx-hide"></i></span><span><i className="hx-displays"></i></span><span>⋯</span><span className="hx-end">×</span></div>
+      </div>
       </div><i className="hx-phinge"></i><i className="hx-fito"></i><i className="hx-fitc hx-fit1"></i><i className="hx-fitc hx-fit2"></i><i className="hx-fitc hx-fit3"></i><i className="hx-fitc hx-fit4"></i><i className="hx-off"></i></div>
-      <div className="hx-cl"><div className="hx-ph hx-pl"></div><div className="hx-ph hx-pr"></div><div className="hx-cov"><div className="hx-cv"><b><i></i><i></i><i></i></b><p>売上レポート</p><em><i><u>45万</u></i><i><u>70万</u></i><i><u>55万</u></i><i><u>92万</u><s>最高</s></i><i><u>62万</u></i></em><span><i>6月</i><i>7月</i><i>8月</i><i>9月</i><i>10月</i></span></div></div></div>
+      <div className="hx-cl"><div className="hx-ph hx-pl"></div><div className="hx-ph hx-pr"></div><div className="hx-cov"><div className="hx-cv"><b><i></i><i></i><i></i></b><p>売上レポート</p><em><i><u>45万</u></i><i><u>70万</u></i><i><u>55万</u></i><i><u>92万</u><s>最高</s></i><i><u>62万</u></i></em><span><i>6月</i><i>7月</i><i>8月</i><i>9月</i><i>10月</i></span><i className="hx-cover-grip hx-cover-voice">≡</i><i className="hx-cover-grip hx-cover-connection">≡</i></div></div></div>
       <span className="hx-fitb">✓ 画面にぴったり</span>
       <span className="hx-said">🎤 いちばん売上が高い月を、目立たせてください。</span>
       <span className="hx-f hx-f-conn"></span><span className="hx-f hx-f-ok"></span><span className="hx-f2"><i></i><i></i></span><span className="hx-f hx-f-mic"></span><span className="hx-f hx-f-enter"></span><span className="hx-f hx-pz1"></span><span className="hx-f hx-pz2"></span>

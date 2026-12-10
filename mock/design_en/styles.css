@@ -151,7 +151,7 @@
 .stage-chip { position: absolute; background: rgba(255, 255, 255, .92); border-radius: var(--radius-md); padding: 10px 16px; font-size: var(--text-note); font-weight: var(--weight-bold); color: var(--ink-2); box-shadow: var(--shadow-card); white-space: nowrap; }
 .stage-chip b { font-size: 20px; color: var(--blue-deep); margin-right: 2px; }
 .chip-a { top: -1%; right: -3%; }
-.chip-b { bottom: 17%; left: -16%; display: flex; align-items: center; gap: 8px; }
+.chip-b { top: -5%; left: -3%; display: flex; align-items: center; gap: 8px; }
 
 /* ---- 開く・閉じる・折る（2026-11-21。折りたたみスマホが主役の LP の中心）----
    4 枚のカード。上の図は写真の代わりのイメージ（実機の写真・動画がそろったら差し替える）。図の中は em（1em = 図の幅の 3%。図は 33.3em × 25em） */
@@ -163,127 +163,87 @@
 .fm-tag { align-self: flex-start; margin: 16px 4px 0; padding: 3px 12px; border-radius: var(--radius-pill); background: var(--grad-accent); color: var(--on-dark); font-size: var(--text-caption); font-weight: var(--weight-heavy); }
 .fm h3 { margin: 10px 4px 6px; font-size: var(--text-subheading); font-weight: var(--weight-heavy); line-height: 1.45; }
 .fm > p:not(.fm-tag) { margin: 0 4px; font-size: var(--text-body-sm); color: var(--ink-2); }
-/* 図の部品：Mac の画面（2 つの窓）、トラックパッドとキー */
+/* 図の部品：Mac の画面とグラフの窓 */
 .fm-desk { position: absolute; inset: 0; background: linear-gradient(160deg, #c9d8f4, #eaf0fb); }
-.fm-desk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6%; background: rgba(255, 255, 255, .75); }
-.fm-w1, .fm-w2 { position: absolute; border-radius: .5em; background: #fff; box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5); }
-.fm-w1 { left: 8%; right: 8%; top: 12%; height: 38%; border-top: 1em solid var(--navy); }
-.fm-w1::after { content: ""; position: absolute; left: 10%; right: 25%; top: 22%; height: 12%; border-radius: .3em; background: #28508f; box-shadow: 0 1.6em 0 #28508f, 0 3.2em 0 #8fb0e8; }
-.fm-w2 { left: 8%; right: 8%; top: 56%; bottom: 8%; background: linear-gradient(to top, #8fb0e8 0 30%, transparent 30%) 12% 85% / 14% 60% no-repeat, linear-gradient(to top, #8fb0e8 0 55%, transparent 55%) 34% 85% / 14% 60% no-repeat, linear-gradient(to top, #385cf4 0 80%, transparent 80%) 56% 85% / 14% 60% no-repeat, #fff; }
-.fm-ctl { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; gap: .6em; padding: .8em; background: #1d2333; }
-.fm-pad { border-radius: .5em; background: rgba(255, 255, 255, .1); border: .08em solid rgba(255, 255, 255, .18); }
-.fm-keys { display: grid; gap: .3em; }
-.fm-keys i { height: 1.1em; border-radius: .25em; background: repeating-linear-gradient(90deg, #3a4258 0 1.4em, transparent 1.4em 1.65em); }
-/* 1 閉じたまま（カバー画面：細長い） */
-.fm-cover .fm-dev { position: absolute; left: 12.4em; top: 2.2em; width: 8.6em; height: 20.6em; border: .45em solid var(--device); border-radius: 1.3em; overflow: hidden; box-shadow: 0 1.2em 2.4em -1em rgba(var(--navy-rgb), .6); }
-.fm-cover .fm-w1 { top: 10%; height: 34%; }
-.fm-cover .fm-w2 { top: 48%; bottom: 28%; }
-.fm-float { position: absolute; left: 10%; bottom: 6%; width: 52%; height: 18%; border-radius: .5em; background: rgba(20, 32, 58, .82); border: .1em solid rgba(255, 255, 255, .35); }
-/* 2 開く（ほぼ正方形。真ん中に折り目） */
-.fm-open .fm-dev { position: absolute; left: 6.4em; top: 2.2em; width: 20.5em; height: 20.6em; border: .45em solid var(--device); border-radius: 1.3em; overflow: hidden; box-shadow: 0 1.2em 2.4em -1em rgba(var(--navy-rgb), .6); }
-.fm-open .fm-w1 { right: 46%; top: 12%; height: 76%; }
-.fm-open .fm-w2 { left: 46%; top: 22%; bottom: 14%; }
-.fm-hinge { position: absolute; left: 50%; top: 0; bottom: 0; width: .12em; background: rgba(var(--navy-rgb), .12); }
-/* 3 半分に折って置く（上の画面を起こし、下の画面は机に寝かせる） */
-.fm-top, .fm-bot, .fm-left, .fm-right { position: absolute; border: .4em solid var(--device); background: #1d2333; overflow: hidden; }
-.fm-top { left: 7.2em; top: 2em; width: 19em; height: 10.6em; border-radius: 1em 1em .15em .15em; transform-origin: 50% 100%; transform: perspective(40em) rotateX(6deg); }
-.fm-bot { left: 7.2em; top: 12.6em; width: 19em; height: 10.6em; border-radius: .15em .15em 1em 1em; transform-origin: 50% 0; transform: perspective(40em) rotateX(55deg); box-shadow: 0 1.2em 2em -1em rgba(var(--navy-rgb), .5); }
-.fm-top .fm-w1 { right: 50%; height: 76%; }
-.fm-top .fm-w2 { left: 54%; top: 12%; bottom: 12%; }
-/* 4 本のように持つ（左が Mac の画面、右がトラックパッドとキーボード） */
-.fm-left { left: 4.6em; top: 3.2em; width: 12em; height: 18.6em; border-radius: 1em .15em .15em 1em; transform-origin: 100% 50%; transform: perspective(40em) rotateY(14deg); }
-.fm-right { left: 16.6em; top: 3.2em; width: 12em; height: 18.6em; border-radius: .15em 1em 1em .15em; transform-origin: 0 50%; transform: perspective(40em) rotateY(-28deg); }
-.fm-left .fm-w1 { top: 10%; height: 36%; }
-.fm-left .fm-w2 { top: 52%; }
+.fm-desk::before { content: ""; position: absolute; inset: 0 0 auto; height: 6%; background: rgba(255, 255, 255, .75); }
+.fm-w2 { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 10%; border-radius: .5em; box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5); background: linear-gradient(to top, #8fb0e8 0 30%, transparent 30%) 12% 85% / 14% 60% no-repeat, linear-gradient(to top, #8fb0e8 0 55%, transparent 55%) 34% 85% / 14% 60% no-repeat, linear-gradient(to top, #385cf4 0 80%, transparent 80%) 56% 85% / 14% 60% no-repeat, #fff; }
+.fm-cover .fm-dev, .fm-open .fm-dev { position: absolute; top: 2.2em; height: 20.6em; border: .45em solid var(--device); border-radius: 1.3em; overflow: hidden; box-shadow: 0 1.2em 2.4em -1em rgba(var(--navy-rgb), .6); }
 
-/* ---- 4 枚のカードの動き（2026-11-21）。どれも 8 秒で 1 周 ----
-   共通：指（トラックパッドの上の丸）でなぞる → Mac のカーソルが同じ向きに動く → グラフの窓をクリック（青い枠）。
-   開く＝カバー画面から開いた形に広がり、窓が並び直す／半分に折る＝上の画面を起こしてから／本＝右の画面を開いてから。
-   カーソルの始まりと終わり（--cx0 など）は、カードごとに変える */
-.fm-pad { position: relative; overflow: hidden; }
-.fm-float::after, .fm-pad::after { content: ""; position: absolute; left: 14%; top: 16%; width: 1.8em; height: 1.8em; border-radius: 50%; background: rgba(120, 170, 255, .55); border: .15em solid #fff; box-shadow: 0 0 .6em rgba(120, 170, 255, .8); opacity: 0; animation: fm-finger 8s ease-in-out infinite; }
-.fm-cover .fm-desk::after, .fm-table .fm-desk::after, .fm-book .fm-desk::after { content: ""; position: absolute; z-index: 5; width: 1.25em; height: 1.8em; background: var(--navy); clip-path: polygon(0 0, 0 78%, 22% 60%, 38% 95%, 52% 89%, 37% 56%, 66% 56%); opacity: 0; animation: fm-cursor 8s ease-in-out infinite; }
-.fm-cover .fm-desk { --cx0: 30%; --cy0: 26%; --cx1: 58%; --cy1: 60%; }
-.fm-table .fm-desk { --cx0: 22%; --cy0: 34%; --cx1: 68%; --cy1: 56%; }
-.fm-book .fm-desk { --cx0: 30%; --cy0: 26%; --cx1: 56%; --cy1: 72%; }
-.fm-cover .fm-w2, .fm-table .fm-w2, .fm-book .fm-w2 { animation: fm-hit 8s ease infinite; }
-.fm-keys i:nth-child(2) { animation: fm-key 8s ease infinite; }
-@keyframes fm-finger {
-  0%, 24% { opacity: 0; transform: none; }
-  28% { opacity: 1; transform: none; }
-  52% { opacity: 1; transform: translate(1.6em, .6em); }
-  55% { opacity: 1; transform: translate(1.6em, .6em) scale(.7); }
-  58%, 74% { opacity: 1; transform: translate(1.6em, .6em); }
-  80%, 100% { opacity: 0; transform: translate(1.6em, .6em); }
-}
-@keyframes fm-cursor {
-  0%, 24% { opacity: 0; left: var(--cx0); top: var(--cy0); }
-  28% { opacity: 1; left: var(--cx0); top: var(--cy0); }
-  52%, 74% { opacity: 1; left: var(--cx1); top: var(--cy1); }
-  80%, 100% { opacity: 0; left: var(--cx1); top: var(--cy1); }
-}
-@keyframes fm-hit {
-  0%, 54% { box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5), 0 0 0 0 rgba(var(--blue-rgb), 0); }
-  57%, 74% { box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5), 0 0 0 .25em rgba(var(--blue-rgb), .9); }
-  80%, 100% { box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5), 0 0 0 0 rgba(var(--blue-rgb), 0); }
-}
-@keyframes fm-key { 0%, 62% { filter: none; } 64%, 68% { filter: brightness(2.2); } 71%, 100% { filter: none; } }
+/* 1 閉じたまま（8 秒）：Mac の確認ボタン → ≡ で音声入力のバーを開く → 🎤 を押す */
+.fm-cover .fm-dev { left: 11.55em; width: 10.2em; }
+.fm-cover .fm-w2 { top: 49%; bottom: 10%; }
+.fm-ai { position: absolute; inset: 11% 8% auto; height: 36%; border-radius: .5em; background: #fff; box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5); }
+.fm-ai > b { display: block; padding: .25em .65em; border-radius: .65em .65em 0 0; background: var(--navy); color: #fff; font-size: .8em; line-height: 1.2; }
+.fm-ai::before { content: ""; position: absolute; left: 11%; right: 23%; top: 34%; height: .4em; border-radius: .3em; background: #28508f; box-shadow: 0 .95em 0 #8fb0e8; }
+.fm-confirm { position: absolute; left: 50%; bottom: .6em; transform: translateX(-50%); display: grid; place-items: center; min-width: 4em; padding: .25em .45em; border-radius: .5em; background: var(--blue); color: #fff; font-size: .8em; font-weight: var(--weight-heavy); line-height: 1.2; animation: fm-confirm 8s ease infinite; }
+.fm-confirm > span, .fm-confirm-check { grid-area: 1 / 1; }
+.fm-confirm-check { font-style: normal; animation: fm-confirm-check 8s step-end infinite; }
+.fm-confirm > span { animation: fm-confirm-label 8s step-end infinite; }
 
-/* 2 開く：細いカバー画面 → 開いた画面（窓は縦に重ねた並び → 左右の並び）→ また閉じる */
-.fm-open .fm-dev { animation: fm-open-dev 8s ease-in-out infinite; }
-.fm-open .fm-w1 { animation: fm-open-w1 8s ease-in-out infinite; }
-.fm-open .fm-w2 { animation: fm-open-w2 8s ease-in-out infinite; }
-.fm-open .fm-hinge { animation: fm-open-hinge 8s ease-in-out infinite; }
+.fm-voice, .fm-connection { position: absolute; z-index: 2; display: flex; align-items: center; padding: .22em; border-radius: var(--radius-pill); background: var(--navy); color: #fff; box-shadow: 0 .4em 1em -.4em rgba(var(--navy-rgb), .7); }
+.fm-voice { left: .38em; bottom: 2.05em; }
+.fm-connection { right: .38em; bottom: .38em; }
+.fm-grip { display: grid; place-items: center; width: 1.22em; height: 1.22em; line-height: 1; }
+.fm-voice-keys { display: flex; gap: .1em; max-width: 0; overflow: hidden; animation: fm-voice-keys 8s ease-in-out infinite; }
+.fm-voice-keys span { flex: none; display: grid; place-items: center; width: 1.5em; height: 1.7em; border-radius: 50%; background: #263257; font-size: .72em; line-height: 1; font-weight: var(--weight-bold); white-space: nowrap; }
+.fm-voice-keys .fm-mic { animation: fm-mic 8s ease infinite; }
+
+/* 親指と波紋の中心を、押す場所に合わせる */
+.fm-tap { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; --tap-delay: 0s; }
+.fm-tap-confirm { left: 50%; top: 50%; font-size: 1.25em; }
+.fm-tap-grip, .fm-tap-mic { top: 50%; }
+.fm-tap-grip { left: .83em; --tap-delay: 2.08s; }
+.fm-tap-mic { left: 1.98em; --tap-delay: 4.16s; }
+.fm-tap::before, .fm-tap::after { content: ""; position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; }
+.fm-tap::before { width: 1.65em; height: 2.65em; border: .13em solid #fff; background: rgba(var(--navy-rgb), .3); animation: fm-thumb 8s ease-in-out var(--tap-delay) infinite; }
+.fm-tap::after { width: 1.1em; height: 1.1em; margin: -.55em; border: .13em solid var(--blue); animation: fm-ripple 8s ease-out var(--tap-delay) infinite; }
+@keyframes fm-thumb {
+  0%, 7%, 25%, 100% { opacity: 0; transform: translate(.4em, .4em) rotate(-34deg); }
+  15%, 18% { opacity: 1; transform: translate(-.35em, -.4em) rotate(-34deg); }
+}
+@keyframes fm-ripple {
+  0%, 16% { opacity: 0; transform: scale(.6); }
+  17% { opacity: 1; transform: scale(.75); }
+  27%, 100% { opacity: 0; transform: scale(3); }
+}
+@keyframes fm-confirm { 0%, 17%, 93%, 100% { background: var(--blue); } 21%, 90% { background: #2fae54; } }
+@keyframes fm-confirm-label { 0%, 93% { visibility: visible; } 18% { visibility: hidden; } }
+@keyframes fm-confirm-check { 0%, 93% { visibility: hidden; } 18% { visibility: visible; } }
+@keyframes fm-voice-keys { 0%, 43%, 96%, 100% { max-width: 0; } 51%, 90% { max-width: 7em; } }
+@keyframes fm-mic { 0%, 68%, 86%, 100% { background: #263257; } 72%, 82% { background: var(--rec); } }
+
+/* 2 開く：細いカバー画面 → 開いた画面 → また閉じる */
+.fm-open .fm-dev { left: 6.4em; width: 20.5em; animation: fm-open-dev 8s ease-in-out infinite; }
+.fm-hinge { position: absolute; left: 50%; top: 0; bottom: 0; width: .12em; background: rgba(var(--navy-rgb), .12); animation: fm-open-hinge 8s ease-in-out infinite; }
 @keyframes fm-open-dev { 0%, 16% { left: 12.4em; width: 8.6em; } 32%, 84% { left: 6.4em; width: 20.5em; } 96%, 100% { left: 12.4em; width: 8.6em; } }
-@keyframes fm-open-w1 { 0%, 18% { right: 8%; top: 10%; height: 34%; } 34%, 82% { right: 46%; top: 12%; height: 76%; } 94%, 100% { right: 8%; top: 10%; height: 34%; } }
-@keyframes fm-open-w2 { 0%, 18% { left: 8%; top: 50%; bottom: 10%; } 34%, 82% { left: 46%; top: 22%; bottom: 14%; } 94%, 100% { left: 8%; top: 50%; bottom: 10%; } }
 @keyframes fm-open-hinge { 0%, 20% { opacity: 0; } 30%, 84% { opacity: 1; } 90%, 100% { opacity: 0; } }
 
-/* 3 半分に折って置く：上の画面を、寝かせたところから起こす */
-.fm-table .fm-top { animation: fm-table-top 8s ease-in-out infinite; }
+/* 3・4 半分開く：同じ大きさの Mac の画面を折り目で切り分け、奥の面を起こす */
+.fm-top, .fm-bot, .fm-left, .fm-right { position: absolute; border: .4em solid var(--device); overflow: hidden; }
+.fm-table { --panel-height: 10.2em; }
+.fm-top, .fm-bot { left: 7.2em; width: 19em; height: calc(var(--panel-height) + .4em); }
+.fm-top { top: 2em; border-bottom: 0; border-radius: 1em 1em 0 0; transform-origin: 50% 100%; animation: fm-table-top 8s ease-in-out infinite; }
+.fm-bot { top: 12.6em; border-top: 0; border-radius: 0 0 1em 1em; transform-origin: 50% 0; transform: perspective(40em) rotateX(55deg); box-shadow: 0 1.2em 2em -1em rgba(var(--navy-rgb), .5); }
+.fm-table .fm-desk { bottom: auto; height: calc(2 * var(--panel-height)); }
+.fm-bot .fm-desk { top: calc(-1 * var(--panel-height)); }
+.fm-book { --panel-width: 11.6em; }
+.fm-left, .fm-right { top: 3.2em; width: calc(var(--panel-width) + .4em); height: 18.6em; }
+.fm-left { left: 4.6em; border-right: 0; border-radius: 1em 0 0 1em; transform-origin: 100% 50%; transform: perspective(40em) rotateY(14deg); }
+.fm-right { left: 16.6em; border-left: 0; border-radius: 0 1em 1em 0; transform-origin: 0 50%; animation: fm-book-right 8s ease-in-out infinite; }
+.fm-book .fm-desk { right: auto; width: calc(2 * var(--panel-width)); }
+.fm-right .fm-desk { left: calc(-1 * var(--panel-width)); }
+.fm-table .fm-w2, .fm-book .fm-w2 { top: 16%; bottom: 9%; }
+.fm-bot::after, .fm-right::after { content: ""; position: absolute; inset: 0; border: 0 solid rgba(var(--navy-rgb), .14); }
+.fm-bot::after { border-top-width: .14em; }
+.fm-right::after { border-left-width: .14em; }
 @keyframes fm-table-top {
-  0%, 4% { transform: perspective(40em) rotateX(62deg); }
+  0%, 4%, 100% { transform: perspective(40em) rotateX(62deg); }
   20%, 88% { transform: perspective(40em) rotateX(6deg); }
-  100% { transform: perspective(40em) rotateX(62deg); }
 }
-
-/* 4 本のように持つ：右の画面を、閉じかけたところから開く */
-.fm-book .fm-right { animation: fm-book-right 8s ease-in-out infinite; }
 @keyframes fm-book-right {
-  0%, 4% { transform: perspective(40em) rotateY(-72deg); }
+  0%, 4%, 100% { transform: perspective(40em) rotateY(-72deg); }
   20%, 88% { transform: perspective(40em) rotateY(-28deg); }
-  100% { transform: perspective(40em) rotateY(-72deg); }
 }
-
-/* 1 画面に窓は 1 つ（2026-11-21）。Mac の画面は、グラフの窓（.fm-w2）だけを画面いっぱいに映す。上の窓（.fm-w1）は出さない */
-.fm-fig .fm-w1 { display: none; }
-.fm-cover .fm-w2 { left: 8%; right: 8%; top: 10%; bottom: 29%; }
-.fm-open .fm-w2 { left: 8%; right: 8%; top: 10%; bottom: 10%; animation: none; }
-.fm-top .fm-w2 { left: 7%; right: 7%; top: 14%; bottom: 10%; }
-.fm-left .fm-w2 { left: 8%; right: 8%; top: 10%; bottom: 10%; }
-.fm-cover .fm-desk { --cx0: 28%; --cy0: 24%; --cx1: 60%; --cy1: 52%; }
-.fm-table .fm-desk { --cx0: 24%; --cy0: 34%; --cx1: 62%; --cy1: 60%; }
-.fm-book .fm-desk { --cx0: 28%; --cy0: 24%; --cx1: 58%; --cy1: 62%; }
-
-/* 1 閉じたまま：アプリのカバー画面と同じ形に（2026-11-22。android-client の App.kt「カバー画面」、仕様書 4.4）
-   Mac の画面はカバー画面いっぱい。その上に、小さなトラックパッドが左下に浮く（上に「⠿ トラックパッド」の取っ手）。右下には浮いたツールバー */
-.fm-cover .fm-w2 { left: 8%; right: 8%; top: 10%; bottom: 8%; background-position: 34% 46%, 56% 46%, 78% 46%; background-size: 14% 40%, 14% 40%, 14% 40%; }
-.fm-cover .fm-float { z-index: 3; left: 6%; bottom: 4%; width: 46%; height: 24%; border-radius: .6em; background: rgba(20, 32, 58, .8); border: .08em solid rgba(255, 255, 255, .4); box-shadow: 0 .4em 1em -.4em rgba(var(--navy-rgb), .7); overflow: hidden; }
-.fm-cover .fm-float::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; border-bottom: .06em solid rgba(255, 255, 255, .2); background:
-  linear-gradient(rgba(255, 255, 255, .75) 0 30%, transparent 30% 70%, rgba(255, 255, 255, .75) 70%) 10% 50% / .5em .3em no-repeat,
-  linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) 76% 50% / 52% .14em no-repeat,
-  rgba(255, 255, 255, .08); }
-.fm-cover .fm-float::after { left: 12%; top: 36%; width: 1.1em; height: 1.1em; animation-name: fm-finger-s; }
-@keyframes fm-finger-s {
-  0%, 24% { opacity: 0; transform: none; }
-  28% { opacity: 1; transform: none; }
-  52% { opacity: 1; transform: translate(.9em, .4em); }
-  55% { opacity: 1; transform: translate(.9em, .4em) scale(.7); }
-  58%, 74% { opacity: 1; transform: translate(.9em, .4em); }
-  80%, 100% { opacity: 0; transform: translate(.9em, .4em); }
-}
-.fm-cover .fm-dev::after { content: ""; position: absolute; z-index: 3; right: 6%; bottom: 5%; width: 34%; height: 7%; border-radius: 999px; background: radial-gradient(circle, var(--blue) 0 .14em, transparent .15em) 0 50% / 33.3% 100% repeat-x, rgba(255, 255, 255, .88); box-shadow: 0 .3em .8em -.3em rgba(var(--navy-rgb), .6); }
-.fm-cover .fm-desk { --cx0: 30%; --cy0: 22%; --cx1: 64%; --cy1: 42%; }
 
 /* 共感（席を離れたあとの困りごと）。番号つきの一覧（.scene-list）を 3 列で使う */
 .pains { background: var(--surface); padding-top: clamp(56px, 7vw, 90px); }
@@ -1230,7 +1190,6 @@
 .vm-bar { position: absolute; left: 50%; bottom: 1.2em; transform: translateX(-50%); display: flex; align-items: center; gap: .4em; padding: .45em; border-radius: 99em; background: rgba(11, 16, 32, .92); box-shadow: 0 .6em 1.4em -.6em rgba(var(--navy-rgb), .7); }
 .vk { position: relative; flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: #263257; color: #fff; font-size: 1.1em; font-weight: var(--weight-bold); }
 .vk small { font-size: .46em; font-weight: var(--weight-bold); white-space: nowrap; }
-.vm-grip { width: 1em; text-align: center; color: var(--on-dark-4); font-size: 1.1em; }
 /* 3-1 滑らせて、取り消し（6 秒）：12% 押す → 14–40% 話す → 40–56% 指を外へ → 取り消し → 66% 離す */
 .vm-field { position: absolute; left: 1.2em; right: 1.2em; top: 1em; height: 2.2em; display: flex; align-items: center; padding-inline: .6em; background: #fff; border: .12em solid var(--blue); border-radius: .6em; }
 .vm-field .caret { width: .14em; height: 1.2em; margin: 0; vertical-align: 0; }
@@ -1251,25 +1210,25 @@
   67%, 100% { opacity: 0; transform: translate(1.9em, -3.4em) scale(1.4); }
 }
 @keyframes vm-tag { 0%, 47% { opacity: 0; transform: translateY(.4em); } 51%, 74% { opacity: 1; transform: none; } 79%, 100% { opacity: 0; transform: none; } }
-/* 3-2 バーを、好きな場所へ（7 秒）：下で窓に重なっている → 16–40% 右上へ動かす → 58–82% 戻す */
+/* 3-2 バーを動かす → ≡ を押して畳む → もう一度押して開く（8 秒） */
 .vm-move .vm-in { font-size: 5cqw; }
 .vm-win { position: absolute; left: 1.2em; top: 1.2em; bottom: 1.2em; width: 8em; display: flex; flex-direction: column; gap: .7em; background: #fff; border-radius: .5em; box-shadow: 0 .5em 1.2em -.6em rgba(var(--navy-rgb), .5); overflow: hidden; }
 .vm-win b { flex: none; height: 1em; background: var(--navy); }
 .vm-win i { flex: none; height: .5em; margin-inline: .8em; border-radius: .3em; background: #28508f; }
 .vm-win i:nth-of-type(2n) { width: 55%; background: #8fb0e8; }
-.vm-drag { position: absolute; left: 0; right: 0; bottom: 1em; display: flex; justify-content: center; animation: vm-drag 7s ease-in-out infinite; }
-.vm-move .vm-bar { position: relative; left: auto; bottom: auto; transform: none; }
-.vm-move .vm-bar::after { content: ""; position: absolute; z-index: 2; left: .1em; top: 50%; width: 1.9em; height: 1.9em; border-radius: 50%; background: rgba(var(--ink-rgb), .3); border: .16em solid rgba(255, 255, 255, .95); opacity: 0; animation: vm-grab 7s ease infinite; }
-@keyframes vm-drag { 0%, 16% { transform: none; } 40%, 58% { transform: translate(4.4em, -7.2em); } 82%, 100% { transform: none; } }
+.vm-drag { position: absolute; left: 4.8em; bottom: 1em; animation: vm-drag 8s ease-in-out infinite; }
+.vm-move .vm-bar { position: relative; left: auto; bottom: auto; gap: 0; transform: none; }
+.vm-grip { flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: #263257; color: #fff; font-size: 1.1em; }
+.vm-move-keys { display: flex; gap: .4em; max-width: 8em; overflow: hidden; animation: vm-move-keys 8s ease-in-out infinite; }
+.vm-move-keys .vk:first-child { margin-left: .4em; }
+.vm-move .vm-bar::after { content: ""; position: absolute; z-index: 2; left: 1.55em; top: 50%; width: 1.9em; height: 1.9em; border-radius: 50%; background: rgba(var(--ink-rgb), .3); border: .16em solid rgba(255, 255, 255, .95); animation: vm-grab 8s ease infinite; }
+@keyframes vm-drag { 0%, 12%, 98%, 100% { transform: none; } 34%, 89% { transform: translate(3.6em, -7.2em); } }
+@keyframes vm-move-keys { 0%, 44%, 75%, 100% { max-width: 8em; } 51%, 68% { max-width: 0; } }
 @keyframes vm-grab {
-  0%, 8% { opacity: 0; transform: translateY(-30%) scale(1.5); }
-  12% { opacity: 1; transform: translateY(-30%) scale(1); }
-  14%, 41% { opacity: 1; transform: translateY(-30%) scale(.86); }
-  46%, 50% { opacity: 0; transform: translateY(-30%) scale(1.4); }
-  54% { opacity: 1; transform: translateY(-30%) scale(1); }
-  56%, 83% { opacity: 1; transform: translateY(-30%) scale(.86); }
-  88%, 100% { opacity: 0; transform: translateY(-30%) scale(1.4); }
+  0%, 6%, 41%, 56%, 65%, 81%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+  12%, 34%, 44%, 68% { opacity: 1; transform: translate(-50%, -50%) scale(.88); }
 }
+
 /* 3-3 ボタンを、入れ替え（7 秒）：右の 3 個が、上のキー（esc・←・→）に順に替わり、また戻る */
 .vm-swap .vm-in { font-size: 7cqw; }
 .vm-swap .vk { width: 2.36em; height: 2.36em; }
@@ -1823,7 +1782,7 @@
   .voice-phase { display: none; }
   .voice-compare *, .voice-compare *::after { animation-delay: -5.2s !important; animation-play-state: paused !important; }
   .vm-cancel *, .vm-cancel *::after { animation-delay: -3.5s !important; animation-play-state: paused !important; }
-  .vm-move *, .vm-move *::after { animation-delay: -3.3s !important; animation-play-state: paused !important; }
+  .vm-move *, .vm-move *::after { animation-delay: -4.8s !important; animation-play-state: paused !important; }
   .vm-swap * { animation-delay: -2.8s !important; animation-play-state: paused !important; }
   /* 使い方：3 つとも終わったところ（92%）で止める */
   .how-steps *, .how-steps *::before, .how-steps *::after { animation-delay: -12.9s !important; animation-play-state: paused !important; }
