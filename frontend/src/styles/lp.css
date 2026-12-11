@@ -1827,13 +1827,13 @@
 .hshot.is-armed .hshot-fimg.is-closed, .hshot.is-armed .hshot-chip.is-closed-label { opacity: 1; }
 .hshot.is-armed .hshot-fimg.is-open, .hshot.is-armed .hshot-chip.is-open-label, .hshot.is-armed .hshot-crease, .hshot.is-armed .hshot-ring,
 .hshot.is-armed .hshot-chip.is-tap, .hshot.is-armed .hshot-fbody::before, .hshot.is-armed .hshot-fbody::after { opacity: 0; }
-.hshot.is-play .hshot-fbody { animation: hshot-widen 1.1s cubic-bezier(.55, .05, .25, 1) .6s both; }
-.hshot.is-play .hshot-fimg.is-closed { animation: hshot-out .6s ease .8s both; }
-.hshot.is-play .hshot-fimg.is-open { animation: hshot-in .6s ease .8s both; }
-.hshot.is-play .hshot-chip.is-closed-label { animation: hshot-out .3s ease .7s both; }
-.hshot.is-play .hshot-chip.is-open-label { animation: hshot-in .4s ease 1.5s both; }
-.hshot.is-play .hshot-crease, .hshot.is-play .hshot-fbody::before, .hshot.is-play .hshot-fbody::after { animation: hshot-in .4s ease 1.6s both; }
-.hshot.is-play .hshot-ring, .hshot.is-play .hshot-chip.is-tap { animation: hshot-in .45s ease 2s both; }
+.hshot.is-play .hshot-fbody { animation: hshot-widen 1.3s cubic-bezier(.55, .05, .25, 1) 1.6s both; } /* 閉じた形を 1.6 秒見せてから広げる（2026-12-12、オーナーの依頼で 1 秒遅く・少しゆっくりに） */
+.hshot.is-play .hshot-fimg.is-closed { animation: hshot-out .7s ease 1.85s both; }
+.hshot.is-play .hshot-fimg.is-open { animation: hshot-in .7s ease 1.85s both; }
+.hshot.is-play .hshot-chip.is-closed-label { animation: hshot-out .3s ease 1.7s both; }
+.hshot.is-play .hshot-chip.is-open-label { animation: hshot-in .4s ease 2.75s both; }
+.hshot.is-play .hshot-crease, .hshot.is-play .hshot-fbody::before, .hshot.is-play .hshot-fbody::after { animation: hshot-in .4s ease 2.85s both; }
+.hshot.is-play .hshot-ring, .hshot.is-play .hshot-chip.is-tap { animation: hshot-in .45s ease 3.3s both; }
 @keyframes hshot-widen { from { width: 50%; } to { width: 100%; } }
 @keyframes hshot-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hshot-out { from { opacity: 1; } to { opacity: 0; } }
