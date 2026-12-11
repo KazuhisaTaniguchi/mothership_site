@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SkipLink } from "@/components/SkipLink";
 import { Analytics } from "@/components/Analytics";
+import { CampaignLinks } from "@/components/CampaignLinks";
 import { FigureMotion } from "@/components/FigureMotion";
 import "./globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <FigureMotion />
         <Analytics />
+        <CampaignLinks />
       </body>
     </html>
   );

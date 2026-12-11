@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
           <p className="legal-hero-lead">あなたのMacの画面は、あなたのデバイスにだけ。<br />MOTHERSHIPが、どんな情報を、どう扱うかをまとめました。</p>
           <dl className="legal-dates">
             <div><dt>制定日</dt><dd>2026年11月21日</dd></div>
-            <div><dt>最終更新日</dt><dd>2026年12月1日</dd></div>
+            <div><dt>最終更新日</dt><dd>2026年12月12日</dd></div>
           </dl>
         </div>
       </section>
@@ -165,6 +165,7 @@ export default function PrivacyPolicy() {
       
             <h3>クッキーとアクセス解析</h3>
             <p>ウェブサイトの使われ方を調べて改善するために、Googleの「Google Analytics」を使っています。画面の下の確認で「同意する」を選んだ場合にだけ、解析のためのクッキーを使い、見たページ、おおよその地域、ブラウザーや端末の種類などを記録します。この情報で、個人を特定することはしません。同意しない場合、解析のクッキーは使いません。選んだ内容は、フッターの「クッキーの設定」からいつでも変えられます。広告のためのクッキーは使っていません。</p>
+            <p>App Store・Google Playへのボタンを押したときは、どこから来たか（「x」「google」などのサイトの名前と、リンクに付いていたキャンペーンの名前だけ）をストアへのリンクに付けて、Apple・Googleがまとめる数字で、来た元ごとのダウンロードの数を確かめます。この名前は、ブラウザーのタブを閉じると消える場所（セッションストレージ）に一時的に覚えるもので、クッキーは使わず、個人を特定することもしません。</p>
             <p>お問い合わせのページでは、機械による送信（迷惑メール）を防ぐために、Googleの「reCAPTCHA」を使っています。このページを開くと、IPアドレス、ブラウザーの情報、ページの中での操作、Googleのクッキーなどが、Googleに送られます。これらの情報は、Googleのプライバシーポリシーと利用規約にしたがって扱われます。お問い合わせのページ以外では、reCAPTCHAを読み込みません。</p>
           </section>
       
@@ -312,7 +313,7 @@ export default function PrivacyPolicy() {
           </section>
       
           <div className="legal-end">
-            <p>本ポリシーは、2026年11月21日から適用します（2026年12月1日改定）。</p>
+            <p>本ポリシーは、2026年11月21日から適用します（2026年12月12日改定）。</p>
             <p><Link href="/terms-of-service/">利用規約</Link>もあわせてご覧ください。</p>
             <p><Link href="/">← トップページへ</Link></p>
           </div>
