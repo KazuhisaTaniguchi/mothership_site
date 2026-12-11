@@ -126,3 +126,8 @@
 @media (max-width: 640px) {
   .legal > .callout:first-child { margin-top: 0; }
 }
+
+/* ---- スマホ・タブレット：目次のリンクは高さ 44px 以上に（2026-12-12） ---- */
+@media (max-width: 900px) {
+  .legal-toc a { align-items: center; min-height: 44px; }
+}

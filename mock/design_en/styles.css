@@ -1849,6 +1849,12 @@ h2.faq-group { font-size: var(--text-subheading); }
   .brief-list span { font-size: 12.5px; }
 }
 
+/* ---- スマホ・タブレット：指で押すリンクは高さ 44px 以上に（2026-12-12） ---- */
+@media (max-width: 900px) {
+  .usecase-links { gap: 0 20px; align-items: center; }
+  .usecase-links a, .hero-textlink { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
 /* ==========================================================================
    英語版だけ（mock/design_en）
    ========================================================================== */

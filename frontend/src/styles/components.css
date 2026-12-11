@@ -122,9 +122,10 @@ kbd { font-family: var(--font-sans); font-size: var(--text-note); font-weight: v
 .footer-top nav a { text-decoration: none; color: var(--ink-2); }
 .footer-top nav a:hover { color: var(--blue-deep); }
 .footer-tagline { margin-top: 20px; font-size: var(--text-note); line-height: 1.7; color: var(--ink-2); }   /* サイトの説明の 1 行（検索向けでもある。2026-11-21） */
-.trademark { margin-top: 20px; font-size: 11.5px; line-height: 1.8; }
+.trademark { margin-top: 20px; font-size: 12px; line-height: 1.8; }
 .footer-bottom { display: flex; justify-content: space-between; margin-top: 26px; font-size: var(--text-note); }
 .footer-bottom a { text-decoration: none; }
+.footer-bottom small { font-size: 12px; }
 
 /* ---- 準備のカード（.vn-steps。2026-11-21）----
    声で書く準備の 3 つ（トップの「使うために必要なもの」、ヘルプの「声で書く準備」）。明るい背景が基本で、トップの暗い背景の色は styles.css の .voice-need で上書きする。
@@ -220,7 +221,7 @@ kbd { font-family: var(--font-sans); font-size: var(--text-note); font-weight: v
 /* 再生前：枠ぜんたいが押せる。見える札は、表紙の題とテロップの間（上から 75%）に置く */
 .sv-start { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .sv-start-pill { position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: .55em; padding: .5em 1.15em .5em .95em; border-radius: var(--radius-pill); background: var(--ink); color: var(--on-dark); font-size: clamp(12px, 2.9cqi, 17px); font-weight: var(--weight-bold); line-height: 1.4; white-space: nowrap; box-shadow: var(--shadow-button); transition: transform .2s ease, background-color .2s ease; }
-.sv-start-pill small { font-size: .82em; font-weight: var(--weight-regular, 400); opacity: .8; }
+.sv-start-pill small { font-size: max(12px, .82em); font-weight: var(--weight-regular, 400); opacity: .8; }
 .sv-start:hover .sv-start-pill { background: var(--blue-deep); transform: translate(-50%, -50%) scale(1.04); }
 .sv-start:focus-visible { outline: none; }
 .sv-start:focus-visible .sv-start-pill { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -256,3 +257,12 @@ figure.setup-video figcaption { margin-top: 10px; font-size: var(--text-note); l
 .sv-player:fullscreen .sv-seek::-webkit-slider-thumb { box-shadow: none; }
 .prep-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 18px; margin-top: 4px; scroll-margin-top: 96px; }
 @media (max-width: 760px) { .prep-videos { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ---- スマホ・タブレット：指で押す所は高さ 44px 以上に（2026-12-12） ---- */
+@media (max-width: 900px) {
+  .footer-top nav { gap: 0 22px; }
+  .footer-bottom { align-items: center; }
+  .footer-top nav a, .footer-top nav .consent-open, .footer-bottom a, .vn-more { display: inline-flex; align-items: center; min-height: 44px; }
+  .vn-more { margin-top: 0; }
+  .sv-chapters button { min-height: 44px; }
+}
