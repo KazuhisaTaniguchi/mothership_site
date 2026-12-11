@@ -29,8 +29,8 @@ const STRUCTURED_DATA = [
 const esc = (s: string) => s.replace(/&(?!#?\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export default async function Page() {
-  // 最新のお知らせ：英語版のある記事を 3 件まで。0 件のときは、節ごと出さない
-  const posts = (await getAllPostsEn()).slice(0, 3);
+  // 最新のお知らせ：英語版のある、いちばん新しい 1 件（2026-12-11 に 3 件から減らした）。0 件のときは、節ごと出さない
+  const posts = (await getAllPostsEn()).slice(0, 1);
   const items = posts.map((p) => `<li><a href="/en/news/${p.databaseId}/">${esc(p.title)}</a></li>`).join("");
   const news = posts.length > 0 ? (TOP.newsSection ?? "").replace("%%NEWS_ITEMS%%", items) : "";
   return (

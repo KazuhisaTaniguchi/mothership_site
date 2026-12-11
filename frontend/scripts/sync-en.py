@@ -13,8 +13,8 @@ FRONT = os.path.dirname(HERE)
 MOCK = os.path.join(os.path.dirname(FRONT), 'mock', 'design_en')
 rd = lambda p: open(os.path.join(MOCK, p), encoding='utf-8').read()
 
-PAGES = {'index': '/en/', 'help': '/en/help/', 'contact': '/en/contact/', 'news': '/en/news/', 'terms-of-service': '/en/terms-of-service/', 'privacy-policy': '/en/privacy-policy/', '404': '/en/'}
-JA = {'index': '/', 'help': '/help/', 'contact': '/contact/', 'news': '/news/', 'terms-of-service': '/terms-of-service/', 'privacy-policy': '/privacy-policy/', 'commercial-transactions': '/commercial-transactions/', '404': '/'}
+PAGES = {'index': '/en/', 'features': '/en/features/', 'faq': '/en/faq/', 'help': '/en/help/', 'contact': '/en/contact/', 'news': '/en/news/', 'terms-of-service': '/en/terms-of-service/', 'privacy-policy': '/en/privacy-policy/', '404': '/en/'}
+JA = {'index': '/', 'features': '/features/', 'faq': '/faq/', 'help': '/help/', 'contact': '/contact/', 'news': '/news/', 'terms-of-service': '/terms-of-service/', 'privacy-policy': '/privacy-policy/', 'commercial-transactions': '/commercial-transactions/', '404': '/'}
 def link(m):
     q, url = m.group(1), m.group(2)
     if re.match(r'(https?:|mailto:|#|/)', url): return m.group(0)
@@ -30,6 +30,9 @@ def clean(html):
     # セットアップ動画：モックの場所（../design/media/）を本番の /videos/ に。広い画面では 1920×1080 を読む（日本語の SetupVideo.tsx と同じ）
     html = re.sub(r'<source src="\.\./design/media/(setup-[\w-]+)\.mp4" type="video/mp4">', r'<source src="/videos/\1-1080.mp4" type="video/mp4" media="(min-width: 1000px)"><source src="/videos/\1.mp4" type="video/mp4">', html)
     html = html.replace('poster="../design/media/', 'poster="/videos/')
+    # LP の画像（2026-12-11）：モックは frontend/public/images/ を相対パスで見ている。本番は /images/
+    html = html.replace('src="../../frontend/public/', 'src="/')
+    assert '../../frontend/' not in html
     assert '../design/media/' not in html
     return re.sub(r'\n\s*\n+', '\n', html).strip()
 def page(name):
@@ -52,8 +55,14 @@ top['html'] = top['html'].replace(sec.group(0), '%%NEWS%%'); top['newsSection'] 
 out['top'] = top
 # よくある質問（検索エンジン向けの構造化データに使う。ページの <details> と同じ中身）
 plain = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', x))).strip()
-faq = [dict(q=plain(q), a=plain(a_)) for q, a_ in re.findall(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', top['html'], re.S)]
-assert len(faq) >= 20, len(faq)
+faqs = lambda h: [dict(q=plain(q), a=plain(a_)) for q, a_ in re.findall(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', h, re.S)]
+faq = faqs(top['html'])          # トップの 6 問（2026-12-11 から。全部は faq.html）
+assert len(faq) == 6, len(faq)
+out['features'] = page('features')   # 機能一覧（2026-12-11）
+out['faq'] = page('faq')             # よくある質問の全部（2026-12-11）
+all_faq = faqs(out['faq']['html'])
+assert len(all_faq) >= 20, len(all_faq)
+assert all(f in all_faq for f in faq), 'トップの質問が faq.html に無い'
 out['help'] = page('help')
 out['terms'] = page('terms-of-service')
 out['privacy'] = page('privacy-policy')
@@ -68,10 +77,11 @@ out['trademarks'] = [clean(x) for x in re.findall(r'<p class="trademark">(.*?)</
 
 ts = '// scripts/sync-en.py が、mock/design_en から書き出したもの。手で直さない（モックを直して、もう一度実行する）\n'
 ts += 'export type EnPage = { title: string; fullTitle: string; description: string; mainClass: string; html: string; newsSection?: string };\n'
-for k in ('top', 'help', 'contact', 'terms', 'privacy'):
+for k in ('top', 'features', 'faq', 'help', 'contact', 'terms', 'privacy'):
     ts += 'export const %s: EnPage = %s;\n' % (k.upper(), json.dumps(out[k], ensure_ascii=False))
 ts += 'export const TRADEMARKS: string[] = %s;\n' % json.dumps(out['trademarks'], ensure_ascii=False)
 ts += 'export const TOP_FAQ: { q: string; a: string }[] = %s;\n' % json.dumps(faq, ensure_ascii=False)
+ts += 'export const ALL_FAQ: { q: string; a: string }[] = %s;\n' % json.dumps(all_faq, ensure_ascii=False)
 open(os.path.join(FRONT, 'src/content/en/pages.ts'), 'w', encoding='utf-8').write(ts)
 
 # ---- en.css ----
@@ -134,4 +144,4 @@ import hashlib
 ver = hashlib.sha1(js.encode('utf-8')).hexdigest()[:10]
 open(os.path.join(FRONT, 'src/content/en/pages.ts'), 'a', encoding='utf-8').write('export const EN_JS_VERSION = "%s";\n' % ver)
 shutil.copyfile(os.path.join(MOCK, 'og.png'), os.path.join(FRONT, 'public/og-en.png'))
-print('pages:', {k: len(out[k]['html']) for k in ('top', 'help', 'contact', 'terms', 'privacy')}, 'en.css', len(css), 'en.js', len(js))
+print('pages:', {k: len(out[k]['html']) for k in ('top', 'features', 'faq', 'help', 'contact', 'terms', 'privacy')}, 'en.css', len(css), 'en.js', len(js))

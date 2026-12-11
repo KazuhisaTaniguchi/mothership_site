@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eefa">
+  <meta name="description" content="Answers about MOTHERSHIP: foldable phones, using it with AI like Claude Code and Codex, what you need for voice input, connecting from outside your home, security, pricing, and licenses.">
+  <title>Frequently asked questions | MOTHERSHIP</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 言語ごとのページ（モックなので相対パス。本番では絶対 URL にして、x-default も付ける） -->
+  <link rel="alternate" hreflang="en" href="faq.html">
+  <link rel="alternate" hreflang="ja" href="../design/faq.html">
+  <!-- デザインシステム（値 → 土台 → 部品）のあとに、下層ページの組み方（legal.css）と、LP の部品（styles.css） -->
+  <link rel="stylesheet" href="designSystem/tokens.css">
+  <link rel="stylesheet" href="designSystem/base.css">
+  <link rel="stylesheet" href="designSystem/components.css">
+  <link rel="stylesheet" href="legal.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- スマホのメニューとヘッダーの背景 -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="MOTHERSHIP home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="bm" x2="1" y2="1"><stop stop-color="#1e3ec0"/><stop offset=".55" stop-color="#385cf4"/><stop offset="1" stop-color="#38afee"/></linearGradient></defs><rect width="128" height="128" rx="27" fill="url(#bm)"/><path d="M60 28 22 86 49 80 60 91 60 75 48 70 60 54Z" fill="#fff"/><path d="M68 28 106 86 79 80 68 91 68 75 80 70 68 54Z" fill="#a8f8ff"/><path d="M64 86 72 98 64 105 56 98Z" fill="#fff"/></svg>
+        <span>MOTHERSHIP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="features.html">All features</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="faq.html">FAQ</a>
+        <span class="lang-switch" role="group" aria-label="Language"><a href="../design/faq.html" lang="ja" hreflang="ja" aria-label="日本語">JA</a><a href="faq.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a></span>
+        <a class="nav-cta" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 図で使い回す絵（ロゴの印と、QR コードふうの模様。模様は本物の QR コードではない） -->
+  <svg class="svg-defs" aria-hidden="true"><symbol id="hs-mark" viewBox="0 0 128 128"><path d="M60 28 22 86 49 80 60 91 60 75 48 70 60 54Z" fill="#fff"/><path d="M68 28 106 86 79 80 68 91 68 75 80 70 68 54Z" fill="#a8f8ff"/><path d="M64 86 72 98 64 105 56 98Z" fill="#fff"/></symbol><symbol id="hs-qr" viewBox="0 0 19 19"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM12 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM18 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h3v1h-3zM18 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM14 3h3v1h-3zM18 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h3v1h-3zM18 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM18 5h1v1h-1zM0 6h7v1h-7zM9 6h1v1h-1zM12 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM0 8h3v1h-3zM4 8h1v1h-1zM7 8h1v1h-1zM9 8h3v1h-3zM13 8h2v1h-2zM16 8h2v1h-2zM1 9h1v1h-1zM6 9h1v1h-1zM8 9h2v1h-2zM11 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM3 10h1v1h-1zM8 10h1v1h-1zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM8 11h2v1h-2zM11 11h3v1h-3zM15 11h2v1h-2zM0 12h7v1h-7zM10 12h3v1h-3zM15 12h4v1h-4zM0 13h1v1h-1zM6 13h1v1h-1zM10 13h4v1h-4zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h1v1h-1zM9 14h1v1h-1zM14 14h3v1h-3zM18 14h1v1h-1zM0 15h1v1h-1zM2 15h3v1h-3zM6 15h1v1h-1zM8 15h10v1h-10zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h5v1h-5zM18 16h1v1h-1zM0 17h1v1h-1zM6 17h1v1h-1zM8 17h3v1h-3zM12 17h2v1h-2zM16 17h1v1h-1zM18 17h1v1h-1zM0 18h7v1h-7zM12 18h3v1h-3zM18 18h1v1h-1z" fill="#14203a"/></symbol></svg>
+
+  <main id="main">
+    <section class="legal-hero" aria-labelledby="page-title">
+      <div class="legal-hero-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="pill pill-glass">FAQ</p>
+        <h1 id="page-title">Frequently asked questions</h1>
+        <p class="legal-hero-lead">Foldable phones, using it with AI, voice input, connecting from outside, security, and pricing.<br>Can't find your answer? <a href="contact.html">Contact us</a>.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-label="Questions and answers">
+      <div class="wrap faq-wrap">
+
+<h2 class="faq-group">Foldable phones</h2>
+          <div class="faq-list">
+            <details><summary>Which foldable phones does it work on?</summary><p>It's built to run on foldable phones with Android 13 or later. So far, we've tested it on an actual Galaxy Z Fold7. We'll announce other models as we test them.</p></details>
+            <details><summary>Can I use it on the cover screen?</summary><p>Yes. Your Mac fills the cover screen. In the next Android version, you can tap and scroll directly on the screen. In your Galaxy's settings, allow apps to keep running on the cover screen when you close the phone.</p></details>
+            <details><summary>How do I use it half-folded?</summary><p>Fold the phone halfway while you're connected. Your Mac fills both halves. In the next Android version, you can use When Half Open settings to split the screen and put a trackpad and keyboard on one half.</p></details>
+            <details><summary>How is this different from Samsung DeX or ordinary screen sharing?</summary><p>DeX lets you use your phone's apps on a big, desktop-style screen. MOTHERSHIP goes the other way: it lets you control your Mac at home from your phone. And where ordinary screen sharing shrinks your Mac's screen, MOTHERSHIP adds a display to your Mac in the same shape as the screen in your hand, so text appears at a size you can actually read.</p></details>
+            <details><summary>Can I control Claude Code or Codex while I'm out?</summary><p>Yes. MOTHERSHIP shows your Mac's screen as it is and lets you control it, so terminal-based tools like Claude Code and Codex work just as they always do. To connect from outside your home, install Tailscale on your Mac and your phone. MOTHERSHIP has no AI features of its own.</p></details>
+          </div>
+
+                  <h2 class="faq-group">AI and everyday use</h2>
+        <div class="faq-list">
+          <details><summary>Which AI tools does it work with?</summary><p>Any AI that runs on your Mac. MOTHERSHIP shows your Mac's screen as it is and lets you control it. Terminal-based AI, the AI in your editor, the AI in your browser: they all work exactly as they do at your desk. There's nothing to configure on the AI side. MOTHERSHIP has no AI features of its own.</p></details>
+          <details><summary>Will it notify me when my AI finishes?</summary><p>No. MOTHERSHIP shows your Mac's screen and lets you control it; it doesn't have a feature that tells you when a job is done. The idea is to open it whenever you're curious and see how things are going.</p></details>
+          <details><summary>Can I really read terminal text on a phone-size screen?</summary><p>Yes. Your Mac gets a dedicated display in the same shape as your device, so text isn't shrunk. Pinch to zoom when you want a closer look. For lots of fine print, the Text Priority picture-quality mode is a good fit.</p></details>
+          <details><summary>How is it different from other remote desktop apps?</summary><p>It's the way it shows your screen. Rather than mirroring your Mac's monitor as it is, MOTHERSHIP gives your Mac a dedicated display in the same shape as your device, so text isn't shrunk even on a small screen. You can also write by voice (it works with Aqua Voice), and it's a one-time purchase.</p></details>
+          <details><summary>What kind of work is it good for?</summary><p>Work where you need a good look at text and the screen: checking on jobs you've handed to AI and giving the next instruction, programming, working in documents or a browser, reviewing designs. It's not suited to fast-action games.</p></details>
+            <details><summary>Does it work on Android tablets?</summary><p>Yes. The same app installs on tablets running Android 13 or later, from the same Google Play listing. On a tablet it works like the iPad app, with a virtual display shaped to the screen and a larger keyboard.</p></details>
+          <details><summary>Can it control Windows PCs?</summary><p>No. It controls Macs only. You can control your Mac from an iPhone, iPad, Android phone or tablet, or another Mac.</p></details>
+        </div>
+
+        <h2 class="faq-group">Voice input</h2>
+        <div class="faq-list">
+          <details><summary>What do I need for voice input?</summary><p>On your Mac, install Aqua Voice (a dictation app from another company) and BlackHole 2ch (a free virtual audio driver), then set Aqua Voice's microphone to BlackHole 2ch. After that, just talk while holding the 🎤 button on your device.</p></details>
+          <details><summary>Can I use MOTHERSHIP without Aqua Voice?</summary><p>Yes. Aqua Voice is needed only for voice input. Everything else, such as viewing the screen, controlling by touch, and typing on the keyboard, works without it.</p></details>
+          <details><summary>Is my voice stored anywhere?</summary><p>MOTHERSHIP doesn't store your voice. Audio is sent directly from your device to your Mac, where it's handed to Aqua Voice. For how Aqua Voice handles audio, please see Aqua Voice's own documentation.</p></details>
+        </div>
+
+        <h2 class="faq-group">Away from home and Mac status</h2>
+        <div class="faq-list">
+          <details><summary>Can I use it when I'm out?</summary><p>Yes. Install Tailscale (a VPN service that's free for personal use) on your Mac and your device, and you can connect from anywhere. You don't need to change any router settings.</p></details>
+          <details><summary>Do I have to leave my Mac on while I'm out?</summary><p>Yes. If your Mac goes to sleep, you can't connect from outside. Turn on “Keep Mac awake while waiting” in MOTHERSHIP HOST. Mac laptops may go to sleep when the lid is closed.</p></details>
+          <details><summary>What if my Mac is locked?</summary><p>With MOTHERSHIP for Mac, you can unlock the Mac you're connecting to by entering its password.</p></details>
+          <details><summary>Does it work after my Mac restarts?</summary><p>Until you log in to your Mac, MOTHERSHIP HOST isn't running, so you can't connect. Once you've logged in, it starts listening automatically (if Open at Login is turned on).</p></details>
+          <details><summary>How much data does it use?</summary><p>It adjusts automatically to what's happening on screen and to your connection. While the screen is still, almost no data is sent.</p></details>
+          <details><summary>Can several devices connect at the same time?</summary><p>Only one device can be connected to a Mac at a time. If you connect from another device, the connection switches to that one.</p></details>
+        </div>
+
+        <h2 class="faq-group">Security</h2>
+        <div class="faq-list">
+          <details><summary>Do my screen and input pass through someone's server?</summary><p>Not through MOTHERSHIP servers. At home, your Mac and your device talk directly over your home network. Away from home, they talk directly over Tailscale's encrypted network.</p></details>
+          <details><summary>Do I need to create an account?</summary><p>MOTHERSHIP has no accounts. Scan the QR code shown on your Mac and you're ready to go. You'll need a Tailscale account only if you want to connect from outside your home.</p></details>
+          <details><summary>What permissions does my Mac need?</summary><p>Two: Screen Recording (to show your Mac's screen) and Accessibility (to pass along keyboard and mouse input). You can open the right settings pane from the MOTHERSHIP HOST menu.</p></details>
+          <details><summary>What if I lose my device?</summary><p>In the MOTHERSHIP HOST menu, open Registered Devices and delete that device. Once it's deleted, it can no longer connect.</p></details>
+        </div>
+
+        <h2 class="faq-group">Pricing</h2>
+        <div class="faq-list">
+          <details><summary>Is there a monthly fee?</summary><p>No. After the 14-day trial, a single purchase is all you need.</p></details>
+          <details><summary>I have two Macs. Do I need to buy it twice?</summary><p>No. One purchase covers up to three Macs.</p></details>
+          <details><summary>What if I replace a Mac, or want to use it with a fourth one?</summary><p>On your device, go to Settings &gt; License and remove a Mac you no longer use. That frees up a slot for another Mac. You can remove a Mac without connecting to it only once every 90 days. Before you part with a Mac, it's safest to remove its license first, using “Remove license from this Mac” in the MOTHERSHIP HOST menu.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-cta" aria-labelledby="page-cta-title">
+      <div class="wrap">
+        <div class="page-cta-inner">
+          <h2 id="page-cta-title">Try everything free for 14 days.</h2>
+          <p>One-time purchase, no subscription. Available now for iPhone, iPad, and Mac.</p>
+          <a class="btn btn-primary" href="index.html#download">Try it free for 14 days <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span>MOTHERSHIP</span></a>
+        <nav aria-label="Footer navigation"><a href="index.html#features">Features</a><a href="features.html">All features</a><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="index.html#download">Download</a><a href="help.html">Help</a><a href="news.html">News</a><a href="terms-of-service.html">Terms of Service</a><a href="privacy-policy.html">Privacy Policy</a><a href="../design/commercial-transactions.html" hreflang="ja">Legal Notice (Japan, in Japanese)</a><a href="contact.html">Contact</a><a class="nav-lang" href="../design/faq.html" lang="ja" hreflang="ja">日本語</a></nav>
+      </div>
+      <p class="footer-tagline">MOTHERSHIP is a Mac remote desktop app for foldable phones, iPhone, iPad, and Android.</p>
+      <p class="trademark">Mac, macOS, iPhone, iPad, iPadOS, App Store, Face ID, Touch ID, and Mission Control are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The iPhone trademark is used in Japan under license from Aiphone K.K. Android and Google Play are trademarks of Google LLC. Galaxy Z Fold and Samsung DeX are trademarks or registered trademarks of Samsung Electronics Co., Ltd. Tailscale is a trademark of Tailscale Inc. Claude Code is a trademark of Anthropic PBC, and Codex is a trademark of OpenAI. Aqua Voice and BlackHole are trademarks or product names of their respective owners.</p>
+      <p class="trademark">MOTHERSHIP is an independently developed app. It is not certified, sponsored, or endorsed by Apple Inc., Google LLC, Samsung Electronics Co., Ltd., Anthropic PBC, OpenAI, Tailscale Inc., or the maker of Aqua Voice.</p>
+      <div class="footer-bottom"><small>© 2026 MOTHERSHIP</small><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>

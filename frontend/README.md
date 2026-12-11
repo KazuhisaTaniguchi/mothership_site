@@ -15,6 +15,8 @@
 | URL | 中身 | ファイル |
 |---|---|---|
 | `/` | LP（`mock/design/index.html` を JSX にしたもの。WordPress は使わない） | `src/app/page.tsx` |
+| `/features/` | 機能一覧（2026-12-11。LP から外した段をそのまま移したもの。モックは `mock/design/features.html`） | `src/app/features/page.tsx` |
+| `/faq/` | よくある質問の全部（2026-12-11。中身は `src/content/faq.ts`。LP には 6 問だけ） | `src/app/faq/page.tsx` |
 | `/news/` | お知らせの一覧（投稿・新しい順） | `src/app/news/page.tsx` |
 | `/news/{投稿ID}/` | お知らせ（WordPress の投稿。ID は databaseId） | `src/app/news/[id]/page.tsx` |
 | `/{固定ページの URL}/` | 固定ページ（WordPress の URL のまま。親子ページは `/親/子/`） | `src/app/[...slug]/page.tsx` |
@@ -26,7 +28,8 @@ WordPress で「ホームページ」に設定した固定ページは書き出�
 - `src/styles/tokens.css`・`base.css`・`components.css` は `mock/design/designSystem/` の写し、`lp.css` は `mock/design/styles.css` の写し。**直すときは mock 側と両方を直す**。
 - `src/styles/content.css` は、お知らせ・固定ページ用（このプロジェクトで足したもの。値はトークンだけを使う）。
 - ヘッダーの開閉・スクロール（`SiteHeader.tsx`）と HERO のアニメ（`HeroPlayer.tsx`）は `mock/design/script.js` を移したもの。
-- HERO のアニメは `src/components/HeroFold.tsx`（Fold7。CSS は `src/styles/hero-fold.css`）。（2026-11-21：HERO を Fold7 のアニメに作り直したので、動画に替わる仕組みは無くなった。実機の動画に替えるときは、モックは `index.html` の `.hx` の中、本番は `frontend/src/components/HeroFold.tsx` を差し替える）
+- **2026-12-11：LP を 16 段から 7 段に組み替えた**（Obsidian「LP改善の相談（2026-12-11）」）。HERO の絵はアプリの実際の画面（`public/images/lp/`、日英。もとは `mothership_apps/screenshots/ios/2026-12-10(-en)/source/`）。HERO の Fold7 のアニメ（`HeroFold.tsx`・`hero-fold.css`・`mock/design/tools/hero-fold/build.py`）は、いまはどのページでも使っていない（`build.py` はトップの `<!-- hx -->` の印が無いので、そのままでは動かない）。外した段は `/features/`、質問の全部は `/faq/`
+- （以下は 2026-12-10 までの HERO）HERO のアニメは `src/components/HeroFold.tsx`（Fold7。CSS は `src/styles/hero-fold.css`）。（2026-11-21：HERO を Fold7 のアニメに作り直したので、動画に替わる仕組みは無くなった。実機の動画に替えるときは、モックは `index.html` の `.hx` の中、本番は `frontend/src/components/HeroFold.tsx` を差し替える）
 
 ## 使い方
 

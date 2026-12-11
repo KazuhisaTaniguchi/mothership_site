@@ -21,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 日本語と英語の両方にあるページ
   const both: { path: string; freq: Entry["changeFrequency"]; pri: number }[] = [
     { path: "/", freq: "weekly", pri: 1 },
+    { path: "/features/", freq: "monthly", pri: 0.8 },
+    { path: "/faq/", freq: "monthly", pri: 0.7 },
     { path: "/help/", freq: "monthly", pri: 0.8 },
     { path: "/contact/", freq: "yearly", pri: 0.4 },
     { path: "/terms-of-service/", freq: "yearly", pri: 0.3 },

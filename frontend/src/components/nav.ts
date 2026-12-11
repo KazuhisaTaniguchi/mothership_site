@@ -1,19 +1,20 @@
-// ヘッダーとフッターのリンク。LP の各節へは「/#…」で飛ぶ（ほかのページからでも戻れるように）
+// ヘッダーとフッターのリンク。LP の各節へは「/#…」で飛ぶ（ほかのページからでも戻れるように）。
+// 2026-12-11：LP を短くしたので、「声で入力」の代わりに機能一覧（/features/）、よくある質問は全問のページ（/faq/）へ
 export const NAV_ITEMS = [
   { href: "/#features", label: "特長" },
-  { href: "/#voice", label: "声で入力" },
+  { href: "/features/", label: "機能一覧" },
   { href: "/#how", label: "使い方" },
   { href: "/#pricing", label: "料金" },
-  { href: "/#faq", label: "よくある質問" },
+  { href: "/faq/", label: "よくある質問" },
 ] as const;
 
 // 英語（/en/…）
 export const NAV_ITEMS_EN = [
   { href: "/en/#features", label: "Features" },
-  { href: "/en/#voice", label: "Voice" },
+  { href: "/en/features/", label: "All features" },
   { href: "/en/#how", label: "How it works" },
   { href: "/en/#pricing", label: "Pricing" },
-  { href: "/en/#faq", label: "FAQ" },
+  { href: "/en/faq/", label: "FAQ" },
 ] as const;
 
 // ダウンロード（/#download）へのリンクの文言（日本語）。ヘッダー・フッター・HERO・404 がここを使う。
