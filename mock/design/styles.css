@@ -1790,24 +1790,29 @@
 .hero-textlink { margin-left: 6px; font-weight: var(--weight-bold); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .hero-textlink:hover { color: var(--blue-deep); }
 .hero-note b { color: var(--ink); }
-/* ---- HERO の絵：家の Mac ＋ 手もとの iPhone（実際の画面）。iPhone は下を見せ、「許可する」を枠で囲む ---- */
+/* ---- HERO の絵：家の Mac ＋ 開いた折りたたみスマホ（実際の画面）。2026-12-11 夜、iPhone（上が切れて見えた）から差し替え。
+        全体を cqw（.hshot の幅に対する割合）で組むので、どの幅でも同じ形のまま縮む。端末の枠は特定の機種に寄せない絵 ---- */
 .hero-shot { margin: 0; }
-.hshot { position: relative; width: 100%; max-width: 580px; aspect-ratio: 580 / 560; margin: 0 auto; }
-.hshot-mac { position: absolute; left: 0; top: 4.6%; width: 76%; }
-.hshot-scr { padding: 1.6%; border-radius: 14px; background: #0c1428; box-shadow: 0 30px 70px rgba(var(--navy-rgb), .25); }
-.hshot-scr img { display: block; width: 100%; height: auto; border-radius: 7px; }
-.hshot-neck { display: block; width: 17%; height: 34px; margin: 0 auto; background: linear-gradient(#b9c4dc, #cfd8ea); }
-.hshot-foot { display: block; width: 36%; height: 9px; margin: 0 auto; border-radius: 6px 6px 2px 2px; background: #c3cde2; }
-.hshot-phone { position: absolute; right: 0; bottom: 0; width: 47%; height: 86%; overflow: hidden; border-radius: 0 0 40px 40px; }
-.hshot-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; border-radius: 40px; background: #0c1428; box-shadow: 0 26px 60px rgba(var(--navy-rgb), .38); }
-.hshot-img { position: relative; }
-.hshot-img img { display: block; width: 100%; height: auto; border-radius: 31px; }
-/* 「許可する」のボタン：画像の上から 61.7–64.4%、左から 11.9–52.0%（日本語・英語とも同じ位置） */
-.hshot-ring { position: absolute; left: 10.4%; top: 61%; width: 43.2%; height: 4.2%; border: 3px solid var(--blue); border-radius: 12px; box-shadow: 0 0 0 6px rgba(var(--blue-rgb), .2); }
-.hshot-chip { position: absolute; z-index: 3; padding: 7px 13px; border-radius: var(--radius-pill); background: #fff; color: var(--ink); font-size: 13px; font-weight: var(--weight-bold); white-space: nowrap; box-shadow: 0 8px 22px rgba(var(--ink-rgb), .16); }
-.hshot-chip.is-mac { left: 4%; top: 0; }
-.hshot-chip.is-phone { right: 3%; top: 9%; }
-.hshot-chip.is-tap { right: 41%; top: 58%; background: var(--blue); color: #fff; }
+.hshot { position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 560; margin: 0 auto; container-type: inline-size; }
+.hshot-mac { position: absolute; left: 0; top: 6%; width: 64%; }
+.hshot-scr { padding: 1.4cqw; border-radius: 2.2cqw; background: #0c1428; box-shadow: 0 5cqw 11cqw rgba(var(--navy-rgb), .22); }
+.hshot-scr img { display: block; width: 100%; height: auto; border-radius: 1cqw; }
+.hshot-neck { display: block; width: 17%; height: 5.2cqw; margin: 0 auto; background: linear-gradient(#b9c4dc, #cfd8ea); }
+.hshot-foot { display: block; width: 36%; height: 1.5cqw; margin: 0 auto; border-radius: 1cqw 1cqw .3cqw .3cqw; background: #c3cde2; }
+.hshot-fold { position: absolute; right: 0; bottom: 6%; width: 74%; padding: 1.5cqw; border-radius: 4cqw; background: #111a2e; box-shadow: 0 5cqw 12cqw rgba(var(--navy-rgb), .38), inset 0 0 0 .35cqw #2a3654; }
+/* 折り目：枠の上下にちょうつがい、画面の真ん中に折り目の影（タブレットに見えないように、はっきりめに） */
+.hshot-fold::before, .hshot-fold::after { content: ""; position: absolute; left: 50%; width: 3.4cqw; height: 1.5cqw; transform: translateX(-50%); background: linear-gradient(90deg, #070c18, #3a4766 50%, #070c18); }
+.hshot-fold::before { top: 0; border-radius: 0 0 .6cqw .6cqw; }
+.hshot-fold::after { bottom: 0; border-radius: .6cqw .6cqw 0 0; }
+.hshot-fscr { position: relative; border-radius: 2.6cqw; overflow: hidden; background: #fff; }
+.hshot-fscr img { display: block; width: 100%; height: auto; }
+.hshot-crease { position: absolute; top: 0; bottom: 0; left: 50%; width: 5%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(10, 20, 50, .10) 30%, rgba(10, 20, 50, .22) 47%, rgba(255, 255, 255, .55) 50%, rgba(10, 20, 50, .22) 53%, rgba(10, 20, 50, .10) 70%, transparent); }
+/* 「許可する」のボタン：画像の上から 65.2–71.0%、左から 8.2–29.4%（日本語・英語とも同じ位置） */
+.hshot-ring { position: absolute; z-index: 2; left: 7.4%; top: 64.4%; width: 22.8%; height: 7.4%; border: .5cqw solid var(--blue); border-radius: 1.6cqw; box-shadow: 0 0 0 1.1cqw rgba(var(--blue-rgb), .22); }
+.hshot-chip { position: absolute; z-index: 3; padding: 1.1cqw 2.2cqw; border-radius: var(--radius-pill); background: #fff; color: var(--ink); font-size: max(11px, 2.3cqw); font-weight: var(--weight-heavy); white-space: nowrap; box-shadow: 0 1.4cqw 3.6cqw rgba(var(--ink-rgb), .16); }
+.hshot-chip.is-mac { left: 3%; top: 0; }
+.hshot-chip.is-fold { right: 3%; top: 30%; }
+.hshot-chip.is-tap { left: 1%; top: 73%; background: var(--blue); color: #fff; }
 .hero-shot-cap { margin-top: 12px; font-size: var(--text-caption); color: var(--ink-3); }
 
 /* ---- 3 つの柱：実画面の 3 コマ（開く → 押す → 話す）---- */
@@ -1859,15 +1864,8 @@ h2.faq-group { font-size: var(--text-subheading); }
 @media (max-width: 860px) {
   .hero-actions { flex-direction: column; }
   .hero-textlink { margin-left: 0; }
-  /* スマホの HERO の絵：高さを抑えて、iPhone は「許可する」のあたりだけを見せる */
-  .hshot { max-width: 340px; aspect-ratio: auto; height: 300px; overflow: hidden; }
-  .hshot-mac { top: 34px; width: 74%; }
-  .hshot-phone { width: 60%; height: 100%; border-radius: 0; }
-  .hshot-body { top: 0; bottom: auto; transform: translateY(-48%); }
-  .hshot-chip { padding: 5px 10px; font-size: 11.5px; }
-  .hshot-chip.is-mac { left: 0; top: 0; }
-  .hshot-chip.is-phone { right: 0; top: 0; }
-  .hshot-chip.is-tap { right: 2%; top: 82px; }
+  .hshot { max-width: 400px; }
+  .hero-shot-cap { text-align: center; }
   .step-shot { height: 220px; }
 }
 @media (max-width: 640px) {

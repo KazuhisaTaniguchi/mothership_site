@@ -50,7 +50,7 @@ export default async function Home() {
   <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
 
-    {/* S1 HERO（2026-12-11 作り直し）：いちばん上で製品の種類、見出しの下で「何から何を操作するか」。絵はアプリの実際の画面（家のMac＋手もとのiPhoneで「許可する」） */}
+    {/* S1 HERO（2026-12-11 作り直し）：いちばん上で製品の種類、見出しの下で「何から何を操作するか」。絵はアプリの実際の画面（家のMac＋開いた折りたたみスマホで「許可する」。2026-12-11 夜にiPhoneから差し替え） */}
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true"></div>
       <div className="wrap hero-grid">
@@ -67,12 +67,12 @@ export default async function Home() {
         <figure className="hero-shot">
           <div className="hshot">
             <div className="hshot-mac"><div className="hshot-scr"><img src="/images/lp/mac-ja.jpg" alt="家のMacの画面。AIに頼んだ作業のやり取りと、作ったページのプレビューが並んでいる" width="1400" height="875" /></div><i className="hshot-neck"></i><i className="hshot-foot"></i></div>
-            <div className="hshot-phone"><div className="hshot-body"><div className="hshot-img"><img src="/images/lp/iphone-approve-ja.jpg" alt="iPhoneに映したMacの画面。AIの「変更を保存しますか？」に、「許可する」をタップするところ" width="598" height="1300" /><span className="hshot-ring" aria-hidden="true"></span></div></div></div>
+            <div className="hshot-fold"><div className="hshot-fscr"><img src="/images/lp/fold-approve-ja.jpg" alt="開いた折りたたみスマホに映したMacの画面。AIの「変更を保存しますか？」に、「許可する」をタップするところ" width="1600" height="1125" /><i className="hshot-crease"></i><span className="hshot-ring" aria-hidden="true"></span></div></div>
             <span className="hshot-chip is-mac" aria-hidden="true">家のMac</span>
-            <span className="hshot-chip is-phone" aria-hidden="true">手もとのiPhone</span>
+            <span className="hshot-chip is-fold" aria-hidden="true">開いた折りたたみスマホ</span>
             <span className="hshot-chip is-tap" aria-hidden="true">「許可する」をタップ</span>
           </div>
-          <figcaption className="hero-shot-cap">実際のアプリの画面です（Macの中身は撮影用の見本）</figcaption>
+          <figcaption className="hero-shot-cap">実際のアプリの画面です（Macの中身は撮影用の見本。端末の枠はイメージ）</figcaption>
         </figure>
       </div>
     </section>
