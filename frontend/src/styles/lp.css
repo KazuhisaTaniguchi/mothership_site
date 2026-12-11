@@ -1795,12 +1795,15 @@
         全体を cqw（.hshot の幅に対する割合）で組むので、どの幅でも同じ形のまま縮む。端末の枠は特定の機種に寄せない絵 ---- */
 .hero-shot { margin: 0; }
 .hshot { position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 560; margin: 0 auto; container-type: inline-size; }
-.hshot-mac { position: absolute; left: 0; top: 6%; width: 64%; }
+/* 家の Mac の本体（据え置きの小型パソコン）を左に置き、モニターの後ろに右半分を隠す（2026-12-12、オーナーの参考画像の案A） */
+.hshot-box { position: absolute; z-index: 0; left: 0; top: 31%; width: 30%; }
+.hshot-box img { display: block; width: 100%; height: auto; }
+.hshot-mac { position: absolute; z-index: 1; left: 14%; top: 6%; width: 60%; }
 .hshot-scr { padding: 1.4cqw; border-radius: 2.2cqw; background: #0c1428; box-shadow: 0 5cqw 11cqw rgba(var(--navy-rgb), .22); }
 .hshot-scr img { display: block; width: 100%; height: auto; border-radius: 1cqw; }
 .hshot-neck { display: block; width: 17%; height: 5.2cqw; margin: 0 auto; background: linear-gradient(#b9c4dc, #cfd8ea); }
 .hshot-foot { display: block; width: 36%; height: 1.5cqw; margin: 0 auto; border-radius: 1cqw 1cqw .3cqw .3cqw; background: #c3cde2; }
-.hshot-fold { position: absolute; right: 0; bottom: 6%; width: 74%; padding: 1.5cqw; border-radius: 4cqw; background: #111a2e; box-shadow: 0 5cqw 12cqw rgba(var(--navy-rgb), .38), inset 0 0 0 .35cqw #2a3654; }
+.hshot-fold { position: absolute; z-index: 2; right: 0; bottom: 6%; width: 74%; padding: 1.5cqw; border-radius: 4cqw; background: #111a2e; box-shadow: 0 5cqw 12cqw rgba(var(--navy-rgb), .38), inset 0 0 0 .35cqw #2a3654; }
 /* 折り目：枠の上下にちょうつがい、画面の真ん中に折り目の影（タブレットに見えないように、はっきりめに） */
 .hshot-fold::before, .hshot-fold::after { content: ""; position: absolute; left: 50%; width: 3.4cqw; height: 1.5cqw; transform: translateX(-50%); background: linear-gradient(90deg, #070c18, #3a4766 50%, #070c18); }
 .hshot-fold::before { top: 0; border-radius: 0 0 .6cqw .6cqw; }
@@ -1811,7 +1814,7 @@
 /* 「許可する」のボタン：画像の上から 65.2–71.0%、左から 8.2–29.4%（日本語・英語とも同じ位置） */
 .hshot-ring { position: absolute; z-index: 2; left: 7.4%; top: 64.4%; width: 22.8%; height: 7.4%; border: .5cqw solid var(--blue); border-radius: 1.6cqw; box-shadow: 0 0 0 1.1cqw rgba(var(--blue-rgb), .22); }
 .hshot-chip { position: absolute; z-index: 3; padding: 1.1cqw 2.2cqw; border-radius: var(--radius-pill); background: #fff; color: var(--ink); font-size: max(11px, 2.3cqw); font-weight: var(--weight-heavy); white-space: nowrap; box-shadow: 0 1.4cqw 3.6cqw rgba(var(--ink-rgb), .16); }
-.hshot-chip.is-mac { left: 3%; top: 0; }
+.hshot-chip.is-mac { left: 17%; top: 0; }
 .hshot-chip.is-fold { right: 3%; top: 30%; }
 .hshot-chip.is-tap { left: 1%; top: 73%; background: var(--blue); color: #fff; }
 .hero-shot-cap { margin-top: 12px; font-size: var(--text-caption); color: var(--ink-3); }

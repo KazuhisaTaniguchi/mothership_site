@@ -66,13 +66,14 @@ export default async function Home() {
         </div>
         <figure className="hero-shot">
           <div className="hshot">
+            <div className="hshot-box" aria-hidden="true"><img src="/images/lp/mac-box.svg" alt="" width="300" height="168" /></div>
             <div className="hshot-mac"><div className="hshot-scr"><img src="/images/lp/mac-ja.jpg" alt="家のMacの画面。AIに頼んだ作業のやり取りと、作ったページのプレビューが並んでいる" width="1400" height="875" /></div><i className="hshot-neck"></i><i className="hshot-foot"></i></div>
             <div className="hshot-fold"><div className="hshot-fscr"><img src="/images/lp/fold-approve-ja.jpg" alt="開いた折りたたみスマホに映したMacの画面。AIの「変更を保存しますか？」に、「許可する」をタップするところ" width="1600" height="1125" /><i className="hshot-crease"></i><span className="hshot-ring" aria-hidden="true"></span></div></div>
             <span className="hshot-chip is-mac" aria-hidden="true">家のMac</span>
             <span className="hshot-chip is-fold" aria-hidden="true">開いた折りたたみスマホ</span>
             <span className="hshot-chip is-tap" aria-hidden="true">「許可する」をタップ</span>
           </div>
-          <figcaption className="hero-shot-cap">実際のアプリの画面です（Macの中身は撮影用の見本。端末の枠はイメージ）</figcaption>
+          <figcaption className="hero-shot-cap">実際のアプリの画面です（Macの中身は撮影用の見本。端末と本体の絵はイメージ）</figcaption>
         </figure>
       </div>
     </section>
