@@ -88,7 +88,8 @@ export const USE_CASES_EN: UseCase[] = [
 <li><b>Three picture-quality modes</b>: Balanced (up to 60 fps), Text Priority, and Smoothness Priority.</li>
 <li><b>Pinch to zoom</b>: The part you're looking at is re-captured at a higher resolution.</li>
 </ul>
-<p>It's not suited to fast-action games. MOTHERSHIP controls Macs only; it can't control Windows or Linux PCs.</p>`,
+<p>It's not suited to fast-action games. MOTHERSHIP controls Macs only; it can't control Windows or Linux PCs.</p>
+<p>Using a Mac mini that stays at home? See <a href="/en/mac-mini-remote-desktop/">Control a Mac mini from your iPad</a> for setup tips.</p>`,
       },
       voice("iPad"),
       setup("iPad", "iPadOS 27 or later"),
@@ -205,25 +206,41 @@ export const USE_CASES_EN: UseCase[] = [
   {
     lang: "en",
     slug: "mac-mini-remote-desktop",
-    title: "Control a Mac mini from Your iPad or iPhone: Your AI Machine, in Your Hand",
+    // 2026-12-12：日本語版に合わせて、iPad を前に・ほかの方法とのちがいを追加・段の並べ替え
+    title: "Control a Mac mini from Your iPad: Remote Desktop with Sharp Text, from Anywhere",
     description:
-      "How to control a Mac mini from an iPad or iPhone. Leave Claude Code, Codex, or other AI running on a Mac mini at home, then check on it and give the next instruction from your device. Sharp text, voice input, and remote access with Tailscale. One-time purchase.",
-    kicker: "Your Mac mini",
+      "How to control a Mac mini from an iPad or iPhone. MOTHERSHIP adds a display in the same shape as your iPad to your Mac mini, so text stays sharp. Connect from anywhere with Tailscale, and check on Claude Code or Codex running on your Mac mini. Free for 14 days, then a one-time purchase.",
+    kicker: "Your Mac mini, from your iPad",
     h1: "Control a Mac mini from your iPad or iPhone",
-    lead: "Here's how to use a Mac mini that stays at home from your iPad or iPhone. If your Mac mini is the machine you hand jobs to AI on, you can watch it, control it, and tell it what to do next from wherever you are.",
-    image: { src: "/images/usecases/mac-mini-en.jpg", alt: "Tapping Allow on an iPad to answer an AI that's waiting for approval on a Mac at home.", width: 1050, height: 1400, caption: "Answer the AI on your Mac mini from the device in your hand." },
+    lead: "Here's how to use a Mac mini that stays at home from your iPad or iPhone. MOTHERSHIP adds a display to your Mac mini in the same shape as your iPad's screen, so everything is the size it's meant to be. It works away from home, too.",
+    image: { src: "/images/usecases/mac-mini-en.jpg", alt: "Tapping Allow on an iPad to answer an AI that's waiting for approval on a Mac at home.", width: 1050, height: 1400, caption: "Control your Mac mini at home from your iPad, just as it is." },
     sections: [
       {
-        h2: "A Mac mini that works for your AI",
-        html: `<p>Leave Claude Code, Codex, or another AI running on a Mac mini, and the work keeps going while you're away. The trouble is that <b>when the AI stops to ask for your OK, you don't know unless you're there</b>, and <b>you can't give it the next instruction</b>.</p>
-<p>MOTHERSHIP shows your Mac mini's screen on your iPad or iPhone and lets you control it. Open it when you're curious, see how far things have gotten, tap the approval button, and say what to do next. AI in the terminal, in your editor, or in the browser all look the way they always do. There's nothing to set up on the AI side.</p>
-<p>MOTHERSHIP has no AI features of its own, and it doesn't notify you when a job finishes.</p>`,
+        h2: "Use your Mac mini from an iPad",
+        html: `<p>While you're connected, MOTHERSHIP adds <b>a dedicated display that matches your iPad or iPhone's size and shape</b> to your Mac mini. It doesn't shrink a big monitor to fit, the way ordinary screen sharing does, so small terminal text and the numbers in a spreadsheet are readable without zooming. The dedicated display disappears automatically when you disconnect. You can also mirror the monitor you normally use.</p>
+<ul>
+<li><b>Touch to control</b>: Wherever you touch is where you click. Touch and hold to right-click; scroll with two fingers.</li>
+<li><b>Three-finger swipes</b>: Swipe up for Mission Control, left or right to switch desktops.</li>
+<li><b>Your Mac's keyboard</b>: The in-app keyboard and shortcut bar send ⌘C, ⌘V, and ⌘Tab with one tap.</li>
+</ul>
+<p>There's more about using an iPad in <a href="/en/mac-remote-desktop-ipad/">Control your Mac from an iPad</a>. For iPhone, see <a href="/en/mac-remote-desktop-iphone/">Control your Mac from an iPhone</a>.</p>`,
       },
       {
-        h2: "A display made for the screen in your hand",
-        html: `<p>While you're connected, MOTHERSHIP adds <b>a dedicated display that matches your iPad or iPhone's size and shape</b> to your Mac mini. It doesn't shrink a big monitor to fit, the way ordinary screen sharing does, so text stays sharp. The dedicated display disappears automatically when you disconnect.</p>
-<p>You can also mirror the monitor you normally use, as it is.</p>`,
+        h2: "How it compares",
+        html: `<p>There are other ways to control a Mac mini from an iPad. Here's how the common ones compare on price and on connecting from away.</p>
+<table>
+<thead><tr><th>Method</th><th>Price</th><th>Away from home</th></tr></thead>
+<tbody>
+<tr><th>macOS Screen Sharing (built in)</th><td>Free. Install a VNC app on your iPad</td><td>Needs router or VPN setup</td></tr>
+<tr><th>Chrome Remote Desktop</th><td>Free. Needs a Google account</td><td>Works as is</td></tr>
+<tr><th>Jump Desktop</th><td>Paid (one-time purchase)</td><td>Works as is</td></tr>
+<tr><th>MOTHERSHIP</th><td>Free for 14 days, then a one-time purchase. No account to create</td><td>Install <span class="nb">Tailscale</span> (free for personal use)</td></tr>
+</tbody>
+</table>
+<p>What sets MOTHERSHIP apart: <b>each time you connect, it adds a display in the same shape as your iPad or iPhone, and removes it when you disconnect</b>, and <b>you can say the long parts instead of typing them</b>. If you just want to try something free and quick, Screen Sharing or Chrome Remote Desktop may be all you need. Choose MOTHERSHIP when you want to read small text comfortably or give your AI instructions by voice.</p>
+<p>(As of December 2026. Check each app's official site for its latest features and pricing.)</p>`,
       },
+      outside("iPad or iPhone"),
       {
         h2: "Settings for a Mac that stays on",
         html: `<ul>
@@ -232,7 +249,13 @@ export const USE_CASES_EN: UseCase[] = [
 <li><b>One device at a time</b>: One device can be connected to a Mac at a time. Connect from another device and it takes over.</li>
 <li><b>Automatic disconnect</b>: After a period with no input, it disconnects on its own (30 minutes by default).</li>
 </ul>
-<p>More in <a href="/en/help/#keep-awake">Help: Keep your Mac awake</a>.</p>`,
+<p>You'll do the first-time setup (the two permissions and the QR code) while looking at a monitor connected to the Mac mini. More in <a href="/en/help/#keep-awake">Help: Keep your Mac awake</a>.</p>`,
+      },
+      {
+        h2: "A Mac mini that works for your AI",
+        html: `<p>Leave Claude Code, Codex, or another AI running on a Mac mini, and the work keeps going while you're away. The trouble is that <b>when the AI stops to ask for your OK, you don't know unless you're there</b>, and <b>you can't give it the next instruction</b>.</p>
+<p>With MOTHERSHIP, open your iPad or iPhone when you're curious, see how far things have gotten, tap the approval button, and say what to do next. AI in the terminal, in your editor, or in the browser all look the way they always do. There's nothing to set up on the AI side.</p>
+<p>MOTHERSHIP has no AI features of its own, and it doesn't notify you when a job finishes.</p>`,
       },
       voice("iPad or iPhone"),
       {
@@ -242,14 +265,15 @@ export const USE_CASES_EN: UseCase[] = [
 <li>Install MOTHERSHIP on your iPad or iPhone from the ${A(APP_STORE_URL_EN, "App Store")} (iOS 27 / iPadOS 27 or later).</li>
 <li>Scan the QR code shown on your Mac mini to register your device, then tap Connect.</li>
 </ol>
-<p>You'll do the first-time setup (the two permissions and the QR code) while looking at the Mac mini's own screen. There's an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
+<p>There's an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
 ${availability}`,
       },
-      outside("iPad or iPhone"),
       pricing,
     ],
     faq: [
       { q: "Can I control a Mac mini from an iPad or iPhone?", a: "Yes. Install MOTHERSHIP HOST on your Mac mini and MOTHERSHIP on your iPad or iPhone, then scan the QR code shown on your Mac mini." },
+      { q: "How is it different from macOS Screen Sharing (VNC)?", a: "Screen Sharing shows your Mac's monitor as it is. While you're connected, MOTHERSHIP adds a dedicated display in the same shape as your iPad or iPhone, so text doesn't shrink. It also supports voice input. If you want something free and simple, Screen Sharing is an option too." },
+      { q: "Does my Mac mini need a monitor?", a: "You do the first-time setup (the Screen Recording and Accessibility permissions, and showing the QR code) while looking at the Mac mini's screen, so connect a monitor for that." },
       { q: "Can I use Claude Code or Codex on my Mac mini while I'm away?", a: "Yes. MOTHERSHIP shows and controls your Mac's screen as it is, so Claude Code and Codex running in the terminal work the way they always do. To connect from away, install Tailscale on your Mac and your device. MOTHERSHIP has no AI features of its own." },
       { q: "Do I leave the Mac mini on while I'm out?", a: "Yes. If your Mac goes to sleep, you can't connect. Turn on \"Keep Mac awake while waiting\" in MOTHERSHIP HOST." },
       { q: "Does it work after the Mac mini restarts?", a: "You can't connect until someone logs in to the Mac, because MOTHERSHIP HOST isn't running yet. After login, it starts listening automatically (if \"Open at Login\" is on)." },

@@ -49,6 +49,10 @@
 .entry-body blockquote { margin: 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--sky); color: var(--ink-2); }
 .entry-body hr { border: 0; border-top: 1px solid var(--line); }
 .entry-body table { width: 100%; border-collapse: collapse; font-size: var(--text-body-sm); }
+/* 表の見出しのセルでは、英単語の途中で折らない（.entry-body の overflow-wrap: anywhere だと、狭い画面で「Chrom eリモート」のように折れる。2026-12-12）。
+   中身のセルは anywhere のまま（320px でも表がはみ出さないように） */
+.entry-body th, .entry-body td .nb { overflow-wrap: normal; }
+@media (max-width: 640px) { .entry-body th, .entry-body td { padding: 8px; } }
 .entry-body th, .entry-body td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .entry-body th { background: var(--tint); }
 .entry-body code { padding: 2px 6px; border-radius: var(--radius-xs); background: var(--tint); font-size: .92em; }
@@ -62,6 +66,8 @@
 
 /* 用途別のページ（2026-11-25。src/components/UseCasePage.tsx）。お知らせの記事の組み方に、リード・画面の絵・ボタンを足す */
 .usecase-lead { margin-top: 18px; font-size: var(--text-body); line-height: var(--leading-body, 1.9); color: var(--ink-2); }
+.usecase-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
+.usecase-hero-cta p { font-size: var(--text-small); color: var(--ink-3); }
 .usecase-shot { margin: 0 auto 40px; max-width: 520px; text-align: center; }
 .usecase-shot img { width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: 0 18px 40px rgba(var(--ink-rgb), .14); }
 .usecase-shot figcaption { margin-top: 12px; font-size: var(--text-caption); color: var(--ink-3); }

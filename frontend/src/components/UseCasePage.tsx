@@ -9,8 +9,8 @@ import { USE_CASE_LINKS_EN } from "@/content/usecases-en";
 // 用途別のページの形（お知らせの記事と同じ組み方：見出しの帯＋本文）。
 // 中身は src/content/usecases.ts（日本語）と usecases-en.ts（英語。URL は /en/…）
 const T = {
-  ja: { home: "/", faq: "よくある質問", host: "MOTHERSHIP HOST（Mac用）を入れる", hostHref: "/#download", soon: "Google Playで近日公開", more: "ほかの使い方", top: "MOTHERSHIPのトップページ" },
-  en: { home: "/en/", faq: "FAQ", host: "Get MOTHERSHIP HOST for your Mac", hostHref: "/en/#download", soon: "Coming soon to Google Play", more: "More ways to use it", top: "MOTHERSHIP home" },
+  ja: { try: "App Storeで14日間無料で試す", terms: "そのあとは買い切り3,000円（税込）・月額なし・アカウント登録なし", home: "/", faq: "よくある質問", host: "MOTHERSHIP HOST（Mac用）を入れる", hostHref: "/#download", soon: "Google Playで近日公開", more: "ほかの使い方", top: "MOTHERSHIPのトップページ" },
+  en: { try: "Try it free for 14 days on the App Store", terms: "Then a one-time purchase. No subscription, no account.", home: "/en/", faq: "FAQ", host: "Get MOTHERSHIP HOST for your Mac", hostHref: "/en/#download", soon: "Coming soon to Google Play", more: "More ways to use it", top: "MOTHERSHIP home" },
 } as const;
 
 export function UseCasePage({ page }: { page: UseCase }) {
@@ -23,6 +23,13 @@ export function UseCasePage({ page }: { page: UseCase }) {
       <JsonLd data={[breadcrumbLd([{ name: "MOTHERSHIP", path: t.home }, { name: page.h1, path }]), faqLd(page.faq, lang)]} />
       <PageHero kicker={page.kicker} title={page.h1}>
         <p className="usecase-lead">{page.lead}</p>
+        {/* 検索で来た人が、ページの頭で試せるように（2026-12-12。下のボタンと同じ行き先。来た元の印は CampaignLinks が付ける） */}
+        {page.store && (
+          <div className="usecase-hero-cta">
+            <a className="btn btn-primary" href={page.store.href} target="_blank" rel="noopener noreferrer">{t.try} <span aria-hidden="true">→</span></a>
+            <p>{t.terms}</p>
+          </div>
+        )}
       </PageHero>
       <article className="entry usecase">
         <div className="wrap">

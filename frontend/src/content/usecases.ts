@@ -220,7 +220,8 @@ export const USE_CASES: UseCase[] = [
 <li><b>画質の切り替え</b>：バランス（最大60fps）、文字優先、滑らかさ優先の3種類。</li>
 <li><b>ピンチで拡大</b>：見ている部分を、高い解像度で取り込み直します。</li>
 </ul>
-<p>動きの激しいゲームには向きません。操作できるのはMacだけで、WindowsやLinuxのパソコンは操作できません。</p>`,
+<p>動きの激しいゲームには向きません。操作できるのはMacだけで、WindowsやLinuxのパソコンは操作できません。</p>
+<p>家に置いたMac miniをiPadから使うときの設定とコツは、<a href="/mac-mini-remote-desktop/">Mac miniをiPadから操作する</a>にまとめています。</p>`,
       },
       voice("iPad"),
       {
@@ -349,25 +350,41 @@ export const USE_CASES: UseCase[] = [
   },
   {
     slug: "mac-mini-remote-desktop",
-    title: "Mac miniをiPad・iPhoneからリモートデスクトップで操作｜AI用のMac miniを手もとで",
+    // 2026-12-12：検索の実績（「mac mini リモートデスクトップ ipad」が最多）に合わせ、iPad を前に。ほかの方法とのちがいを足し、段を検索する人が知りたい順に
+    title: "Mac miniをiPadから操作するリモートデスクトップ｜iPhoneにも対応・外出先からも",
     description:
-      "Mac miniを、iPad・iPhoneからリモートデスクトップで操作する方法。置きっぱなしのMac miniでClaude CodeやCodexなどのAIを動かし、進み具合の確認と次の指示を手もとから。端末の形の専用モニターで文字がくっきり。外出先からはTailscaleで。買い切り・月額なし。",
-    kicker: "Mac miniを",
-    h1: "Mac miniを、iPad・iPhoneからリモートデスクトップで操作する",
-    lead: "Mac miniを家に置いたまま、iPadやiPhoneから操作する方法をまとめました。AIに作業を任せるためのMac miniを、手もとから見て、動かして、次の指示を出せます。",
-    image: { src: "/images/usecases/mac-mini.jpg", alt: "家のMacで動くAIの確認待ちに、iPadから「許可する」をタップしているMOTHERSHIPの画面。", width: 1050, height: 1400, caption: "家のMac miniで動くAIの確認に、手もとから答えられます。" },
+      "Mac miniを、iPadやiPhoneからリモートデスクトップで操作する方法。iPadと同じ形の専用モニターをMac miniに足すので、文字が縮まずくっきり読めます。外出先からはTailscaleで。Mac miniで動かすClaude CodeやCodexの確認と指示も手もとから。買い切り・月額なし、14日間無料。",
+    kicker: "Mac miniを、iPadから",
+    h1: "Mac miniを、iPadやiPhoneからリモートデスクトップで操作する",
+    lead: "家に置いたMac miniを、iPadやiPhoneから操作する方法をまとめました。MOTHERSHIPは、iPadと同じ形のモニターをMac miniの中に足して映すので、文字がそのままの大きさで読めます。外出先からもつながります。",
+    image: { src: "/images/usecases/mac-mini.jpg", alt: "家のMacで動くAIの確認待ちに、iPadから「許可する」をタップしているMOTHERSHIPの画面。", width: 1050, height: 1400, caption: "家のMac miniの画面を、iPadからそのまま操作できます。" },
     sections: [
       {
-        h2: "Mac miniを、AIのための1台に",
-        html: `<p>Mac miniでClaude CodeやCodexなどのAIを動かしておくと、席を離れている間も作業が進みます。困るのは、<b>AIが確認待ちで止まっていても、その場にいないと気づけない</b>ことと、<b>次の指示を出せない</b>ことです。</p>
-<p>MOTHERSHIPは、Mac miniの画面をそのままiPad・iPhoneに映して動かします。気になったときに開いて進み具合を見て、確認のボタンを指で押し、次の指示を声で出せます。ターミナルのAIも、エディターのAIも、ブラウザーのAIも、いつもの画面のままです。AIの側の設定は要りません。</p>
-<p>MOTHERSHIPに、AIの機能は入っていません。作業の終わりを知らせる機能もありません。</p>`,
+        h2: "iPadで、Mac miniを操作する",
+        html: `<p>MOTHERSHIPは、つないでいる間だけ、<b>iPad・iPhoneと同じ大きさ・同じ形の専用モニター</b>をMac miniに追加します。ふつうの画面共有のように、大きなモニターを縮めて映すのではないので、ターミナルの小さな文字も、表の数字も、拡大せずに読めます。専用モニターは、接続を切ると自動で消えます。いつも使っているモニターを、そのまま映すこともできます。</p>
+<ul>
+<li><b>指で動かす</b>：触った場所が、そのままクリックになります。長押しで右クリック、2本指でスクロール。</li>
+<li><b>3本指のスワイプ</b>：上へスワイプでMission Control、左右でデスクトップの切り替え。</li>
+<li><b>Macのキーボード</b>：アプリ内のキーボードとショートカットのバーで、⌘C・⌘V・⌘Tabもワンタップで送れます。</li>
+</ul>
+<p>iPadでの使い方のくわしいことは、<a href="/mac-remote-desktop-ipad/">iPadからMacを操作する</a>にまとめています。iPhoneからは、<a href="/mac-remote-desktop-iphone/">iPhoneからMacを操作する</a>をご覧ください。</p>`,
       },
       {
-        h2: "手もとの画面に合わせた、専用のモニター",
-        html: `<p>MOTHERSHIPは、つないでいる間だけ、<b>iPad・iPhoneと同じ大きさ・同じ形の専用モニター</b>をMac miniに追加します。ふつうの画面共有のように、大きなモニターを縮めて映すのではないので、文字がくっきり読めます。専用モニターは、接続を切ると自動で消えます。</p>
-<p>いつも使っているモニターを、そのまま映すこともできます。</p>`,
+        h2: "ほかの方法とのちがい",
+        html: `<p>iPadからMac miniを操作する方法は、ほかにもあります。よく使われるものと、料金・外出先からのつなぎ方をくらべました。</p>
+<table>
+<thead><tr><th>方法</th><th>料金</th><th>外出先から</th></tr></thead>
+<tbody>
+<tr><th>Macの画面共有（標準の機能）</th><td>無料。iPadには、VNCに対応したアプリを入れます</td><td>ルーターやVPNなどの準備が要ります</td></tr>
+<tr><th>Chromeリモートデスクトップ</th><td>無料。Googleアカウントが要ります</td><td>そのままつながります</td></tr>
+<tr><th>Jump Desktop</th><td>有料（買い切り）</td><td>そのままつながります</td></tr>
+<tr><th>MOTHERSHIP</th><td>14日間無料、そのあと買い切り3,000円。アカウントの登録は要りません</td><td><span class="nb">Tailscale</span>（個人なら無料）を入れます</td></tr>
+</tbody>
+</table>
+<p>MOTHERSHIPのちがいは、<b>つなぐたびに、iPad・iPhoneと同じ形のモニターを自動で足して、切ると消す</b>ことと、<b>長い文を声で入れられる</b>ことです。まず無料で手軽に試したいなら、Macの画面共有やChromeリモートデスクトップでも十分です。小さな文字まで読みたい、AIへの指示を声で出したいときに、MOTHERSHIPを選んでください。</p>
+<p>（2026年12月時点。ほかのアプリの最新の機能と料金は、それぞれの公式サイトで確かめてください。）</p>`,
       },
+      outside("iPad・iPhone"),
       {
         h2: "置きっぱなしで使うための設定",
         html: `<ul>
@@ -376,7 +393,13 @@ export const USE_CASES: UseCase[] = [
 <li><b>一度に1台</b>：1台のMacにつなげるのは、一度に1台です。別のデバイスからつなぐと、そちらに切り替わります。</li>
 <li><b>自動で切断</b>：操作がないまま時間がたつと、自動で切断します（はじめの設定は30分）。</li>
 </ul>
-<p>くわしくは、<a href="/help/#keep-awake">ヘルプの「Macを起こしておく」</a>にあります。</p>`,
+<p>はじめの設定（2つの許可とQRコードの表示）は、Mac miniにつないだモニターを見ながら行います。くわしくは、<a href="/help/#keep-awake">ヘルプの「Macを起こしておく」</a>にあります。</p>`,
+      },
+      {
+        h2: "Mac miniを、AIのための1台に",
+        html: `<p>Mac miniでClaude CodeやCodexなどのAIを動かしておくと、席を離れている間も作業が進みます。困るのは、<b>AIが確認待ちで止まっていても、その場にいないと気づけない</b>ことと、<b>次の指示を出せない</b>ことです。</p>
+<p>MOTHERSHIPなら、気になったときにiPadやiPhoneで開いて進み具合を見て、確認のボタンを指で押し、次の指示を声で出せます。ターミナルのAIも、エディターのAIも、ブラウザーのAIも、いつもの画面のままです。AIの側の設定は要りません。</p>
+<p>MOTHERSHIPに、AIの機能は入っていません。作業の終わりを知らせる機能もありません。</p>`,
       },
       voice("iPad・iPhone"),
       {
@@ -386,13 +409,14 @@ export const USE_CASES: UseCase[] = [
 <li>iPad・iPhoneに、${A(APP_STORE_URL, "App Store")}からMOTHERSHIPを入れます（iOS 27・iPadOS 27以降）。</li>
 <li>Mac miniに出るQRコードを読み取って登録し、「接続」をタップします。</li>
 </ol>
-<p>はじめの設定（2つの許可とQRコードの表示）は、Mac miniの画面を見ながら行います。図つきの手順は、<a href="/help/">ヘルプ</a>にあります。Android版は、Google Playで近日公開です（<a href="/mac-remote-desktop-android/">Androidから</a>）。</p>`,
+<p>図つきの手順は、<a href="/help/">ヘルプ</a>にあります。Android版は、Google Playで近日公開です（<a href="/mac-remote-desktop-android/">Androidから</a>）。</p>`,
       },
-      outside("iPad・iPhone"),
       pricing,
     ],
     faq: [
       { q: "Mac miniを、iPadやiPhoneから操作できますか？", a: "はい。Mac miniに「MOTHERSHIP HOST」、iPad・iPhoneに「MOTHERSHIP」を入れて、Mac miniに出るQRコードを読み取るとつながります。" },
+      { q: "Macの画面共有（VNC）と、どうちがいますか？", a: "Macの画面共有は、Macのモニターをそのまま映します。MOTHERSHIPは、つないでいる間だけiPad・iPhoneと同じ形の専用モニターをMacに足すので、文字が縮まずに読めます。声での入力にも対応しています。無料で手軽に使うなら、Macの画面共有も選べます。" },
+      { q: "Mac miniに、モニターは要りますか？", a: "はじめの設定（「画面収録」と「アクセシビリティ」の許可、QRコードの表示）は、Mac miniの画面を見ながら行うので、そのときはモニターをつないでください。" },
       { q: "Mac miniで動かしているClaude CodeやCodexを、外から操作できますか？", a: "はい。MOTHERSHIPはMacの画面をそのまま映して動かすので、ターミナルで動くClaude CodeやCodexも、いつもどおり操作できます。外出先から使うには、MacとデバイスにTailscaleを入れておきます。MOTHERSHIPに、AIの機能は入っていません。" },
       { q: "出かけている間、Mac miniはつけたままにするのですか？", a: "はい。Macがスリープすると、外からつなげません。MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンにしておきます。" },
       { q: "Mac miniを再起動したあとは使えますか？", a: "Macにログインするまでは、MOTHERSHIP HOSTが動かないため接続できません。ログインしたあとは、自動で待ち受けをはじめます（「ログイン時に起動」をオンにした場合）。" },

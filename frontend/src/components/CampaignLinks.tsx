@@ -6,6 +6,7 @@
 //   App Store Connect → アプリ → アナリティクス → 獲得 → キャンペーン で、ct ごとのダウンロード数・売上が見られる
 //   （5 つ以上の Apple アカウントがインストールするまで表示されない）
 // ・Google Play には referrer=utm_source=…&utm_medium=…&utm_campaign=… を付ける（Play Console の獲得レポート）
+// ・最初に着いたページの短い名前も付ける（macmini・ipad・top など。ct は site-google-macmini のようになる）
 // ・リンクを押した瞬間に書き換えるので、ページごとの印は要らない（英語の HTML・お知らせの本文のリンクも対象）
 // ・GA の同意とは関係なく動く。送るのは「x」「google」などの来た元の名前だけで、個人を見分ける値は持たない（プライバシーポリシーの「クッキーとアクセス解析」）
 // ・UTM の付け方の決まり：Obsidian の 10_Projects/MotherShipSite/UTM の決まり.md
@@ -15,7 +16,7 @@ const APP_ID = "id6837504217";
 const PROVIDER_TOKEN = "129842309";   // App Store Connect のプロバイダトークン（公開してよい値）
 const KEY = "ms-campaign";
 
-type Source = { source: string; medium: string; campaign: string };
+type Source = { source: string; medium: string; campaign: string; page?: string };
 
 // よく来るサイト → 来た元の名前と種類
 const REFERRERS: [RegExp, string, string][] = [
@@ -35,6 +36,22 @@ const REFERRERS: [RegExp, string, string][] = [
   [/(^|\.)duckduckgo\.com$/, "duckduckgo", "organic"],
 ];
 
+// 最初に着いたページの短い名前（App Store の ct と Google Play の utm_content に入れる。2026-12-12）
+const PAGES: Record<string, string> = {
+  "/": "top", "/features/": "features", "/faq/": "faq", "/help/": "help", "/news/": "news",
+  "/mac-mini-remote-desktop/": "macmini", "/mac-remote-desktop-ipad/": "ipad", "/mac-remote-desktop-iphone/": "iphone",
+  "/mac-remote-desktop-android/": "android", "/claude-code-from-phone/": "claude", "/codex-from-phone/": "codex",
+};
+
+/** パスから、ページの短い名前を決める（英語は「en」を前に付ける） */
+export function pageCode(pathname: string): string {
+  let p = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const en = p.startsWith("/en/");
+  if (en) p = p.slice(3);
+  const code = PAGES[p] ?? (p.startsWith("/news/") ? "news" : "other");
+  return en ? `en${code}` : code;
+}
+
 /** 英小文字・数字・「-」「_」「.」だけにする */
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
 
@@ -53,8 +70,8 @@ export function detectSource(href: string, referrer: string): Source | null {
   return { source: clean(host.replace(/^www\./, "")), medium: "referral", campaign: "" };
 }
 
-/** App Store の ct（40 文字まで）。サイトを通った人だと分かるように「site-」を付ける */
-export const campaignToken = (s: Source) => ["site", s.source, s.campaign].filter(Boolean).join("-").slice(0, 40);
+/** App Store の ct（40 文字まで）。サイトを通った人だと分かるように「site-」を付ける。並びは site-来た元-最初のページ-キャンペーン */
+export const campaignToken = (s: Source) => ["site", s.source, s.page, s.campaign].filter(Boolean).join("-").slice(0, 40);
 
 /** ストアのリンクに印を付けた URL を返す（ストアでないリンクは null） */
 export function taggedStoreUrl(href: string, s: Source): string | null {
@@ -67,7 +84,7 @@ export function taggedStoreUrl(href: string, s: Source): string | null {
     return url.href;
   }
   if (url.hostname === "play.google.com" && url.pathname.startsWith("/store/apps/details")) {
-    const ref = new URLSearchParams({ utm_source: s.source, utm_medium: s.medium, ...(s.campaign ? { utm_campaign: s.campaign } : {}) });
+    const ref = new URLSearchParams({ utm_source: s.source, utm_medium: s.medium, ...(s.campaign ? { utm_campaign: s.campaign } : {}), ...(s.page ? { utm_content: s.page } : {}) });
     url.searchParams.set("referrer", ref.toString());
     return url.href;
   }
@@ -83,11 +100,12 @@ function remembered(): Source | null {
 
 export function CampaignLinks() {
   useEffect(() => {
-    const found = detectSource(location.href, document.referrer);
+    const detected = detectSource(location.href, document.referrer);
+    const found = detected && { ...detected, page: pageCode(location.pathname) };
     const saved = remembered();
     // 外から（UTM 付き・ほかのサイトから）来たときは、それで上書きする（GA と同じ考え方）。
     // サイトの中の移動や、参照元の無い開き直しでは、このタブで覚えている来た元を使い続ける
-    const source = found && found.source !== "direct" ? found : saved ?? found ?? { source: "direct", medium: "none", campaign: "" };
+    const source = found && found.source !== "direct" ? found : saved ?? found ?? { source: "direct", medium: "none", campaign: "", page: pageCode(location.pathname) };
     try { sessionStorage.setItem(KEY, JSON.stringify(source)); } catch { /* 保存できなくても、このページでは使う */ }
 
     const onPress = (e: Event) => {
