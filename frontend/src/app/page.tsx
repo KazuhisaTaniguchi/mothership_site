@@ -42,6 +42,9 @@ const STRUCTURED_DATA = [
   faqLd(TOP_FAQ, "ja"),
 ];
 
+// HERO の折りたたみスマホを、見えたときに 1 回だけ開くスクリプト（mock/design/index.html と同じ。CSS は lp.css の「開くアニメ」）
+const HERO_FOLD_JS = "(function(){var el=document.querySelector('.hero-shot .hshot');if(!el||!('IntersectionObserver' in window))return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('mothership-motion-paused')==='1')return;}catch(e){}el.classList.add('is-armed');var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){el.classList.add('is-play');io.disconnect();}},{threshold:.5});io.observe(el);})();";
+
 export default async function Home() {
   // 最新のお知らせ（WordPress の投稿のいちばん新しい 1 件。2026-12-11 に 3 件から減らした）。ビルドのときに読む。投稿が変わると、WordPress からの合図でサイトが作り直される
   const latestPosts = (await getAllPosts()).slice(0, 1);
@@ -65,16 +68,19 @@ export default async function Home() {
           <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac版を配信中。</b><span className="nb">Android版は近日公開。</span></p>
         </div>
         <figure className="hero-shot">
-          <div className="hshot">
+          <div className="hshot" suppressHydrationWarning>
             <div className="hshot-box" aria-hidden="true"><img src="/images/lp/mac-box.svg" alt="" width="300" height="168" /></div>
             <div className="hshot-mac"><div className="hshot-scr"><img src="/images/lp/mac-ja.jpg" alt="家のMacの画面。AIに頼んだ作業のやり取りと、作ったページのプレビューが並んでいる" width="1400" height="875" /></div><i className="hshot-neck"></i><i className="hshot-foot"></i></div>
-            <div className="hshot-fold"><div className="hshot-fscr"><img src="/images/lp/fold-approve-ja.jpg" alt="開いた折りたたみスマホに映したMacの画面。AIの「変更を保存しますか？」に、「許可する」をタップするところ" width="1600" height="1125" /><i className="hshot-crease"></i><span className="hshot-ring" aria-hidden="true"></span></div></div>
+            <div className="hshot-fold"><div className="hshot-fbody"><div className="hshot-fscr"><img className="hshot-fimg is-closed" src="/images/lp/fold-closed-ja.jpg" alt="" width="687" height="1000" /><img className="hshot-fimg is-open" src="/images/lp/fold-approve-ja.jpg" alt="開いた折りたたみスマホに映したMacの画面。AIの「変更を保存しますか？」に、「許可する」をタップするところ" width="1600" height="1125" /><i className="hshot-crease"></i><span className="hshot-ring" aria-hidden="true"></span></div></div></div>
             <span className="hshot-chip is-mac" aria-hidden="true">家のMac</span>
-            <span className="hshot-chip is-fold" aria-hidden="true">開いた折りたたみスマホ</span>
+            <span className="hshot-chip is-fold is-closed-label" aria-hidden="true">閉じた折りたたみスマホ</span>
+            <span className="hshot-chip is-fold is-open-label" aria-hidden="true">開いた折りたたみスマホ</span>
             <span className="hshot-chip is-tap" aria-hidden="true">「許可する」をタップ</span>
           </div>
           <figcaption className="hero-shot-cap">実際のアプリの画面です（Macの中身は撮影用の見本。端末と本体の絵はイメージ）</figcaption>
         </figure>
+        {/* 折りたたみスマホ：閉じた → 開いた を、見えたときに 1 回だけ（2026-12-12、案B） */}
+        <script dangerouslySetInnerHTML={{ __html: HERO_FOLD_JS }} />
       </div>
     </section>
 

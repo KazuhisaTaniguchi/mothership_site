@@ -62,13 +62,16 @@
           <div class="hshot">
             <div class="hshot-box" aria-hidden="true"><img src="../../frontend/public/images/lp/mac-box.svg" alt="" width="300" height="168"></div>
             <div class="hshot-mac"><div class="hshot-scr"><img src="../../frontend/public/images/lp/mac-en.jpg" alt="The screen of the Mac at home, with a conversation with the AI and a preview of the page it built" width="1400" height="875"></div><i class="hshot-neck"></i><i class="hshot-foot"></i></div>
-            <div class="hshot-fold"><div class="hshot-fscr"><img src="../../frontend/public/images/lp/fold-approve-en.jpg" alt="The same Mac shown on an open foldable phone. The AI asks “Save these changes?” and Allow is about to be tapped" width="1600" height="1125"><i class="hshot-crease"></i><span class="hshot-ring" aria-hidden="true"></span></div></div>
+            <div class="hshot-fold"><div class="hshot-fbody"><div class="hshot-fscr"><img class="hshot-fimg is-closed" src="../../frontend/public/images/lp/fold-closed-en.jpg" alt="" width="687" height="1000"><img class="hshot-fimg is-open" src="../../frontend/public/images/lp/fold-approve-en.jpg" alt="The same Mac shown on an open foldable phone. The AI asks “Save these changes?” and Allow is about to be tapped" width="1600" height="1125"><i class="hshot-crease"></i><span class="hshot-ring" aria-hidden="true"></span></div></div></div>
             <span class="hshot-chip is-mac" aria-hidden="true">Your Mac at home</span>
-            <span class="hshot-chip is-fold" aria-hidden="true">Open foldable phone</span>
+            <span class="hshot-chip is-fold is-closed-label" aria-hidden="true">Closed foldable phone</span>
+            <span class="hshot-chip is-fold is-open-label" aria-hidden="true">Open foldable phone</span>
             <span class="hshot-chip is-tap" aria-hidden="true">Tap Allow</span>
           </div>
           <figcaption class="hero-shot-cap">Real app screens. The Mac's content is a sample made for the screenshots, and the devices are illustrations.</figcaption>
         </figure>
+        <!-- 折りたたみスマホ：閉じた → 開いた を、見えたときに 1 回だけ（2026-12-12、案B） -->
+        <script>(function(){var el=document.querySelector('.hero-shot .hshot');if(!el||!('IntersectionObserver' in window))return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('mothership-motion-paused')==='1')return;}catch(e){}el.classList.add('is-armed');var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){el.classList.add('is-play');io.disconnect();}},{threshold:.5});io.observe(el);})();</script>
       </div>
     </section>
 

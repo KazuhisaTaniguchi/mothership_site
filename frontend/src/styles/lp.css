@@ -1803,13 +1803,16 @@
 .hshot-scr img { display: block; width: 100%; height: auto; border-radius: 1cqw; }
 .hshot-neck { display: block; width: 17%; height: 5.2cqw; margin: 0 auto; background: linear-gradient(#b9c4dc, #cfd8ea); }
 .hshot-foot { display: block; width: 36%; height: 1.5cqw; margin: 0 auto; border-radius: 1cqw 1cqw .3cqw .3cqw; background: #c3cde2; }
-.hshot-fold { position: absolute; z-index: 2; right: 0; bottom: 6%; width: 74%; padding: 1.5cqw; border-radius: 4cqw; background: #111a2e; box-shadow: 0 5cqw 12cqw rgba(var(--navy-rgb), .38), inset 0 0 0 .35cqw #2a3654; }
+/* 折りたたみスマホ：外の箱（開いたときの大きさ）と、伸び縮みする本体。高さ = 画面の幅 × 1125/1600 ＋ 上下の枠 */
+.hshot-fold { position: absolute; z-index: 2; right: 0; bottom: 6%; width: 74%; height: calc(71cqw * 1125 / 1600 + 3cqw); }
+.hshot-fbody { position: absolute; top: 0; right: 0; bottom: 0; width: 100%; padding: 1.5cqw; border-radius: 4cqw; background: #111a2e; box-shadow: 0 5cqw 12cqw rgba(var(--navy-rgb), .38), inset 0 0 0 .35cqw #2a3654; }
 /* 折り目：枠の上下にちょうつがい、画面の真ん中に折り目の影（タブレットに見えないように、はっきりめに） */
-.hshot-fold::before, .hshot-fold::after { content: ""; position: absolute; left: 50%; width: 3.4cqw; height: 1.5cqw; transform: translateX(-50%); background: linear-gradient(90deg, #070c18, #3a4766 50%, #070c18); }
-.hshot-fold::before { top: 0; border-radius: 0 0 .6cqw .6cqw; }
-.hshot-fold::after { bottom: 0; border-radius: .6cqw .6cqw 0 0; }
-.hshot-fscr { position: relative; border-radius: 2.6cqw; overflow: hidden; background: #fff; }
-.hshot-fscr img { display: block; width: 100%; height: auto; }
+.hshot-fbody::before, .hshot-fbody::after { content: ""; position: absolute; left: 50%; width: 3.4cqw; height: 1.5cqw; transform: translateX(-50%); background: linear-gradient(90deg, #070c18, #3a4766 50%, #070c18); }
+.hshot-fbody::before { top: 0; border-radius: 0 0 .6cqw .6cqw; }
+.hshot-fbody::after { bottom: 0; border-radius: .6cqw .6cqw 0 0; }
+.hshot-fscr { position: relative; height: 100%; border-radius: 2.6cqw; overflow: hidden; background: #fff; }
+.hshot-fimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hshot-fimg.is-closed, .hshot-chip.is-closed-label { opacity: 0; }
 .hshot-crease { position: absolute; top: 0; bottom: 0; left: 50%; width: 5%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(10, 20, 50, .10) 30%, rgba(10, 20, 50, .22) 47%, rgba(255, 255, 255, .55) 50%, rgba(10, 20, 50, .22) 53%, rgba(10, 20, 50, .10) 70%, transparent); }
 /* 「許可する」のボタン：画像の上から 65.2–71.0%、左から 8.2–29.4%（日本語・英語とも同じ位置） */
 .hshot-ring { position: absolute; z-index: 2; left: 7.4%; top: 64.4%; width: 22.8%; height: 7.4%; border: .5cqw solid var(--blue); border-radius: 1.6cqw; box-shadow: 0 0 0 1.1cqw rgba(var(--blue-rgb), .22); }
@@ -1817,11 +1820,29 @@
 .hshot-chip.is-mac { left: 17%; top: 0; }
 .hshot-chip.is-fold { right: 3%; top: 30%; }
 .hshot-chip.is-tap { left: 1%; top: 73%; background: var(--blue); color: #fff; }
+/* ---- 開くアニメ（2026-12-12、案B）：閉じた形（外側の画面）→ 横に広がって開いた形（内側の画面）。1 回だけ ----
+   .is-armed はページのスクリプトが付ける（JS が無い・動きを減らす設定・図の動きを止めた人には付けない＝開いた絵のまま）。
+   .is-play は、絵が見えたときに付ける */
+.hshot.is-armed .hshot-fbody { width: 50%; }
+.hshot.is-armed .hshot-fimg.is-closed, .hshot.is-armed .hshot-chip.is-closed-label { opacity: 1; }
+.hshot.is-armed .hshot-fimg.is-open, .hshot.is-armed .hshot-chip.is-open-label, .hshot.is-armed .hshot-crease, .hshot.is-armed .hshot-ring,
+.hshot.is-armed .hshot-chip.is-tap, .hshot.is-armed .hshot-fbody::before, .hshot.is-armed .hshot-fbody::after { opacity: 0; }
+.hshot.is-play .hshot-fbody { animation: hshot-widen 1.1s cubic-bezier(.55, .05, .25, 1) .6s both; }
+.hshot.is-play .hshot-fimg.is-closed { animation: hshot-out .6s ease .8s both; }
+.hshot.is-play .hshot-fimg.is-open { animation: hshot-in .6s ease .8s both; }
+.hshot.is-play .hshot-chip.is-closed-label { animation: hshot-out .3s ease .7s both; }
+.hshot.is-play .hshot-chip.is-open-label { animation: hshot-in .4s ease 1.5s both; }
+.hshot.is-play .hshot-crease, .hshot.is-play .hshot-fbody::before, .hshot.is-play .hshot-fbody::after { animation: hshot-in .4s ease 1.6s both; }
+.hshot.is-play .hshot-ring, .hshot.is-play .hshot-chip.is-tap { animation: hshot-in .45s ease 2s both; }
+@keyframes hshot-widen { from { width: 50%; } to { width: 100%; } }
+@keyframes hshot-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hshot-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hshot.is-play * { animation: none !important; } }
 .hero-shot-cap { margin-top: 12px; font-size: var(--text-caption); color: var(--ink-3); }
 
 /* ---- 3 つの柱：実画面の 3 コマ（開く → 押す → 話す）---- */
 .step-card { padding: 20px 20px 26px; }
-.step-shot { height: 240px; margin-bottom: 18px; border-radius: var(--radius-md); overflow: hidden; background: #e8efff; }
+.step-shot { height: 240px; margin-bottom: 18px; border: 3px solid #1b2540; border-radius: var(--radius-md); overflow: hidden; background: #e8efff; box-shadow: 0 10px 24px rgba(var(--navy-rgb), .12); } /* 枠：2026-12-12、カードになじんでぼやけて見えたので */
 .step-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .step-shot.is-approve img { object-position: center 66%; }
 .step-shot.is-voice img { object-position: center 80%; }
