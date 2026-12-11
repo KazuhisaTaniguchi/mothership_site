@@ -39,6 +39,8 @@
 .help-note b:first-child, .help-warn b:first-child { display: block; margin-bottom: 2px; color: var(--ink); }
 .help-note ul, .help-warn ul { margin-top: 6px; display: grid; gap: 6px; padding-left: 1.2em; list-style: disc; }
 .help-note p + p, .help-warn p + p { margin-top: 6px; }
+/* 注記の下に置く、外のサイトへのリンク。指で押しやすいように高さ 44px（2026-12-12） */
+.help-note-link { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 4px; font-weight: var(--weight-bold); color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 困ったときの一覧（症状 → 確かめること） */
 .help-qa { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
