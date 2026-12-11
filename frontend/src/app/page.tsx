@@ -46,8 +46,8 @@ const STRUCTURED_DATA = [
 const HERO_FOLD_JS = "(function(){var el=document.querySelector('.hero-shot .hshot');if(!el||!('IntersectionObserver' in window))return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('mothership-motion-paused')==='1')return;}catch(e){}el.classList.add('is-armed');var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){el.classList.add('is-play');io.disconnect();}},{threshold:.5});io.observe(el);})();";
 
 export default async function Home() {
-  // 最新のお知らせ（WordPress の投稿のいちばん新しい 1 件。2026-12-11 に 3 件から減らした）。ビルドのときに読む。投稿が変わると、WordPress からの合図でサイトが作り直される
-  const latestPosts = (await getAllPosts()).slice(0, 1);
+  // 最新のお知らせ（WordPress の投稿の新しい順に 3 件。2026-12-12 にオーナーの依頼で 1 件から 3 件に戻した）。ビルドのときに読む。投稿が変わると、WordPress からの合図でサイトが作り直される
+  const latestPosts = (await getAllPosts()).slice(0, 3);
 
   return (
   <main id="main">
