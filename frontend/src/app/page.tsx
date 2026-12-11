@@ -122,6 +122,14 @@ export default async function Home() {
           <h2 className="section-title" id="forms-title">形を変えると、<br className="sp" />画面も変わる。</h2>
           <p className="section-lead">閉じて、開いて、折って。どの形でも、MOTHERSHIPはMacの画面を端まで映します。</p>
         </div>
+        {/* 実際の画面（2026-12-11）：閉じたまま片手で／開いて大きく。下の 4 枚の図は、形ごとの動き */}
+        <figure className="fm-real">
+          <div className="fmr">
+            <div className="fmr-closed"><span className="fmr-chip is-closed" aria-hidden="true">閉じたまま、片手で</span><div className="fmr-scr"><img src="/images/lp/fold-closed-ja.jpg" alt="閉じた折りたたみスマホの外側の画面に映したMacの画面。AIの確認に「許可する」が押せる" width="687" height="1000" loading="lazy" /></div></div>
+            <div className="fmr-open"><span className="fmr-chip is-open" aria-hidden="true">開いて、大きく</span><div className="fmr-scr"><img src="/images/lp/fold-approve-ja.jpg" alt="開いた折りたたみスマホに映したMacの画面。AIとのやり取りと、作ったページが左右に並ぶ" width="1600" height="1125" loading="lazy" /><i className="fmr-crease"></i></div></div>
+          </div>
+          <figcaption className="fm-real-cap">iPhone Duo（iOS版）の実際の画面です（Macの中身は撮影用の見本。端末の枠はイメージ）</figcaption>
+        </figure>
         <div className="forms-grid">
           <article className="fm fm-cover">
             <div className="fm-fig" role="img" aria-label="Macの画面がカバー画面いっぱいに映り、親指で確認ボタンを押す。左下の≡で音声入力のバーを開き、マイクを押す。">
