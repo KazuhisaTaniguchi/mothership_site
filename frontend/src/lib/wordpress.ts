@@ -94,6 +94,18 @@ export type EnPost = { databaseId: number; title: string; date: string; modified
 // 区切り：クラス news-en の付いた区切り線（テーマのパターン「ここから英語版」）。または「[English]」とだけ書いた段落
 // 英語のタイトル：区切りのすぐ下の見出し（無ければ、日本語のタイトルを使う）
 const EN_MARK = /<hr[^>]*class="[^"]*\bnews-en\b[^"]*"[^>]*>|<p[^>]*>\s*\[(?:English|EN)\]\s*<\/p>/i;
+// 見出しから取り出した英語のタイトルは、文字として表示する。WordPress は ' を &#8217; などに変えるので、元の文字に戻す
+const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”" };
+export function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, e: string) => {
+    if (e[0] === "#") {
+      const n = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : all;
+    }
+    return NAMED[e.toLowerCase()] ?? all;
+  });
+}
+
 export function splitLang(content: string | null, jaTitle: string): { ja: string | null; en: { title: string; content: string } | null } {
   const m = content ? EN_MARK.exec(content) : null;
   if (!content || !m) return { ja: content, en: null };
@@ -102,7 +114,7 @@ export function splitLang(content: string | null, jaTitle: string): { ja: string
   let title = jaTitle;
   const h = /^<h[1-4][^>]*>([\s\S]*?)<\/h[1-4]>/i.exec(body);
   if (h) {
-    title = h[1].replace(/<[^>]+>/g, "").trim() || jaTitle;
+    title = decodeEntities(h[1].replace(/<[^>]+>/g, "")).trim() || jaTitle;
     body = body.slice(h[0].length).trim();
   }
   return { ja, en: body ? { title, content: body } : null };
