@@ -50,7 +50,7 @@ export default function Contact() {
             </article>
             <article className="card">
               <h3>購入と返金について</h3>
-              <p>代金の支払いと返金は、App Store・Google Playが行います。返金をご希望のときは、購入したストアにお申し出ください。機種を変えたときは、アプリの「購入を復元」で引き継げます。</p>
+              <p>代金の支払いと返金は、App Store・Google Play・Microsoft Storeが行います。返金をご希望のときは、購入したストアにお申し出ください。機種を変えたときは、アプリの「購入を復元」で引き継げます。</p>
               <Link className="card-link" href="/terms-of-service/#art-7">利用規約（支払いと返金）を見る</Link>
             </article>
           </div>
