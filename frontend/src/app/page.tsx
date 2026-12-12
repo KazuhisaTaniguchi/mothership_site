@@ -330,7 +330,7 @@ export default async function Home() {
               <div className="dl-row">
                 <div className="dl"><h4>iPhone・iPad</h4><p>App Store</p><p>iOS 27・iPadOS 27以降</p><a className="btn btn-primary dl-get" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Storeで見る <span aria-hidden="true">→</span></a></div>
                 <div className="dl"><h4>別のMac</h4><p>Mac App Store</p><p>macOS 15以降</p><a className="btn btn-primary dl-get" href={MAC_APP_STORE_URL} target="_blank" rel="noopener noreferrer">Mac App Storeで見る <span aria-hidden="true">→</span></a></div>
-                {MICROSOFT_STORE_URL && <div className="dl"><h4>Windows</h4><p>Microsoft Store</p><p>Windows 11（x64・Arm64）</p><a className="btn btn-primary dl-get" href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">Microsoft Storeで入手 <span aria-hidden="true">→</span></a></div>}
+                {MICROSOFT_STORE_URL && <div className="dl"><h4>Windows</h4><p>Microsoft Store</p><p>Windows 11（x64・Arm64）</p><a className="btn btn-primary dl-get" href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">Microsoft Storeで見る <span aria-hidden="true">→</span></a></div>}
                 <div className="dl"><h4>Android</h4><p>Google Play</p><p>スマホ・タブレットに対応<br />（同じアプリ）</p><span className="pill pill-ghost soon">近日公開</span></div>
               </div>
             </div>
