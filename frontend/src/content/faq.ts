@@ -57,7 +57,7 @@ export const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
       },
       {
         "q": "Windowsのパソコンから使えますか？",
-        "a": "はい。Windows 11のパソコン（x64・Arm64）から、家のMacを操作できます。Windows版のMOTHERSHIPはMicrosoft Storeから入れ、Macには無料のMOTHERSHIP HOSTを入れておきます。登録は、MacのMOTHERSHIP HOSTでコピーしたリンクを、Windows版のアプリに貼り付けて行います。操作される側はMacだけで、Windowsのパソコンを操作することはできません。Windows版の料金と購入の案内は、Microsoft Storeの掲載ページをご確認ください。"
+        "a": "はい。Windows 11のパソコン（x64・Arm64）から、家のMacを操作できます。Windows版のMOTHERSHIPはMicrosoft Storeから入れ、Macには無料のMOTHERSHIP HOSTを入れておきます。登録は、MacのMOTHERSHIP HOSTでコピーしたリンクを、Windows版のアプリに貼り付けて行います。操作される側はMacだけで、Windowsのパソコンを操作することはできません。料金はほかの端末と同じで、はじめてMacにつないだ日から14日間は無料、そのあとは買い切り3,000円（税込）です。Microsoft Storeでの購入は、Windows版からつなぐときに使えます。"
       },
       {
         "q": "Windowsのパソコンも操作できますか？",

@@ -311,12 +311,12 @@ export default async function Home() {
           <h2 className="section-title center" id="download-title"><span className="nb">Macに任せて、</span><span className="nb">出かけよう。</span></h2>
           <p className="section-lead center">入れるのは、家のMacに1つと、手もとの端末（iPhone・iPad・別のMac・Windows PC）に1つです。</p>
           <div className="dl-price" id="pricing">
-            <p className="dl-price-num">3,000<span>円</span><small>税込・買い切り{MICROSOFT_STORE_URL && "（App Store・Google Play）"}</small></p>
+            <p className="dl-price-num">3,000<span>円</span><small>税込・買い切り</small></p>
             <ul className="dl-price-list">
               <li>はじめてMacにつないだ日から14日間、すべての機能を無料で試せます。</li>
               <li>{`月額料金はありません。一度の購入${MICROSOFT_STORE_URL && "（App Store・Google Play）"}で、Macを3台まで使えます。`}</li>
-              <li>MOTHERSHIPのアカウント登録は不要。購入はアプリの中から（App Store・Google Playの決済）。</li>
-              {MICROSOFT_STORE_URL && <li>Windows版の料金と購入の案内は、Microsoft Storeの掲載ページをご確認ください。</li>}
+              <li>MOTHERSHIPのアカウント登録は不要。購入はアプリの中から（App Store・Google Play・Microsoft Storeの決済）。</li>
+              <li>Microsoft Storeでの購入は、Windows版からつなぐときに使えます。</li>
             </ul>
           </div>
           <p className="dl-req">外出先からつなぐには、Macと手もとの端末に<b>Tailscale</b>が要ります。声で入力するには、Macに<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を用意します。</p>
@@ -335,7 +335,7 @@ export default async function Home() {
               </div>
             </div>
           </div>
-          <p className="fine center">最初に、家のMac（操作されるMac）へ「MOTHERSHIP HOST」を入れてください。そのあとで、手もとの端末に「MOTHERSHIP」を入れます。Windows PCからMacを操作することはできますが、操作される側はMacだけです（WindowsやLinuxのパソコンを操作することはできません）。試用期間が終わると、購入するまでデバイスから接続できなくなります。App Store・Google Playでの購入は、機種を変えても「購入を復元」で引き継げます。Androidのアプリは、配信を始めたらお知らせでご案内します。</p>
+          <p className="fine center">最初に、家のMac（操作されるMac）へ「MOTHERSHIP HOST」を入れてください。そのあとで、手もとの端末に「MOTHERSHIP」を入れます。Windows PCからMacを操作することはできますが、操作される側はMacだけです（WindowsやLinuxのパソコンを操作することはできません）。試用期間が終わると、購入するまでデバイスから接続できなくなります。機種を変えても、「購入を復元」で引き継げます（Windows版は、同じMicrosoftアカウントで）。Androidのアプリは、配信を始めたらお知らせでご案内します。</p>
         </div>
         <p className="usecase-links"><span>使い方から探す：</span>{USE_CASE_LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</p>
       </div>
