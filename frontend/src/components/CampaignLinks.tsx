@@ -6,6 +6,7 @@
 //   App Store Connect → アプリ → アナリティクス → 獲得 → キャンペーン で、ct ごとのダウンロード数・売上が見られる
 //   （5 つ以上の Apple アカウントがインストールするまで表示されない）
 // ・Google Play には referrer=utm_source=…&utm_medium=…&utm_campaign=… を付ける（Play Console の獲得レポート）
+// ・Microsoft Store には、同じキャンペーン名を cid として付ける（Partner Center の獲得レポート）
 // ・最初に着いたページの短い名前も付ける（macmini・ipad・top など。ct は site-google-macmini のようになる）
 // ・リンクを押した瞬間に書き換えるので、ページごとの印は要らない（英語の HTML・お知らせの本文のリンクも対象）
 // ・GA の同意とは関係なく動く。送るのは「x」「google」などの来た元の名前だけで、個人を見分ける値は持たない（プライバシーポリシーの「クッキーとアクセス解析」）
@@ -86,6 +87,10 @@ export function taggedStoreUrl(href: string, s: Source): string | null {
   if (url.hostname === "play.google.com" && url.pathname.startsWith("/store/apps/details")) {
     const ref = new URLSearchParams({ utm_source: s.source, utm_medium: s.medium, ...(s.campaign ? { utm_campaign: s.campaign } : {}), ...(s.page ? { utm_content: s.page } : {}) });
     url.searchParams.set("referrer", ref.toString());
+    return url.href;
+  }
+  if (url.hostname === "apps.microsoft.com") {
+    url.searchParams.set("cid", campaignToken(s));
     return url.href;
   }
   return null;

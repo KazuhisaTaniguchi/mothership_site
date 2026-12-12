@@ -34,3 +34,6 @@ export const MAC_APP_STORE_URL = "https://apps.apple.com/jp/app/mothership-remot
 // 英語のページ用（国コードを指定しない App Store URL）
 export const APP_STORE_URL_EN = "https://apps.apple.com/app/mothership-remote/id6837504217";
 export const MAC_APP_STORE_URL_EN = "https://apps.apple.com/app/mothership-remote/id6837504217?platform=mac";
+
+// Microsoft Store の掲載ページが公開されたら、apps.microsoft.com の URL を入れる。
+export const MICROSOFT_STORE_URL = "";

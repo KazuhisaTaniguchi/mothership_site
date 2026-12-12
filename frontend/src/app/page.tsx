@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- 静的書き出し（output: "export"）なので、画像はそのまま <img> で出す */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, MAC_APP_STORE_URL } from "@/components/nav";
+import { APP_STORE_URL, MAC_APP_STORE_URL, MICROSOFT_STORE_URL } from "@/components/nav";
 import { faqLd, pageMeta, siteLd } from "@/lib/seo";
 import { getAllPosts } from "@/lib/wordpress";
 import { USE_CASE_LINKS } from "@/content/usecases";
@@ -65,7 +65,7 @@ export default async function Home() {
             <a className="btn btn-primary" href="#download">14日間無料で試す <span aria-hidden="true">→</span></a>
             <a className="hero-textlink" href="#features">操作例を見る <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac版を配信中。</b><span className="nb">Android版は近日公開。</span></p>
+          <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac版を配信中。{MICROSOFT_STORE_URL && "Windows版も配信中。"}</b><span className="nb">Android版は近日公開。</span></p>
         </div>
         <figure className="hero-shot">
           <div className="hshot" suppressHydrationWarning>
@@ -311,11 +311,12 @@ export default async function Home() {
           <h2 className="section-title center" id="download-title"><span className="nb">Macに任せて、</span><span className="nb">出かけよう。</span></h2>
           <p className="section-lead center">入れるのは、家のMacに1つと、手もとの端末に1つです。</p>
           <div className="dl-price" id="pricing">
-            <p className="dl-price-num">3,000<span>円</span><small>税込・買い切り</small></p>
+            <p className="dl-price-num">3,000<span>円</span><small>税込・買い切り{MICROSOFT_STORE_URL && "（App Store・Google Play）"}</small></p>
             <ul className="dl-price-list">
               <li>はじめてMacにつないだ日から14日間、すべての機能を無料で試せます。</li>
-              <li>月額料金はありません。一度の購入で、Macを3台まで使えます。</li>
+              <li>{`月額料金はありません。一度の購入${MICROSOFT_STORE_URL && "（App Store・Google Play）"}で、Macを3台まで使えます。`}</li>
               <li>MOTHERSHIPのアカウント登録は不要。購入はアプリの中から（App Store・Google Playの決済）。</li>
+              {MICROSOFT_STORE_URL && <li>Windows版の料金と購入の案内は、Microsoft Storeの掲載ページをご確認ください。</li>}
             </ul>
           </div>
           <p className="dl-req">外出先からつなぐには、Macと手もとの端末に<b>Tailscale</b>が要ります。声で入力するには、Macに<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を用意します。</p>
@@ -330,6 +331,7 @@ export default async function Home() {
                 <div className="dl"><h4>iPhone・iPad</h4><p>App Store</p><p>iOS 27・iPadOS 27以降</p><a className="btn btn-primary dl-get" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Storeで見る <span aria-hidden="true">→</span></a></div>
                 <div className="dl"><h4>別のMac</h4><p>Mac App Store</p><p>macOS 15以降</p><a className="btn btn-primary dl-get" href={MAC_APP_STORE_URL} target="_blank" rel="noopener noreferrer">Mac App Storeで見る <span aria-hidden="true">→</span></a></div>
                 <div className="dl"><h4>Android</h4><p>Google Play</p><p>スマホ・タブレットに対応<br />（同じアプリ）</p><span className="pill pill-ghost soon">近日公開</span></div>
+                {MICROSOFT_STORE_URL && <div className="dl"><h4>Windows</h4><p>Microsoft Store</p><p>Windows 11（x64・Arm64）</p><a className="btn btn-primary dl-get" href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">Microsoft Storeで入手 <span aria-hidden="true">→</span></a></div>}
               </div>
             </div>
           </div>

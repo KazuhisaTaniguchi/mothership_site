@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TRADEMARKS } from "@/content/en/pages";
 import { isEnPath, langPaths } from "@/lib/i18n";
-import { NAV_ITEMS, NAV_ITEMS_EN, DOWNLOAD_LINK } from "./nav";
+import { NAV_ITEMS, NAV_ITEMS_EN, DOWNLOAD_LINK, MICROSOFT_STORE_URL } from "./nav";
 
 // 解析（Google のタグ）を入れているときだけ、「クッキーの設定」を出す（押すと、同意の確認がもう一度出る）
 const HAS_ANALYTICS = Boolean(process.env.NEXT_PUBLIC_GTM_ID);
@@ -26,6 +26,7 @@ function SiteFooterEn({ jaPath }: { jaPath: string }) {
             <a href="/en/news/">News</a>
             <a href="/en/terms-of-service/">Terms of Service</a>
             <a href="/en/privacy-policy/">Privacy Policy</a>
+            {MICROSOFT_STORE_URL && <a href="/en/commercial-transactions/">Distribution</a>}
             <a href="/commercial-transactions/" hrefLang="ja">Legal Notice (Japan, in Japanese)</a>
             <a href="/en/contact/">Contact</a>
             {HAS_ANALYTICS && <button type="button" className="consent-open" data-consent-open>Cookie settings</button>}

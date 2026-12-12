@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
+import { MICROSOFT_STORE_URL } from "@/components/nav";
 
 // 特定商取引法に基づく表記。mock/design/commercial-transactions.html の <main> を JSX にしたもの（スタイルは src/styles/legal.css）
 // WordPress にも同じスラッグの固定ページ（中身は空）があるが、表示はこのファイルの内容を使う
@@ -79,6 +80,7 @@ export default function CommercialTransactions() {
                     <p>iPhone・iPad：MOTHERSHIP（iOS 27・iPadOS 27以降）</p>
                     <p>Android：MOTHERSHIP（Android 13以降。スマホ・タブレット）</p>
                     <p>別のMac：MOTHERSHIP（macOS 15以降。Appleシリコン・Intel搭載のMac。Mac App Storeで配信）</p>
+                    {MICROSOFT_STORE_URL && <p>Windows PC：MOTHERSHIP（Windows 11、x64・Arm64。<a href={MICROSOFT_STORE_URL}>Microsoft Store</a>で配信）</p>}
                     <span className="sub">操作できるのはMacだけです。WindowsやLinuxのパソコンは操作できません。外出先から使うには、MacとデバイスにTailscaleが必要です。</span>
                   </td></tr>
                 </tbody>
@@ -88,6 +90,7 @@ export default function CommercialTransactions() {
       
           <div className="legal-end">
             <p><Link href="/terms-of-service/">利用規約</Link>・<Link href="/privacy-policy/">プライバシーポリシー</Link>もあわせてご覧ください。</p>
+            {MICROSOFT_STORE_URL && <p><Link href="/en/commercial-transactions/">Distribution information in English</Link></p>}
             <p><Link href="/">← トップページへ</Link></p>
           </div>
         </article>
