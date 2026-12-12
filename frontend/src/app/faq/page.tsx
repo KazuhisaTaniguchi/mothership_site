@@ -44,7 +44,7 @@ export default function Faq() {
       <div className="wrap">
         <div className="page-cta-inner">
           <h2 id="page-cta-title">まずは14日間、ぜんぶ試せます。</h2>
-          <p>買い切り3,000円・月額なし。iPhone・iPad・Mac版を配信中です。</p>
+          <p>買い切り3,000円・月額なし。iPhone・iPad・Mac・Windows版を配信中です。</p>
           <Link className="btn btn-primary" href="/#download">14日間無料で試す <span aria-hidden="true">→</span></Link>
         </div>
       </div>

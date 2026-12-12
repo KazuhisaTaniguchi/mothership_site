@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { USE_CASE_LINKS } from "@/content/usecases";
+import { MICROSOFT_STORE_URL } from "@/components/nav";
 
 // 機能一覧（2026-12-11）。トップ（LP）を短くしたときに外した段（特長・声で書く・場面の流れ・Macは起きたまま・そのほかの機能・対応デバイス）を、そのまま移したもの。
 // 英語は mock/design_en/features.html。日本語のモックは mock/design/features.html
@@ -638,14 +639,15 @@ export default function Features() {
 
       <section className="section devices" id="devices" aria-labelledby="devices-title">
         <div className="wrap">
-          <h2 className="section-title center" id="devices-title"><span className="nb">iPhone・iPad・</span><span className="nb">Androidのスマホとタブレット・</span><span className="nb">MacBookからも。</span></h2>
+          <h2 className="section-title center" id="devices-title"><span className="nb">iPhone・iPad・</span><span className="nb">Androidのスマホとタブレット・</span><span className="nb">MacBook・Windows PCからも。</span></h2>
           <div className="device-grid">
             <article className="device is-host"><p className="role">操作されるMac</p><h3>MOTHERSHIP HOST</h3><p>macOS 14以降<br /><small>Appleシリコン・Intel搭載のMacに対応</small></p></article>
             <article className="device"><p className="role">操作する側</p><h3>Android</h3><p>MOTHERSHIP<br /><small>Android 13以降。スマホ・タブレット・折りたたみに対応</small></p></article>
             <article className="device"><p className="role">操作する側</p><h3>iPhone・iPad</h3><p>MOTHERSHIP<br /><small>iOS 27・iPadOS 27以降<br />折りたたみのiPhone Duoにも対応</small></p></article>
             <article className="device"><p className="role">操作する側</p><h3>別のMac</h3><p>MOTHERSHIP<br /><small>macOS 15以降・Appleシリコン・Intel搭載のMac</small></p></article>
+            <article className="device"><p className="role">操作する側</p><h3>Windows</h3><p>MOTHERSHIP<br /><small>Windows 11（x64・Arm64）</small></p></article>
           </div>
-          <p className="note center">操作できるのはMacだけです。WindowsやLinuxのパソコンは操作できません。</p>
+          <p className="note center">操作される側は、Macだけです。Windows PCからMacを操作することはできますが、WindowsやLinuxのパソコンを操作することはできません。このページの機能の説明は、iPhone・iPad・Android・Mac版をもとにしています。Windows版でできることは、Microsoft Storeの<a href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">掲載ページ</a>をご確認ください。</p>
           <p className="usecase-links"><span>使い方から探す：</span>{USE_CASE_LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</p>
         </div>
       </section>
@@ -654,7 +656,7 @@ export default function Features() {
       <div className="wrap">
         <div className="page-cta-inner">
           <h2 id="page-cta-title">まずは14日間、ぜんぶ試せます。</h2>
-          <p>買い切り3,000円・月額なし。iPhone・iPad・Mac版を配信中です。</p>
+          <p>買い切り3,000円・月額なし。iPhone・iPad・Mac・Windows版を配信中です。</p>
           <Link className="btn btn-primary" href="/#download">14日間無料で試す <span aria-hidden="true">→</span></Link>
         </div>
       </div>

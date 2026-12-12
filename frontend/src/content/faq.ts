@@ -56,8 +56,12 @@ export const FAQ_GROUPS: { group: string; items: FaqItem[] }[] = [
         "a": "はい。スマホと同じアプリを、Android 13以降のタブレットにも入れられます（Google Playも同じです）。タブレットでは、iPadと同じように、画面に合わせた仮想モニターと大きめのキーボードで操作できます。"
       },
       {
+        "q": "Windowsのパソコンから使えますか？",
+        "a": "はい。Windows 11のパソコン（x64・Arm64）から、家のMacを操作できます。Windows版のMOTHERSHIPはMicrosoft Storeから入れ、Macには無料のMOTHERSHIP HOSTを入れておきます。登録は、MacのMOTHERSHIP HOSTでコピーしたリンクを、Windows版のアプリに貼り付けて行います。操作される側はMacだけで、Windowsのパソコンを操作することはできません。Windows版の料金と購入の案内は、Microsoft Storeの掲載ページをご確認ください。"
+      },
+      {
         "q": "Windowsのパソコンも操作できますか？",
-        "a": "いいえ。操作できるのはMacだけです。操作する側は、iPhone・iPad・Android（スマホ・タブレット）・Macに対応しています。"
+        "a": "いいえ。操作できるのはMacだけです。操作する側は、iPhone・iPad・Android（スマホ・タブレット）・Mac・Windows 11のパソコンに対応しています。"
       }
     ]
   },

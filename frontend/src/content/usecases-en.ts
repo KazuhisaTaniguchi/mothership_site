@@ -1,12 +1,12 @@
 // 用途別のページの英語版（/en/…）。2026-11-25 追加。日本語は src/content/usecases.ts（スラッグは同じ）。
 // 事実は、英語のトップページとヘルプに書いてあることだけ。配信の状態を変えたら、ここも直す。
 // 英語版では価格の金額を書かない。
-import { APP_STORE_URL_EN, MAC_APP_STORE_URL_EN } from "@/components/nav";
+import { APP_STORE_URL_EN, MAC_APP_STORE_URL_EN, MICROSOFT_STORE_URL } from "@/components/nav";
 import type { UseCase } from "@/content/usecases";
 
 const A = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
-const availability = `<p>MOTHERSHIP for iPhone and iPad is on the ${A(APP_STORE_URL_EN, "App Store")}. The Mac app is on the ${A(MAC_APP_STORE_URL_EN, "Mac App Store")}. The Android app is coming soon.</p>`;
+const availability = `<p>MOTHERSHIP for iPhone and iPad is on the ${A(APP_STORE_URL_EN, "App Store")}. The Mac app is on the ${A(MAC_APP_STORE_URL_EN, "Mac App Store")}. The Windows app is on the ${A(MICROSOFT_STORE_URL, "Microsoft Store")}. The Android app is coming soon.</p>`;
 
 const outside = (device: string) => ({
   h2: "Connecting when you're away from home",
