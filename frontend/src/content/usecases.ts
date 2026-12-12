@@ -1,7 +1,7 @@
 // 用途別のページ（検索の入口）。2026-11-25 追加。ねらう言葉と根拠は、Obsidian の「キーワード調査（2026-11-25）」。
 // 事実は、トップページ（src/app/page.tsx）とヘルプに書いてあることだけ。機能や対応環境を変えたら、ここも直す。
 // 本文の HTML は、このファイルに書いたものだけをそのまま出す（外から来た文字は入れない）。
-import { APP_STORE_URL } from "@/components/nav";
+import { APP_STORE_URL, MICROSOFT_STORE_URL } from "@/components/nav";
 import type { SetupVideoId } from "@/components/SetupVideo";
 
 export type UseCase = {
@@ -64,6 +64,7 @@ const aiSetup = {
 <li>iPhone・iPadに、${A(APP_STORE_URL, "App Store")}からMOTHERSHIPを入れます。Android版は、Google Playで近日公開です。</li>
 <li>Macに出るQRコードを読み取って登録し、「接続」をタップします。</li>
 </ol>
+<p>Windows PCからも使えます。${A(MICROSOFT_STORE_URL, "Microsoft Store")}からMOTHERSHIPを入れ、QRコードの代わりに、MacのMOTHERSHIP HOSTでコピーしたリンクを貼り付けて登録します（<a href="/help/#setup-pair">ヘルプ</a>）。</p>
 <p>外出先から使うには、MacとスマホにTailscaleを入れておきます（<a href="/help/#outside">外から使う</a>）。声で指示するには、MacにAqua VoiceとBlackHole 2chを入れておきます（<a href="/help/#voice">声で書く準備</a>）。</p>`,
 };
 

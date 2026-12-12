@@ -3,7 +3,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { SetupVideo } from "@/components/SetupVideo";
-import { APP_STORE_URL, HOMEBREW_URL, MAC_APP_STORE_URL } from "@/components/nav";
+import { APP_STORE_URL, HOMEBREW_URL, MAC_APP_STORE_URL, MICROSOFT_STORE_URL } from "@/components/nav";
 
 // ヘルプ。mock/design/help.html の <main> を JSX にしたもの（スタイルは src/styles/legal.css・help.css・help-figs.css）。
 // 図は mock/design/tools/help-figs/build.py が書き出したもの（help-figs.css もその写し。直すときはモックで直して写す）。
@@ -50,7 +50,7 @@ export default function Help() {
           </nav>
   
           <article className="legal">
-            <p className="legal-intro">このページでは、離れた場所から操作されるMacを「Mac」、手もとのiPhone・iPad・Android（スマホ・タブレット）を「デバイス」と呼びます。アプリは2つあります。Macに入れる「MOTHERSHIP HOST」と、デバイスに入れる「MOTHERSHIP」です（アプリの画面では、「Mothership Host」「Mothership」と表示されます）。図は、説明のためのイメージです。実際の画面とは、見た目がちがいます。</p>
+            <p className="legal-intro">{`このページでは、離れた場所から操作されるMacを「Mac」、手もとのiPhone・iPad・Android（スマホ・タブレット）${MICROSOFT_STORE_URL && "・Windows PC"}を「デバイス」と呼びます。アプリは2つあります。Macに入れる「MOTHERSHIP HOST」と、デバイスに入れる「MOTHERSHIP」です（アプリの画面では、「Mothership Host」「Mothership」と表示されます）。図は、説明のためのイメージです。実際の画面とは、見た目がちがいます。`}</p>
   
             <aside className="legal-summary" aria-labelledby="summary-title">
               <h2 id="summary-title">かんたんにまとめると</h2>
@@ -69,7 +69,7 @@ export default function Help() {
               <h2 id="start-title"><span className="no">1</span>用意するもの</h2>
               <dl className="help-need">
                 <div><dt>Mac</dt><dd>macOS 14以降のMac（Appleシリコン・Intel搭載のMacに対応）。「MOTHERSHIP HOST」を入れます。</dd></div>
-                <div><dt>デバイス</dt><dd>iPhone・iPad・Android（スマホ・タブレット）のどれか。「MOTHERSHIP」を入れます。</dd></div>
+                <div><dt>デバイス</dt><dd>{`iPhone・iPad・Android（スマホ・タブレット）${MICROSOFT_STORE_URL && "・Windows 11 PC（x64・Arm64）"}のどれか。「MOTHERSHIP」を入れます。`}</dd></div>
                 <div><dt>家のWi-Fi</dt><dd>はじめの登録は、Macとデバイスを同じWi-Fiにつないで行います。</dd></div>
                 <div><dt>声で書くなら</dt><dd>「Aqua Voice」と「BlackHole 2ch」。どちらもMacに入れます（<a href="#voice">3 声で書く準備</a>）。</dd></div>
                 <div><dt>外から使うなら</dt><dd>「Tailscale」。Macとデバイスの両方に入れます（<a href="#outside">4 外から使う</a>）。</dd></div>
@@ -121,6 +121,7 @@ export default function Help() {
               <ol className="help-steps">
                 <li>
                   <p>デバイスにMOTHERSHIPを入れて、開きます。iPhone・iPadは<a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Store</a>、Macは<a href={MAC_APP_STORE_URL} target="_blank" rel="noopener noreferrer">Mac App Store</a>から入れられます。Androidは、近日公開です。</p>
+                  {MICROSOFT_STORE_URL && <p>Windows PCには<a href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">Microsoft Store</a>から入れます。MacのMOTHERSHIP HOSTで「端末を追加…」を選び、「リンクをコピー」で取ったリンクをWindows版のアプリに貼り付けて登録します。</p>}
                   <ul><li>iPhone・iPadで「ローカルネットワーク」の許可を求められたら、「許可」を選びます。家のWi-FiでMacを見つけるために使います。</li></ul>
                 </li>
                 <li>

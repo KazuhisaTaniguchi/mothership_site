@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
+import { MICROSOFT_STORE_URL } from "@/components/nav";
 
 // 特定商取引法に基づく表記。mock/design/commercial-transactions.html の <main> を JSX にしたもの（スタイルは src/styles/legal.css）
 // WordPress にも同じスラッグの固定ページ（中身は空）があるが、表示はこのファイルの内容を使う
@@ -33,8 +34,8 @@ export default function CommercialTransactions() {
       <div className="wrap legal-layout is-single">
         <article className="legal">
           <aside className="callout" aria-labelledby="store-note-title">
-            <h2 id="store-note-title">ご購入は、App Store・Google Playから</h2>
-            <p>MOTHERSHIPのライセンスは、アプリの中から、App Store・Google Playの決済で購入します。代金のお支払いと返金の手続きは、それぞれのストアで行います。まずは14日間、すべての機能を無料でお試しください。</p>
+            <h2 id="store-note-title">ご購入は、App Store・Google Play・Microsoft Storeから</h2>
+            <p>MOTHERSHIPのライセンスは、アプリの中から、App Store・Google Play・Microsoft Storeの決済で購入します。代金のお支払いと返金の手続きは、それぞれのストアで行います。まずは14日間、すべての機能を無料でお試しください。</p>
           </aside>
       
           <section className="article" id="seller" aria-labelledby="seller-title">
@@ -65,13 +66,14 @@ export default function CommercialTransactions() {
                   <tr><th scope="row">お支払い方法</th><td>
                     <p>iPhone・iPad：App Store（Appleの決済）</p>
                     <p>Android：Google Play（Googleの決済）</p>
+                    <p>Windows PC：Microsoft Store（Microsoftの決済）</p>
                     <span className="sub">それぞれのストアで使えるお支払い方法をお選びいただけます。</span>
                   </td></tr>
                   <tr><th scope="row">お支払いの時期</th><td>購入の手続きが完了したときに、各ストアの定めにしたがってお支払いいただきます。</td></tr>
                   <tr><th scope="row">引き渡しの時期</th><td>購入の手続きが完了したあと、すぐに使えます。<span className="sub">購入したデバイスからMacに接続し、ライセンスに加えると、そのMacが購入済みになります（3台まで）。機種を変えたときは、アプリの「購入を復元」で引き継げます。</span></td></tr>
                   <tr><th scope="row">返品・キャンセル</th><td>
                     <p>デジタルコンテンツのため、購入後の返品・キャンセルはお受けしておりません。</p>
-                    <p>返金をご希望のときは、購入したストアにお申し出ください。返金するかどうかは、Apple・Googleの定めにより、各ストアが判断します。運営者から直接返金することはできません。</p>
+                    <p>返金をご希望のときは、購入したストアにお申し出ください。返金するかどうかは、Apple・Googleの定めにより、各ストアが判断します。Microsoft Storeでの購入は、Microsoftの決まりによります。運営者から直接返金することはできません。</p>
                     <span className="sub">購入の前に、14日間の試用期間で、お使いの環境で動くことをお確かめください。</span>
                   </td></tr>
                   <tr><th scope="row">動作環境</th><td>
@@ -79,6 +81,7 @@ export default function CommercialTransactions() {
                     <p>iPhone・iPad：MOTHERSHIP（iOS 27・iPadOS 27以降）</p>
                     <p>Android：MOTHERSHIP（Android 13以降。スマホ・タブレット）</p>
                     <p>別のMac：MOTHERSHIP（macOS 15以降。Appleシリコン・Intel搭載のMac。Mac App Storeで配信）</p>
+                    {MICROSOFT_STORE_URL && <p>Windows PC：MOTHERSHIP（Windows 11、x64・Arm64。<a href={MICROSOFT_STORE_URL}>Microsoft Store</a>で配信）</p>}
                     <span className="sub">操作できるのはMacだけです。WindowsやLinuxのパソコンは操作できません。外出先から使うには、MacとデバイスにTailscaleが必要です。</span>
                   </td></tr>
                 </tbody>
@@ -88,6 +91,7 @@ export default function CommercialTransactions() {
       
           <div className="legal-end">
             <p><Link href="/terms-of-service/">利用規約</Link>・<Link href="/privacy-policy/">プライバシーポリシー</Link>もあわせてご覧ください。</p>
+            {MICROSOFT_STORE_URL && <p><Link href="/en/commercial-transactions/">Distribution information in English</Link></p>}
             <p><Link href="/">← トップページへ</Link></p>
           </div>
         </article>

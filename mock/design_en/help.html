@@ -69,7 +69,7 @@
       </nav>
 
       <article class="legal">
-        <p class="legal-intro">On this page, “Mac” means the Mac you control remotely, and “device” means the iPhone, iPad, or Android phone or tablet in your hand. There are two apps: MOTHERSHIP HOST, which goes on your Mac, and MOTHERSHIP, which goes on your device. (In the apps themselves, the names appear as “Mothership Host” and “Mothership.”) The figures are illustrations; the actual screens look different.</p>
+        <p class="legal-intro">On this page, “Mac” means the Mac you control remotely, and “device” means the iPhone, iPad, or Android phone or tablet<template data-windows>, or Windows PC,</template> in your hand. There are two apps: MOTHERSHIP HOST, which goes on your Mac, and MOTHERSHIP, which goes on your device. (In the apps themselves, the names appear as “Mothership Host” and “Mothership.”) The figures are illustrations; the actual screens look different.</p>
 
         <nav class="help-jump" aria-label="Find what you need">
           <a href="#setup"><b>Connect for the first time</b><span>Install on your Mac, register with a QR code, and connect</span></a>
@@ -95,7 +95,7 @@
           <h2 id="start-title"><span class="no">1</span>What you'll need</h2>
           <dl class="help-need">
             <div><dt>Mac</dt><dd>A Mac running macOS 14 or later (Apple silicon or Intel). This is where you install MOTHERSHIP HOST.</dd></div>
-            <div><dt>Device</dt><dd>An iPhone, iPad, or Android phone or tablet. This is where you install MOTHERSHIP.</dd></div>
+            <div><dt>Device</dt><dd>An iPhone, iPad, or Android phone or tablet<template data-windows>, or a PC running Windows 11 (x64 or Arm64)</template>. This is where you install MOTHERSHIP.</dd></div>
             <div><dt>Home Wi-Fi</dt><dd>For the initial registration, connect your Mac and your device to the same Wi-Fi network.</dd></div>
             <div><dt>For voice input</dt><dd>Aqua Voice and BlackHole 2ch. Both go on your Mac (<a href="#voice">3 Set up voice input</a>).</dd></div>
             <div><dt>For use away from home</dt><dd>Tailscale. It goes on both your Mac and your device (<a href="#outside">4 Use it away from home</a>).</dd></div>
@@ -146,7 +146,8 @@
           <h3 id="setup-pair"><span class="no">Step 2</span>Register your device (QR code)</h3>
           <ol class="help-steps">
             <li>
-              <p>On the device you’ll use to connect, get MOTHERSHIP from the <a href="https://apps.apple.com/app/mothership-remote/id6837504217" target="_blank" rel="noopener noreferrer">App Store</a> for iPhone and iPad or the <a href="https://apps.apple.com/app/mothership-remote/id6837504217?platform=mac" target="_blank" rel="noopener noreferrer">Mac App Store</a> for Mac, then open it. The Android app is coming soon.</p>
+              <p>On the device you’ll use to connect, get MOTHERSHIP from the <a href="https://apps.apple.com/app/mothership-remote/id6837504217" target="_blank" rel="noopener noreferrer">App Store</a> for iPhone and iPad or the <a href="https://apps.apple.com/app/mothership-remote/id6837504217?platform=mac" target="_blank" rel="noopener noreferrer">Mac App Store</a> for Mac, then open it. The Android app is coming soon.</p><template data-windows>
+              <p>On a Windows PC, install MOTHERSHIP from the <a href="#microsoft-store" target="_blank" rel="noopener noreferrer">Microsoft Store</a>. On your Mac, choose Add Device in MOTHERSHIP HOST, then Copy Link. Paste the link into the Windows app to pair your PC.</p></template>
               <ul><li>On iPhone or iPad, if you're asked for Local Network permission, choose Allow. It's used to find your Mac on your home Wi-Fi.</li></ul>
             </li>
             <li>

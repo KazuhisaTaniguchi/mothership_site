@@ -35,6 +35,7 @@ function linkEvent(a: HTMLAnchorElement): { name: string; params: Record<string,
     return { name: url.searchParams.get("platform") === "mac" ? "mac_app_store_click" : "app_store_click", params: base };
   }
   if (url.hostname === "play.google.com") return { name: "google_play_click", params: base };
+  if (url.hostname === "apps.microsoft.com") return { name: "microsoft_store_click", params: base };
   return null;
 }
 

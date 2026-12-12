@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- 静的書き出し（output: "export"）なので、画像はそのまま <img> で出す */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { APP_STORE_URL, MAC_APP_STORE_URL } from "@/components/nav";
+import { APP_STORE_URL, MAC_APP_STORE_URL, MICROSOFT_STORE_URL } from "@/components/nav";
 import { faqLd, pageMeta, siteLd } from "@/lib/seo";
 import { getAllPosts } from "@/lib/wordpress";
 import { USE_CASE_LINKS } from "@/content/usecases";
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
   absolute: true,
   title: "Macのリモートデスクトップ｜iPhone・iPad・Androidから操作｜MOTHERSHIP",
   description:
-    "iPhone・iPad・Androidのスマホやタブレットから、家のMacやMac miniをリモートデスクトップで操作。端末の形に合わせた画面で文字がくっきり読め、Claude CodeやCodexなどMacのAIの進み具合を外出先から確かめて、指示は声で。折りたたみスマホにも対応。買い切り・月額なし、14日間無料。",
+    "iPhone・iPad・Androidのスマホやタブレット、Windows PCから、家のMacやMac miniをリモートデスクトップで操作。端末の形に合わせた画面で文字がくっきり読め、Claude CodeやCodexなどMacのAIの進み具合を外出先から確かめて、指示は声で。折りたたみスマホにも対応。買い切り・月額なし、14日間無料。",
 });
 
 // 検索エンジン向けの構造化データ（アプリの情報と、よくある質問）。よくある質問は src/content/faq.ts の、トップに出す 6 問
@@ -29,8 +29,8 @@ const STRUCTURED_DATA = [
     "alternateName": "MOTHERSHIP REMOTE",
     "inLanguage": "ja",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+",
-    "description": "Galaxy Z Foldなどの折りたたみスマホから、家のMacをリモート操作。端末の形に合わせた画面で文字がそのまま読め、直しは声で（Aqua Voiceに対応）。Claude CodeやCodexなど、MacのAIの進み具合も手もとで。iPhone・iPad・Macからも使えます。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
+    "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+, Windows 11",
+    "description": "Galaxy Z Foldなどの折りたたみスマホから、家のMacをリモート操作。端末の形に合わせた画面で文字がそのまま読め、直しは声で（Aqua Voiceに対応）。Claude CodeやCodexなど、MacのAIの進み具合も手もとで。iPhone・iPad・Mac・Windows PCからも使えます。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
     "url": "https://mothershipremote.com/",
     "image": "https://mothershipremote.com/og.png",
     "offers": {
@@ -60,12 +60,12 @@ export default async function Home() {
         <div className="hero-copy">
           <p className="pill pill-glass hero-label">Macのリモートデスクトップアプリ</p>
           <h1 id="hero-title">指で動かす。<br /><span className="grad-text">声で書く。</span></h1>
-          <p className="hero-lead"><span className="nb">iPhone・iPad・別のMacから、</span><span className="nb">家のMacを操作できます。</span><br /><span className="nb">出先でAIの進み具合を確かめて、</span><span className="nb">次の指示は話すだけ。</span></p>
+          <p className="hero-lead"><span className="nb">iPhone・iPad・別のMac・</span><span className="nb">Windows PCから、</span><span className="nb">家のMacを操作できます。</span><br /><span className="nb">出先でAIの進み具合を確かめて、</span><span className="nb">次の指示は話すだけ。</span></p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#download">14日間無料で試す <span aria-hidden="true">→</span></a>
             <a className="hero-textlink" href="#features">操作例を見る <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac版を配信中。</b><span className="nb">Android版は近日公開。</span></p>
+          <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac・Windows版を配信中。</b><span className="nb">Android版は近日公開。</span></p>
         </div>
         <figure className="hero-shot">
           <div className="hshot" suppressHydrationWarning>
@@ -309,13 +309,14 @@ export default async function Home() {
         <div className="download-panel">
           <p className="dl-kicker">試す・料金・ダウンロード</p>
           <h2 className="section-title center" id="download-title"><span className="nb">Macに任せて、</span><span className="nb">出かけよう。</span></h2>
-          <p className="section-lead center">入れるのは、家のMacに1つと、手もとの端末に1つです。</p>
+          <p className="section-lead center">入れるのは、家のMacに1つと、手もとの端末（iPhone・iPad・別のMac・Windows PC）に1つです。</p>
           <div className="dl-price" id="pricing">
             <p className="dl-price-num">3,000<span>円</span><small>税込・買い切り</small></p>
             <ul className="dl-price-list">
               <li>はじめてMacにつないだ日から14日間、すべての機能を無料で試せます。</li>
-              <li>月額料金はありません。一度の購入で、Macを3台まで使えます。</li>
-              <li>MOTHERSHIPのアカウント登録は不要。購入はアプリの中から（App Store・Google Playの決済）。</li>
+              <li>{`月額料金はありません。一度の購入${MICROSOFT_STORE_URL && "（App Store・Google Play）"}で、Macを3台まで使えます。`}</li>
+              <li>MOTHERSHIPのアカウント登録は不要。購入はアプリの中から（App Store・Google Play・Microsoft Storeの決済）。</li>
+              <li>Microsoft Storeでの購入は、Windows版からつなぐときに使えます。</li>
             </ul>
           </div>
           <p className="dl-req">外出先からつなぐには、Macと手もとの端末に<b>Tailscale</b>が要ります。声で入力するには、Macに<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を用意します。</p>
@@ -329,11 +330,12 @@ export default async function Home() {
               <div className="dl-row">
                 <div className="dl"><h4>iPhone・iPad</h4><p>App Store</p><p>iOS 27・iPadOS 27以降</p><a className="btn btn-primary dl-get" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">App Storeで見る <span aria-hidden="true">→</span></a></div>
                 <div className="dl"><h4>別のMac</h4><p>Mac App Store</p><p>macOS 15以降</p><a className="btn btn-primary dl-get" href={MAC_APP_STORE_URL} target="_blank" rel="noopener noreferrer">Mac App Storeで見る <span aria-hidden="true">→</span></a></div>
+                {MICROSOFT_STORE_URL && <div className="dl"><h4>Windows</h4><p>Microsoft Store</p><p>Windows 11（x64・Arm64）</p><a className="btn btn-primary dl-get" href={MICROSOFT_STORE_URL} target="_blank" rel="noopener noreferrer">Microsoft Storeで見る <span aria-hidden="true">→</span></a></div>}
                 <div className="dl"><h4>Android</h4><p>Google Play</p><p>スマホ・タブレットに対応<br />（同じアプリ）</p><span className="pill pill-ghost soon">近日公開</span></div>
               </div>
             </div>
           </div>
-          <p className="fine center">最初に、家のMac（操作されるMac）へ「MOTHERSHIP HOST」を入れてください。そのあとで、手もとの端末に「MOTHERSHIP」を入れます。操作できるのはMacだけです（WindowsやLinuxのパソコンは操作できません）。試用期間が終わると、購入するまでデバイスから接続できなくなります。機種を変えても、「購入を復元」で引き継げます。Androidのアプリは、配信を始めたらお知らせでご案内します。</p>
+          <p className="fine center">最初に、家のMac（操作されるMac）へ「MOTHERSHIP HOST」を入れてください。そのあとで、手もとの端末に「MOTHERSHIP」を入れます。Windows PCからMacを操作することはできますが、操作される側はMacだけです（WindowsやLinuxのパソコンを操作することはできません）。試用期間が終わると、購入するまでデバイスから接続できなくなります。機種を変えても、「購入を復元」で引き継げます（Windows版は、同じMicrosoftアカウントで）。Androidのアプリは、配信を始めたらお知らせでご案内します。</p>
         </div>
         <p className="usecase-links"><span>使い方から探す：</span>{USE_CASE_LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</p>
       </div>
