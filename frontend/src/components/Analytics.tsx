@@ -34,7 +34,8 @@ function linkEvent(a: HTMLAnchorElement): { name: string; params: Record<string,
   if (url.hostname === "apps.apple.com") {
     return { name: url.searchParams.get("platform") === "mac" ? "mac_app_store_click" : "app_store_click", params: base };
   }
-  if (url.hostname === "play.google.com") return { name: "google_play_click", params: base };
+  // GA4 は google_ で始まるイベント名を予約していて受け付けないため、play_store_click にする
+  if (url.hostname === "play.google.com") return { name: "play_store_click", params: base };
   if (url.hostname === "apps.microsoft.com") return { name: "microsoft_store_click", params: base };
   return null;
 }
