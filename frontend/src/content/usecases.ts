@@ -404,13 +404,13 @@ export const USE_CASES: UseCase[] = [
       {
         h2: "ほかの方法とのちがい",
         html: `<p>iPadからMac miniを操作する方法は、ほかにもあります。よく使われるものと、料金・外出先からのつなぎ方をくらべました。</p>
-<table>
-<thead><tr><th>方法</th><th>料金</th><th>外出先から</th></tr></thead>
-<tbody>
-<tr><th>Macの画面共有（標準の機能）</th><td>無料。iPadには、VNCに対応したアプリを入れます</td><td>ルーターやVPNなどの準備が要ります</td></tr>
-<tr><th>Chromeリモートデスクトップ</th><td>無料。Googleアカウントが要ります</td><td>そのままつながります</td></tr>
-<tr><th>Jump Desktop</th><td>有料（買い切り）</td><td>そのままつながります</td></tr>
-<tr><th>MOTHERSHIP</th><td>14日間無料、そのあと買い切り3,000円。アカウントの登録は要りません</td><td><span class="nb">Tailscale</span>（個人なら無料）を入れます</td></tr>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">方法</th><th role="columnheader" scope="col">料金</th><th role="columnheader" scope="col">外出先から</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Macの画面共有（標準の機能）</th><td role="cell" data-label="料金">無料。iPadには、VNCに対応したアプリを入れます</td><td role="cell" data-label="外出先から">ルーターやVPNなどの準備が要ります</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Chromeリモートデスクトップ</th><td role="cell" data-label="料金">無料。Googleアカウントが要ります</td><td role="cell" data-label="外出先から">そのままつながります</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jump Desktop</th><td role="cell" data-label="料金">有料（買い切り）</td><td role="cell" data-label="外出先から">そのままつながります</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="料金">14日間無料、そのあと買い切り3,000円。アカウントの登録は要りません</td><td role="cell" data-label="外出先から"><span class="nb">Tailscale</span>（個人なら無料）を入れます</td></tr>
 </tbody>
 </table>
 <p>MOTHERSHIPのちがいは、<b>つなぐたびに、iPad・iPhoneと同じ形のモニターを自動で足して、切ると消す</b>ことと、<b>長い文を声で入れられる</b>ことです。まず無料で手軽に試したいなら、Macの画面共有やChromeリモートデスクトップでも十分です。小さな文字まで読みたい、AIへの指示を声で出したいときに、MOTHERSHIPを選んでください。</p>
@@ -419,12 +419,12 @@ export const USE_CASES: UseCase[] = [
       {
         h2: "Sidecar・ユニバーサルコントロールとのちがい",
         html: `<p>iPadとMacをつなぐAppleの機能に、Sidecarとユニバーサルコントロールがあります。名前は似ていますが、できることがちがいます。</p>
-<table>
-<thead><tr><th>方法</th><th>できること</th><th>向いている場面</th></tr></thead>
-<tbody>
-<tr><th>Sidecar（Appleの機能）</th><td>iPadを、Macの2台目のディスプレイにします（画面を広げる、または同じ画面を映す）</td><td>Mac miniの画面を、もう1枚増やしたいとき</td></tr>
-<tr><th>ユニバーサルコントロール（Appleの機能）</th><td>1組のキーボードとマウスで、MacとiPadを行き来します。iPadに映るのは、iPadの画面です</td><td>MacとiPadを、机に並べて使うとき</td></tr>
-<tr><th>MOTHERSHIP</th><td>Mac miniの画面をiPadに映して、指やキーボードで操作します</td><td>別の部屋や外出先から、Mac miniを使いたいとき</td></tr>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">方法</th><th role="columnheader" scope="col">できること</th><th role="columnheader" scope="col">向いている場面</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Sidecar（Appleの機能）</th><td role="cell" data-label="できること">iPadを、Macの2台目のディスプレイにします（画面を広げる、または同じ画面を映す）</td><td role="cell" data-label="向いている場面">Mac miniの画面を、もう1枚増やしたいとき</td></tr>
+<tr role="row"><th role="rowheader" scope="row">ユニバーサルコントロール（Appleの機能）</th><td role="cell" data-label="できること">1組のキーボードとマウスで、MacとiPadを行き来します。iPadに映るのは、iPadの画面です</td><td role="cell" data-label="向いている場面">MacとiPadを、机に並べて使うとき</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="できること">Mac miniの画面をiPadに映して、指やキーボードで操作します</td><td role="cell" data-label="向いている場面">別の部屋や外出先から、Mac miniを使いたいとき</td></tr>
 </tbody>
 </table>
 <p>SidecarとユニバーサルコントロールはAppleの機能で、MacとiPadで同じApple Accountにサインインし、近く（10メートル以内。Sidecarはケーブルでもつなげます）に置いて使います。Mac miniから離れた場所で使いたいときは、リモートデスクトップのアプリを使います。</p>

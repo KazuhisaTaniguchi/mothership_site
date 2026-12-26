@@ -55,6 +55,18 @@
 @media (max-width: 640px) { .entry-body th, .entry-body td { padding: 8px; } }
 .entry-body th, .entry-body td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
 .entry-body th { background: var(--tint); }
+/* 用途別の Mac mini のページの比較表（.usecase-compare。2026-12-27。トップの .compare-table とは別の名前にする）。640px 以下では 1 行ずつ縦に積み、方法の名前の下に列の名前と中身を順に出す。
+   display を変えると表として読まれなくなるブラウザーがあるので、usecases*.ts の HTML に role を書いて表の意味を残す。
+   列の名前は data-label から出す。読み上げでは列の見出しと重なるので、読み上げ用の文字は空にする（/ ""） */
+@media (max-width: 640px) {
+  .entry-body .usecase-compare, .entry-body .usecase-compare tbody, .entry-body .usecase-compare tr, .entry-body .usecase-compare th, .entry-body .usecase-compare td { display: block; }
+  .entry-body .usecase-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .entry-body .usecase-compare tr { border: 1px solid var(--line); }
+  .entry-body .usecase-compare tr + tr { margin-top: 12px; }
+  .entry-body .usecase-compare th, .entry-body .usecase-compare td { border: 0; }
+  .entry-body .usecase-compare td { border-top: 1px solid var(--line); }
+  .entry-body .usecase-compare td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; margin-bottom: 2px; font-size: var(--text-caption); font-weight: var(--weight-bold); color: var(--ink-3); }
+}
 .entry-body code { padding: 2px 6px; border-radius: var(--radius-xs); background: var(--tint); font-size: .92em; }
 .entry-body pre { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--tint); overflow-x: auto; }
 .entry-body pre code { padding: 0; background: none; }
@@ -65,6 +77,9 @@
 .entry-body .wp-block-embed iframe, .entry-body iframe { max-width: 100%; }
 
 /* 用途別のページ（2026-11-25。src/components/UseCasePage.tsx）。お知らせの記事の組み方に、リード・画面の絵・ボタンを足す */
+/* 日本語の h1 の「リモートデスクトップ」（UseCasePage.tsx の keepWords）。全体を 1 行に置き、入りきらないときは間でだけ折る */
+.page-hero .h1-keep { display: inline-block; }
+.page-hero .h1-keep > span { white-space: nowrap; }
 .usecase-lead { margin-top: 18px; font-size: var(--text-body); line-height: var(--leading-body, 1.9); color: var(--ink-2); }
 .usecase-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .usecase-hero-cta p { font-size: var(--text-small); color: var(--ink-3); }

@@ -13,6 +13,25 @@ const T = {
   en: { try: "Try it free for 14 days on the App Store", terms: "Then a one-time purchase. No subscription, no account.", home: "/en/", faq: "FAQ", host: "Get MOTHERSHIP HOST for your Mac", hostHref: "/en/#download", soon: "Coming soon to Google Play", more: "More ways to use it", top: "MOTHERSHIP home" },
 } as const;
 
+// 日本語の h1 で「リモートデスクトップ」を言葉の途中で折らない（2026-12-27）。
+// なるべく全体を 1 行に置き、入りきらない幅では「リモート」と「デスクトップ」の間だけで折る。文字は変えない（パンくず・構造化データは page.h1 の文字のまま）
+const KEEP = "リモートデスクトップ";
+function keepWords(h1: string) {
+  if (!h1.includes(KEEP)) return h1;
+  return h1.split(KEEP).flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <span key={i} className="h1-keep">
+            <span>リモート</span>
+            <wbr />
+            <span>デスクトップ</span>
+          </span>,
+          part,
+        ],
+  );
+}
+
 export function UseCasePage({ page }: { page: UseCase }) {
   const lang = page.lang ?? "ja";
   const t = T[lang];
@@ -21,7 +40,7 @@ export function UseCasePage({ page }: { page: UseCase }) {
   return (
     <main id="main" className="page-main">
       <JsonLd data={[breadcrumbLd([{ name: "MOTHERSHIP", path: t.home }, { name: page.h1, path }]), faqLd(page.faq, lang)]} />
-      <PageHero kicker={page.kicker} title={page.h1}>
+      <PageHero kicker={page.kicker} title={keepWords(page.h1)}>
         <p className="usecase-lead">{page.lead}</p>
         {/* 検索で来た人が、ページの頭で試せるように（2026-12-12。下のボタンと同じ行き先。来た元の印は CampaignLinks が付ける） */}
         {page.store && (

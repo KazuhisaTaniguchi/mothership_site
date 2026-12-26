@@ -260,13 +260,13 @@ ${availability}`,
       {
         h2: "How it compares",
         html: `<p>There are other ways to control a Mac mini from an iPad. Here's how the common ones compare on price and on connecting from away.</p>
-<table>
-<thead><tr><th>Method</th><th>Price</th><th>Away from home</th></tr></thead>
-<tbody>
-<tr><th>macOS Screen Sharing (built in)</th><td>Free. Install a VNC app on your iPad</td><td>Needs router or VPN setup</td></tr>
-<tr><th>Chrome Remote Desktop</th><td>Free. Needs a Google account</td><td>Works as is</td></tr>
-<tr><th>Jump Desktop</th><td>Paid (one-time purchase)</td><td>Works as is</td></tr>
-<tr><th>MOTHERSHIP</th><td>Free for 14 days, then a one-time purchase. No account to create</td><td>Install <span class="nb">Tailscale</span> (free for personal use)</td></tr>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col">Price</th><th role="columnheader" scope="col">Away from home</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">macOS Screen Sharing (built in)</th><td role="cell" data-label="Price">Free. Install a VNC app on your iPad</td><td role="cell" data-label="Away from home">Needs router or VPN setup</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Chrome Remote Desktop</th><td role="cell" data-label="Price">Free. Needs a Google account</td><td role="cell" data-label="Away from home">Works as is</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jump Desktop</th><td role="cell" data-label="Price">Paid (one-time purchase)</td><td role="cell" data-label="Away from home">Works as is</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="Price">Free for 14 days, then a one-time purchase. No account to create</td><td role="cell" data-label="Away from home">Install <span class="nb">Tailscale</span> (free for personal use)</td></tr>
 </tbody>
 </table>
 <p>What sets MOTHERSHIP apart: <b>each time you connect, it adds a display in the same shape as your iPad or iPhone, and removes it when you disconnect</b>, and <b>you can say the long parts instead of typing them</b>. If you just want to try something free and quick, Screen Sharing or Chrome Remote Desktop may be all you need. Choose MOTHERSHIP when you want to read small text comfortably or give your AI instructions by voice.</p>
@@ -275,12 +275,12 @@ ${availability}`,
       {
         h2: "How it differs from Sidecar and Universal Control",
         html: `<p>Apple has two features that connect an iPad and a Mac: Sidecar and Universal Control. The names sound alike, but they do different things.</p>
-<table>
-<thead><tr><th>Method</th><th>What it does</th><th>Good for</th></tr></thead>
-<tbody>
-<tr><th>Sidecar (from Apple)</th><td>Turns your iPad into a second display for your Mac (extend or mirror)</td><td>Adding one more screen to your Mac mini</td></tr>
-<tr><th>Universal Control (from Apple)</th><td>Lets one keyboard and mouse move between your Mac and iPad. Your iPad shows its own screen</td><td>Using a Mac and an iPad side by side on a desk</td></tr>
-<tr><th>MOTHERSHIP</th><td>Shows your Mac mini's screen on your iPad, and you control it by touch or keyboard</td><td>Using your Mac mini from another room or away from home</td></tr>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Good for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Sidecar (from Apple)</th><td role="cell" data-label="What it does">Turns your iPad into a second display for your Mac (extend or mirror)</td><td role="cell" data-label="Good for">Adding one more screen to your Mac mini</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Universal Control (from Apple)</th><td role="cell" data-label="What it does">Lets one keyboard and mouse move between your Mac and iPad. Your iPad shows its own screen</td><td role="cell" data-label="Good for">Using a Mac and an iPad side by side on a desk</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="What it does">Shows your Mac mini's screen on your iPad, and you control it by touch or keyboard</td><td role="cell" data-label="Good for">Using your Mac mini from another room or away from home</td></tr>
 </tbody>
 </table>
 <p>Sidecar and Universal Control are Apple features. You use them with your Mac and iPad signed in to the same Apple Account and close together (within 10 meters, or 30 feet, when wireless). To use a Mac mini you're not sitting near, use a remote desktop app.</p>
