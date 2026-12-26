@@ -1900,13 +1900,13 @@ h2.faq-group { font-size: var(--text-subheading); }
 /* 再生前は画面の向き、再生後は選んだ動画の形に合わせる */
 .promo-video .sv-player[data-shape="v"] {
   --promo-ratio: 9 / 16;
-  --promo-pill-top: 89%;
+  --promo-pill-top: 90.5%;
   width: var(--promo-portrait-width);
 }
 @media (max-width: 640px) and (orientation: portrait) {
   .promo-video .sv-player:not([data-shape]) {
     --promo-ratio: 9 / 16;
-    --promo-pill-top: 89%;
+    --promo-pill-top: 90.5%;
     width: var(--promo-portrait-width);
   }
 }
@@ -1936,17 +1936,16 @@ h2.faq-group { font-size: var(--text-subheading); }
   min-height: 54px;
   gap: .5em;
   padding-inline: clamp(var(--space-3), 6cqi, var(--space-8));
-  background: var(--surface);                    /* 紺の絵の上で、いちばん目立つ白 */
-  color: var(--ink);
+  background: var(--blue-deep);                  /* 明るい絵の上で、いちばん目立つ青 */
+  color: var(--on-dark);
   font-size: clamp(var(--text-caption), 4.4cqi, var(--text-lead));
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, .22), var(--shadow-button);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .5), var(--shadow-button);
 }
-.promo-video .sv-start-pill .sv-ico-play { color: var(--blue); }
-.promo-video .sv-start-pill small { color: var(--ink-2); opacity: 1; }
-.promo-video .sv-start:hover:not(:disabled) .sv-start-pill { box-shadow: 0 0 0 9px rgba(255, 255, 255, .3), var(--shadow-button); }
+.promo-video .sv-start-pill small { color: inherit; opacity: .92; }
+.promo-video .sv-start:hover:not(:disabled) .sv-start-pill { box-shadow: 0 0 0 9px rgba(255, 255, 255, .6), var(--shadow-button); }
 .promo-video .sv-start:disabled { cursor: wait; }
 .promo-video .sv-start:disabled .sv-start-pill {
-  background: var(--surface);
+  background: var(--blue-deep);
   transform: translate(-50%, -50%);
 }
 

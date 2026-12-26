@@ -4,7 +4,7 @@
 // ・英語のトップは、同じ動きを mock/design_en/script.js の「promo-video」に書いてある（sync-en.py が public/en/en.js に写す）。動きを直すときは両方を直す
 // ・表紙と枠の形は CSS のメディアクエリ（lp.css の .promo）、動画のファイルは再生を押した時点の画面で選ぶ。押すまで動画は読み込まない
 // ・押したあとに向きが変わっても、動画は替えない（data-shape で枠の形も固定する）
-// ・ページの中の [data-promo-play]（1 画面目の「64秒の動画で見る」）を押すと、ここへ移動して再生が始まる
+// ・ページの中の [data-promo-play]（1 画面目の「60秒の動画で見る」）を押すと、ここへ移動して再生が始まる
 // ・字幕が動画の下のほうにあるので、操作は動画の下に出す（見た目は components.css の .sv-*。ヘルプの SetupVideo.tsx と同じ）
 // ・JavaScript が動かないときは、ブラウザーの再生バー（controls）で見られる
 // ・GA に送るもの：video_start・video_progress（半分）・video_complete・video_cta_click（同意の扱いは Analytics.tsx）
@@ -12,9 +12,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
 const PORTRAIT = "(max-width: 640px) and (orientation: portrait)";   // lp.css の .promo と同じ条件
-const FILE = { h: "/videos/promo-h-v1", v: "/videos/promo-v-v1" } as const;
+const FILE = { h: "/videos/promo-h-v3", v: "/videos/promo-v-v3" } as const;
 const TITLE = { h: "紹介動画（日本語・横）", v: "紹介動画（日本語・縦）" } as const;
-const DURATION = 64;
+const DURATION = 60;
 type Shape = keyof typeof FILE;
 type PhoneVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitExitFullscreen?: () => void; webkitDisplayingFullscreen?: boolean; webkitSupportsFullscreen?: boolean };
 
@@ -160,9 +160,9 @@ export function PromoVideo() {
                 <img src={`${FILE.h}-poster.jpg`} alt="" width={1600} height={900} loading="lazy" decoding="async" />
               </picture>
               {ready && (
-                <button type="button" className="sv-start" ref={startButton} onClick={() => { play(); requestAnimationFrame(() => playButton.current?.focus({ preventScroll: true })); }} disabled={waiting} aria-label={waiting || failed ? undefined : "動画を再生：MOTHERSHIPの紹介動画（64秒・音が出ます）"}>
+                <button type="button" className="sv-start" ref={startButton} onClick={() => { play(); requestAnimationFrame(() => playButton.current?.focus({ preventScroll: true })); }} disabled={waiting} aria-label={waiting || failed ? undefined : "動画を再生：MOTHERSHIPの紹介動画（60秒・音が出ます）"}>
                   <span className="sv-start-pill">
-                    {waiting ? "読み込んでいます…" : <><span className="sv-ico-play" aria-hidden="true"></span>{failed ? "もう一度再生" : "動画を見る"}<small>{failed ? "読み込めませんでした" : "64秒・音が出ます"}</small></>}
+                    {waiting ? "読み込んでいます…" : <><span className="sv-ico-play" aria-hidden="true"></span>{failed ? "もう一度再生" : "動画を見る"}<small>{failed ? "読み込めませんでした" : "60秒・音が出ます"}</small></>}
                   </span>
                 </button>
               )}

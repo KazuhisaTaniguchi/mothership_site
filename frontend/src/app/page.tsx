@@ -65,7 +65,7 @@ export default async function Home() {
           <p className="hero-lead"><span className="nb">iPhone・iPad・別のMac・</span><span className="nb">Windows PCから、</span><span className="nb">家のMacを操作できます。</span><br /><span className="nb">出先でAIの進み具合を確かめて、</span><span className="nb">次の指示は話すだけ。</span></p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#download">14日間無料で試す <span aria-hidden="true">→</span></a>
-            <a className="hero-textlink" href="#movie" data-promo-play=""><span className="sv-ico-play" aria-hidden="true"></span>64秒の動画で見る</a>
+            <a className="hero-textlink" href="#movie" data-promo-play=""><span className="sv-ico-play" aria-hidden="true"></span>60秒の動画で見る</a>
           </div>
           <p className="hero-note">買い切り3,000円・月額なし。<br /><b>iPhone・iPad・Mac・Windows版を配信中。</b><span className="nb">Android版は近日公開。</span></p>
         </div>
@@ -86,12 +86,12 @@ export default async function Home() {
       </div>
     </section>
 
-    {/* 紹介動画（2026-12-27）：PC は横長、スマホは縦長。1 画面目の「64秒の動画で見る」の行き先。動画のすぐ下に試すボタン（ここからダウンロードの段まで、試すボタンが無かったため） */}
+    {/* 紹介動画（2026-12-27）：PC は横長、スマホは縦長。1 画面目の「60秒の動画で見る」の行き先。動画のすぐ下に試すボタン（ここからダウンロードの段まで、試すボタンが無かったため） */}
     <section className="section promo" id="movie" aria-labelledby="movie-title">
       <div className="wrap">
         <div className="section-head center">
           <p className="kicker">紹介動画</p>
-          <h2 className="section-title" id="movie-title"><span className="nb">家のMacを、</span><span className="nb">外から動かす64秒。</span></h2>
+          <h2 className="section-title" id="movie-title"><span className="nb">家のMacを、</span><span className="nb">外から動かす60秒。</span></h2>
           <p className="section-lead">AIの確認に答えて、声で次を頼む。<span className="nb">はじめ方まで、1本で分かります。</span></p>
         </div>
         <PromoVideo />

@@ -119,14 +119,14 @@ export const faqLd = (items: { q: string; a: string }[], lang: Lang) => ({
 export const promoVideoLd = (lang: Lang) => ({
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": lang === "ja" ? "MOTHERSHIPの紹介動画：家のMacを、外から動かす64秒" : "MOTHERSHIP in 64 seconds: your Mac at home, from anywhere",
+  "name": lang === "ja" ? "MOTHERSHIPの紹介動画：家のMacを、外から動かす60秒" : "MOTHERSHIP in 60 seconds: your Mac at home, from anywhere",
   "description": lang === "ja"
     ? "家のMacを、iPhone・iPad・別のMac・Windows PCから操作するリモートデスクトップアプリ「MOTHERSHIP」の紹介動画。AIの確認に答えて、声で次を頼むところから、はじめ方の3ステップと料金まで。"
     : "A short tour of MOTHERSHIP, the remote desktop app for controlling your Mac at home from an iPhone, iPad, another Mac, or a Windows PC. Answer your AI, say what to do next, and see how to get started in three steps.",
-  "thumbnailUrl": [abs(`/videos/promo-${lang === "ja" ? "" : "en-"}h-v1-poster.jpg`)],
-  "contentUrl": abs(`/videos/promo-${lang === "ja" ? "" : "en-"}h-v1.mp4`),
+  "thumbnailUrl": [abs(`/videos/promo-${lang === "ja" ? "" : "en-"}h-v3-poster.jpg`)],
+  "contentUrl": abs(`/videos/promo-${lang === "ja" ? "" : "en-"}h-v3.mp4`),
   "uploadDate": "2026-12-27T00:00:00+09:00",
-  "duration": "PT1M4S",
+  "duration": "PT1M",
   "inLanguage": lang,
   "publisher": { "@id": `${SITE_URL}/#organization` },
 });
