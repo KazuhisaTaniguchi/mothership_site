@@ -29,6 +29,7 @@ WordPress で「ホームページ」に設定した固定ページは書き出�
 - `src/styles/content.css` は、お知らせ・固定ページ用（このプロジェクトで足したもの。値はトークンだけを使う）。
 - ヘッダーの開閉・スクロール（`SiteHeader.tsx`）と HERO のアニメ（`HeroPlayer.tsx`）は `mock/design/script.js` を移したもの。
 - **2026-12-11：LP を 16 段から 7 段に組み替えた**（Obsidian「LP改善の相談（2026-12-11）」）。HERO の絵はアプリの実際の画面（`public/images/lp/`、日英。もとは `mothership_apps/screenshots/ios/2026-12-10(-en)/source/`）。HERO の Fold7 のアニメ（`HeroFold.tsx`・`hero-fold.css`・`mock/design/tools/hero-fold/build.py`）は、いまはどのページでも使っていない（`build.py` はトップの `<!-- hx -->` の印が無いので、そのままでは動かない）。外した段は `/features/`、質問の全部は `/faq/`
+- **2026-12-27：トップの 2 段目に紹介動画**（日英。`src/components/PromoVideo.tsx`、英語は `mock/design_en/script.js` の「promo-video」）。PC は横長、スマホの縦向きは縦長。動画の差し替え方・計測は `mock/design/tools/promo-video/README.md`
 - （以下は 2026-12-10 までの HERO）HERO のアニメは `src/components/HeroFold.tsx`（Fold7。CSS は `src/styles/hero-fold.css`）。（2026-11-21：HERO を Fold7 のアニメに作り直したので、動画に替わる仕組みは無くなった。実機の動画に替えるときは、モックは `index.html` の `.hx` の中、本番は `frontend/src/components/HeroFold.tsx` を差し替える）
 
 ## 使い方

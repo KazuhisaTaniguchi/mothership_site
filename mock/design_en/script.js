@@ -152,3 +152,158 @@ document.querySelectorAll('figure[data-setup-video]').forEach((fig) => {
   show(0);
 });
 // ---- setup-video:end ----
+
+// ---- promo-video:start ----
+// トップの紹介動画（2026-12-27）：figure[data-promo-video] のプレーヤー。PC は横長、スマホ（縦向き）は縦長の動画を出す
+// 日本語の本番は frontend/src/components/PromoVideo.tsx（同じ動き）。英語の本番は、ここから「promo-video:end」までを frontend/scripts/sync-en.py が public/en/en.js に写す
+// このまとまりは、日本語と英語のモック（design/script.js・design_en/script.js）で同じ中身にする。文は <html lang> で選ぶ
+// ・動画のファイルは、再生を押した時点の画面で選ぶ。押すまで読み込まない。押したあとに向きが変わっても替えない（data-shape で枠の形も固定する）
+// ・ページの中の [data-promo-play] を押すと、ここへ移動して再生が始まる。見終わったら全画面を閉じる
+// ・initPromoVideo は、英語の本番で別のページから戻ってきたとき（en.js は読み直されない）にも、src/components/EnPromoInit.tsx が呼ぶ
+window.initPromoVideo = () => document.querySelectorAll('figure[data-promo-video]').forEach((fig) => {
+  const player = fig.querySelector('.sv-player'), frame = fig.querySelector('.sv-frame'), video = fig.querySelector('video'), poster = fig.querySelector('.promo-poster');
+  if (!player || !frame || !video || !poster || player.hasAttribute('data-ready')) return;
+  const T = document.documentElement.lang === 'en' ? {
+    title: { h: 'Promo video (English, landscape)', v: 'Promo video (English, portrait)' },
+    start: 'Play video: a tour of MOTHERSHIP (64 seconds, with sound)', watch: 'Watch the video', length: '64 sec · With sound', loading: 'Loading…', again: 'Play again', failed: 'Couldn’t load the video',
+    play: 'Play', pause: 'Pause', position: 'Playback position', mute: 'Mute', full: 'Full screen', unfull: 'Exit full screen', of: ' of ',
+    spoken: (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${Math.floor(s % 60)} sec` : `${Math.floor(s)} sec`),
+  } : {
+    title: { h: '紹介動画（日本語・横）', v: '紹介動画（日本語・縦）' },
+    start: '動画を再生：MOTHERSHIPの紹介動画（64秒・音が出ます）', watch: '動画を見る', length: '64秒・音が出ます', loading: '読み込んでいます…', again: 'もう一度再生', failed: '読み込めませんでした',
+    play: '再生', pause: '一時停止', position: '再生位置', mute: '音を消す', full: '全画面で見る', unfull: '全画面をやめる', of: '／',
+    spoken: (s) => (s >= 60 ? `${Math.floor(s / 60)}分${Math.floor(s % 60)}秒` : `${Math.floor(s)}秒`),
+  };
+  const PORTRAIT = '(max-width: 640px) and (orientation: portrait)', DURATION = 64;   // 条件は styles.css の .promo と同じ
+  const file = { v: video.querySelector('source[media]').getAttribute('src'), h: video.querySelector('source:not([media])').getAttribute('src') };
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const el = (tag, cls, attrs = {}) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  const svg = (d) => `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d.map((x) => `<path d="${x}"/>`).join('')}</svg>`;
+  const SPEAKER = 'M3 8v4h3l4 3.5v-11L6 8z', SOUND = svg([SPEAKER, 'M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10']), SILENT = svg([SPEAKER, 'M13.5 8l4 4M17.5 8l-4 4']);
+  const FULL = svg(['M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4']), UNFULL = svg(['M7 3v4H3M13 3v4h4M7 17v-4H3M13 17v-4h4']);
+  const shapeNow = () => (matchMedia(PORTRAIT).matches ? 'v' : 'h');
+  const track = (name, shape, extra) => { if (window.gtag) window.gtag('event', name, { video_title: T.title[shape], video_provider: 'self', ...extra }); };
+  const sent = {};
+  let picked = null;          // 読み込んだ動画の形
+  let failed = false;
+
+  video.controls = false;
+  player.setAttribute('data-ready', '');
+
+  const start = el('button', 'sv-start', { type: 'button', 'aria-label': T.start }), pill = el('span', 'sv-start-pill');
+  const status = el('p', 'promo-status', { role: 'status' });   // 読み上げソフト向け。表紙の札は消えたり戻ったりするので、知らせる場所はいつも置いておく
+  player.appendChild(status);
+  start.appendChild(pill);
+  frame.appendChild(start);
+
+  const bar = el('div', 'sv-bar');
+  const playBtn = el('button', 'sv-btn', { type: 'button', 'aria-label': T.play }), playIco = el('span', 'sv-ico-play', { 'aria-hidden': 'true' });
+  playBtn.appendChild(playIco);
+  const range = el('input', 'sv-seek', { type: 'range', min: '0', max: String(DURATION), step: '0.1', value: '0', 'aria-label': T.position });
+  const timeText = el('span', 'sv-time', { 'aria-hidden': 'true' });
+  const muteBtn = el('button', 'sv-btn', { type: 'button', 'aria-label': T.mute, 'aria-pressed': 'false' });
+  const fullBtn = el('button', 'sv-btn', { type: 'button', 'aria-label': T.full });
+  range.disabled = fullBtn.disabled = true;   // 長さが分かるまで、位置と全画面は押せない（iPhone は、その前に全画面にするとエラーになる）
+  muteBtn.innerHTML = SOUND;
+  fullBtn.innerHTML = FULL;
+  bar.append(playBtn, range, timeText, muteBtn, fullBtn);
+
+  const show = (t) => {
+    const x = Math.min(t, DURATION);
+    range.value = String(x);
+    range.style.setProperty('--sv-pos', `${(x / DURATION) * 100}%`);
+    range.setAttribute('aria-valuetext', `${T.spoken(x)}${T.of}${T.spoken(DURATION)}`);
+    timeText.textContent = `${clock(x)} / ${clock(DURATION)}`;
+  };
+  // 再生する。iPhone は、押した処理の中で play() を呼ばないと音つきで始まらないので、待たずに呼ぶ
+  const play = () => {
+    if (!picked) {
+      picked = shapeNow();
+      video.src = file[picked];
+      player.setAttribute('data-shape', picked);
+      failed = false;
+      player.appendChild(bar);
+    }
+    video.play().catch(() => {});
+  };
+  const toggle = () => { if (video.paused) play(); else video.pause(); };
+  // 表紙の札。読み込み中に止めたときや、再生を断られたときは、表紙からもう一度押せる
+  const showStart = (waiting) => {
+    start.disabled = waiting;
+    status.textContent = waiting && start.isConnected ? T.loading : failed ? T.failed : '';
+    if (waiting || failed) start.removeAttribute('aria-label'); else start.setAttribute('aria-label', T.start);
+    pill.innerHTML = waiting ? T.loading : `<span class="sv-ico-play" aria-hidden="true"></span>${failed ? T.again : T.watch}<small>${failed ? T.failed : T.length}</small>`;
+  };
+  const setPlaying = (on) => { playIco.className = on ? 'sv-ico-pause' : 'sv-ico-play'; playBtn.setAttribute('aria-label', on ? T.pause : T.play); showStart(on); };
+
+  start.addEventListener('click', () => { play(); playBtn.focus({ preventScroll: true }); });
+  video.addEventListener('click', toggle);
+  playBtn.addEventListener('click', toggle);
+  range.addEventListener('input', () => { const t = parseFloat(range.value); video.currentTime = t; show(t); });
+  video.addEventListener('loadedmetadata', () => { range.disabled = fullBtn.disabled = false; });
+  muteBtn.addEventListener('click', () => { video.muted = !video.muted; });
+  video.addEventListener('volumechange', () => { muteBtn.innerHTML = video.muted ? SILENT : SOUND; muteBtn.setAttribute('aria-pressed', String(video.muted)); });
+  video.addEventListener('play', () => setPlaying(true));
+  video.addEventListener('pause', () => setPlaying(false));
+  video.addEventListener('playing', () => {
+    start.remove();
+    poster.remove();
+    status.textContent = '';
+    if (picked && !sent.start) { sent.start = true; track('video_start', picked); }
+  });
+  video.addEventListener('timeupdate', () => {
+    show(video.currentTime);
+    if (picked && video.currentTime >= DURATION / 2 && !sent.half) { sent.half = true; track('video_progress', picked, { video_percent: 50 }); }
+  });
+  video.addEventListener('ended', () => {
+    setPlaying(false);
+    // 見終わったら全画面を閉じて、すぐ下の試すボタンが見えるようにする
+    if (document.fullscreenElement === player) document.exitFullscreen().catch(() => {});
+    else if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+    if (picked && !sent.complete) { sent.complete = true; track('video_complete', picked); }
+  });
+  // 読み込めなかったら表紙に戻す（もう一度押すと、読み込みからやり直す）
+  video.addEventListener('error', () => {
+    if (!picked) return;
+    const back = bar.contains(document.activeElement);   // 操作バーは消えるので、押していた場所を表紙のボタンへ戻す
+    picked = null;
+    failed = true;
+    range.disabled = fullBtn.disabled = true;
+    player.removeAttribute('data-shape');
+    frame.append(poster, start);
+    bar.remove();
+    setPlaying(false);
+    show(0);
+    if (back) start.focus({ preventScroll: true });
+  });
+  fullBtn.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+    else if (video.webkitSupportsFullscreen) video.webkitEnterFullscreen();   // iPhone：動画だけを全画面にできる（操作は iOS のもの）
+  });
+  document.addEventListener('fullscreenchange', function onFull() {
+    if (!fig.isConnected) { document.removeEventListener('fullscreenchange', onFull); return; }   // 別のページへ移ったあと
+    const on = document.fullscreenElement === player;
+    fullBtn.innerHTML = on ? UNFULL : FULL;
+    fullBtn.setAttribute('aria-label', on ? T.unfull : T.full);
+    if (on) return;
+    // Android では、全画面を閉じるとページの先頭に戻ることがある。動画が画面の外なら、動画と試すボタンが見える位置へ戻す
+    const back = () => { const r = player.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) player.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    requestAnimationFrame(back);
+    setTimeout(back, 400);
+  });
+  document.addEventListener('click', function onClick(e) {
+    if (!fig.isConnected) { document.removeEventListener('click', onClick); return; }   // 別のページへ移ったあと
+    if (e.target.closest('[data-promo-cta]')) { track('video_cta_click', picked || shapeNow(), { video_percent: Math.round((video.currentTime / DURATION) * 100) }); return; }
+    // 別のタブで開く操作（⌘・Ctrl・Shift・Alt を押しながら）は、ふつうのリンクのまま
+    if (!e.target.closest('[data-promo-play]') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    play();
+    player.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    playBtn.focus({ preventScroll: true });
+  });
+  setPlaying(false);
+  show(0);
+});
+window.initPromoVideo();
+// ---- promo-video:end ----
