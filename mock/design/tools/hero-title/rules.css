@@ -1,0 +1,24 @@
+/* すべての端末（iPhone・Mac・Android・Windows）で同じ書体にする（2026-12-27、オーナーの決定）。日本語は LINE Seed JP、英語は Nunito */
+.hero #hero-title {
+  font-family: "MS Hero JA", var(--font-sans);
+  font-size: clamp(43px, 5.6vw, 72px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -.04em;
+  font-feature-settings: "palt" 1, "kern" 1;
+  font-synthesis: none;
+}
+html[lang="en"] .hero #hero-title {
+  font-family: "MS Hero EN", var(--font-sans);
+  font-size: clamp(38px, 11.6vw, 48px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+@media (min-width: 861px) {
+  html[lang="en"] .hero #hero-title { font-size: clamp(50px, 5.8vw, 74px); }
+}
+/* 中央ぞろえのとき、行の終わりの「。」の分だけ左に寄って見えるのを直す */
+@media (max-width: 860px) {
+  html:not([lang="en"]) .hero #hero-title { padding-left: .32em; }
+}
