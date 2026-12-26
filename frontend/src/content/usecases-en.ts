@@ -87,6 +87,10 @@ export const USE_CASES_EN: UseCase[] = [
 <li><b>A real Mac keyboard</b>: The in-app keyboard and shortcut bar send ⌘C, ⌘V, and ⌘Tab with a single tap.</li>
 <li><b>Three picture-quality modes</b>: Balanced (up to 60 fps), Text Priority, and Smoothness Priority.</li>
 <li><b>Pinch to zoom</b>: The part you're looking at is re-captured at a higher resolution.</li>
+<li><b>External keyboards and mice</b>: A keyboard or mouse connected to your iPad just works.</li>
+<li><b>Files</b>: Send files from your iPad to your Mac, or from your Mac to your iPad. Just drag and drop onto the Mac's screen.</li>
+<li><b>Copy and paste</b>: Copy on one, paste on the other. Text and images both come along.</li>
+<li><b>Your Mac's audio</b>: Listen to your Mac's audio on your iPad (turn it on in Settings).</li>
 </ul>
 <p>It's not suited to fast-action games. MOTHERSHIP controls Macs only; it can't control Windows or Linux PCs.</p>
 <p>Using a Mac mini that stays at home? See <a href="/en/mac-mini-remote-desktop/">Control a Mac mini from your iPad</a> for setup tips.</p>`,
@@ -100,6 +104,7 @@ export const USE_CASES_EN: UseCase[] = [
       { q: "Can I control my Mac at home from my iPad when I'm away?", a: "Yes. Install Tailscale (a VPN service that's free for personal use) on your Mac and your iPad, and you can connect from anywhere. There's no router setup." },
       { q: "Is the Mac's text readable on an iPad?", a: "Yes. Your Mac gets a dedicated display in the same shape as your iPad, so text isn't shrunk. Pinch to zoom when you want a closer look." },
       { q: "Is there a subscription?", a: "No. After the 14-day free trial, it's a one-time purchase." },
+      { q: "Can I use a keyboard or mouse connected to my iPad?", a: "Yes. An external keyboard or mouse connected to your iPad just works." },
     ],
     store: STORE,
   },
@@ -211,7 +216,7 @@ export const USE_CASES_EN: UseCase[] = [
     description:
       "How to control a Mac mini from an iPad or iPhone. MOTHERSHIP adds a display in the same shape as your iPad to your Mac mini, so text stays sharp. Connect from anywhere with Tailscale, and check on Claude Code or Codex running on your Mac mini. Free for 14 days, then a one-time purchase.",
     kicker: "Your Mac mini, from your iPad",
-    h1: "Control a Mac mini from your iPad or iPhone",
+    h1: "Control a Mac mini from your iPad",
     lead: "Here's how to use a Mac mini that stays at home from your iPad or iPhone. MOTHERSHIP adds a display to your Mac mini in the same shape as your iPad's screen, so everything is the size it's meant to be. It works away from home, too.",
     image: { src: "/images/usecases/mac-mini-en.jpg", alt: "Tapping Allow on an iPad to answer an AI that's waiting for approval on a Mac at home.", width: 1050, height: 1400, caption: "Control your Mac mini at home from your iPad, just as it is." },
     sections: [
@@ -223,22 +228,23 @@ export const USE_CASES_EN: UseCase[] = [
 <li><b>Three-finger swipes</b>: Swipe up for Mission Control, left or right to switch desktops.</li>
 <li><b>Your Mac's keyboard</b>: The in-app keyboard and shortcut bar send ⌘C, ⌘V, and ⌘Tab with one tap.</li>
 </ul>
-<p>There's more about using an iPad in <a href="/en/mac-remote-desktop-ipad/">Control your Mac from an iPad</a>. For iPhone, see <a href="/en/mac-remote-desktop-iphone/">Control your Mac from an iPhone</a>.</p>`,
+<p>On an iPad, external keyboards and mice, file transfer, and your Mac's audio work, too. There's more in <a href="/en/mac-remote-desktop-ipad/">Control your Mac from an iPad</a>. For iPhone, see <a href="/en/mac-remote-desktop-iphone/">Control your Mac from an iPhone</a>.</p>`,
       },
       {
-        h2: "How it compares",
-        html: `<p>There are other ways to control a Mac mini from an iPad. Here's how the common ones compare on price and on connecting from away.</p>
-<table>
-<thead><tr><th>Method</th><th>Price</th><th>Away from home</th></tr></thead>
-<tbody>
-<tr><th>macOS Screen Sharing (built in)</th><td>Free. Install a VNC app on your iPad</td><td>Needs router or VPN setup</td></tr>
-<tr><th>Chrome Remote Desktop</th><td>Free. Needs a Google account</td><td>Works as is</td></tr>
-<tr><th>Jump Desktop</th><td>Paid (one-time purchase)</td><td>Works as is</td></tr>
-<tr><th>MOTHERSHIP</th><td>Free for 14 days, then a one-time purchase. No account to create</td><td>Install <span class="nb">Tailscale</span> (free for personal use)</td></tr>
-</tbody>
-</table>
-<p>What sets MOTHERSHIP apart: <b>each time you connect, it adds a display in the same shape as your iPad or iPhone, and removes it when you disconnect</b>, and <b>you can say the long parts instead of typing them</b>. If you just want to try something free and quick, Screen Sharing or Chrome Remote Desktop may be all you need. Choose MOTHERSHIP when you want to read small text comfortably or give your AI instructions by voice.</p>
-<p>(As of December 2026. Check each app's official site for its latest features and pricing.)</p>`,
+        h2: "What you need, and getting started in 3 steps",
+        html: `<p>Here's what you need.</p>
+<ul>
+<li><b>A Mac mini and an iPad</b>: An iPhone works the same way. The supported OS versions are in the steps below.</li>
+<li><b>For the first-time setup</b>: a monitor, keyboard, and mouse connected to the Mac mini.</li>
+<li><b>To connect from away</b>: a Tailscale account (a VPN service that's free for personal use). You don't need it if you only connect on your home Wi-Fi.</li>
+</ul>
+<ol>
+<li>Install <a href="/en/#download">MOTHERSHIP HOST</a> on your Mac mini (macOS 14 or later, Apple silicon or Intel). Turn on the two permissions it asks for: Screen Recording and Accessibility.</li>
+<li>Install MOTHERSHIP on your iPad or iPhone from the ${A(APP_STORE_URL_EN, "App Store")} (iOS 27 / iPadOS 27 or later).</li>
+<li>Scan the QR code shown on your Mac mini to register your device, then tap Connect.</li>
+</ol>
+<p>There's an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
+${availability}`,
       },
       outside("iPad or iPhone"),
       {
@@ -252,22 +258,41 @@ export const USE_CASES_EN: UseCase[] = [
 <p>You'll do the first-time setup (the two permissions and the QR code) while looking at a monitor connected to the Mac mini. More in <a href="/en/help/#keep-awake">Help: Keep your Mac awake</a>.</p>`,
       },
       {
+        h2: "How it compares",
+        html: `<p>There are other ways to control a Mac mini from an iPad. Here's how the common ones compare on price and on connecting from away.</p>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col">Price</th><th role="columnheader" scope="col">Away from home</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">macOS Screen Sharing (built in)</th><td role="cell" data-label="Price">Free. Install a VNC app on your iPad</td><td role="cell" data-label="Away from home">Needs router or VPN setup</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Chrome Remote Desktop</th><td role="cell" data-label="Price">Free. Needs a Google account</td><td role="cell" data-label="Away from home">Works as is</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Jump Desktop</th><td role="cell" data-label="Price">Paid (one-time purchase)</td><td role="cell" data-label="Away from home">Works as is</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="Price">Free for 14 days, then a one-time purchase. No account to create</td><td role="cell" data-label="Away from home">Install <span class="nb">Tailscale</span> (free for personal use)</td></tr>
+</tbody>
+</table>
+<p>What sets MOTHERSHIP apart: <b>each time you connect, it adds a display in the same shape as your iPad or iPhone, and removes it when you disconnect</b>, and <b>you can say the long parts instead of typing them</b>. If you just want to try something free and quick, Screen Sharing or Chrome Remote Desktop may be all you need. Choose MOTHERSHIP when you want to read small text comfortably or give your AI instructions by voice.</p>
+<p>(As of December 2026. Check each app's official site for its latest features and pricing.)</p>`,
+      },
+      {
+        h2: "How it differs from Sidecar and Universal Control",
+        html: `<p>Apple has two features that connect an iPad and a Mac: Sidecar and Universal Control. The names sound alike, but they do different things.</p>
+<table class="usecase-compare" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Method</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Good for</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">Sidecar (from Apple)</th><td role="cell" data-label="What it does">Turns your iPad into a second display for your Mac (extend or mirror)</td><td role="cell" data-label="Good for">Adding one more screen to your Mac mini</td></tr>
+<tr role="row"><th role="rowheader" scope="row">Universal Control (from Apple)</th><td role="cell" data-label="What it does">Lets one keyboard and mouse move between your Mac and iPad. Your iPad shows its own screen</td><td role="cell" data-label="Good for">Using a Mac and an iPad side by side on a desk</td></tr>
+<tr role="row"><th role="rowheader" scope="row">MOTHERSHIP</th><td role="cell" data-label="What it does">Shows your Mac mini's screen on your iPad, and you control it by touch or keyboard</td><td role="cell" data-label="Good for">Using your Mac mini from another room or away from home</td></tr>
+</tbody>
+</table>
+<p>Sidecar and Universal Control are Apple features. You use them with your Mac and iPad signed in to the same Apple Account and close together (within 10 meters, or 30 feet, when wireless). To use a Mac mini you're not sitting near, use a remote desktop app.</p>
+<p>(As of December 2026. See Apple's support pages for ${A("https://support.apple.com/en-us/102597", "Sidecar")} and ${A("https://support.apple.com/en-us/102459", "Universal Control")} for the details.)</p>`,
+      },
+      {
         h2: "A Mac mini that works for your AI",
         html: `<p>Leave Claude Code, Codex, or another AI running on a Mac mini, and the work keeps going while you're away. The trouble is that <b>when the AI stops to ask for your OK, you don't know unless you're there</b>, and <b>you can't give it the next instruction</b>.</p>
 <p>With MOTHERSHIP, open your iPad or iPhone when you're curious, see how far things have gotten, tap the approval button, and say what to do next. AI in the terminal, in your editor, or in the browser all look the way they always do. There's nothing to set up on the AI side.</p>
 <p>MOTHERSHIP has no AI features of its own, and it doesn't notify you when a job finishes.</p>`,
       },
       voice("iPad or iPhone"),
-      {
-        h2: "Getting started in 3 steps",
-        html: `<ol>
-<li>Install <a href="/en/#download">MOTHERSHIP HOST</a> on your Mac mini (macOS 14 or later, Apple silicon or Intel). Turn on the two permissions it asks for: Screen Recording and Accessibility.</li>
-<li>Install MOTHERSHIP on your iPad or iPhone from the ${A(APP_STORE_URL_EN, "App Store")} (iOS 27 / iPadOS 27 or later).</li>
-<li>Scan the QR code shown on your Mac mini to register your device, then tap Connect.</li>
-</ol>
-<p>There's an illustrated walkthrough in <a href="/en/help/">Help</a>.</p>
-${availability}`,
-      },
       pricing,
     ],
     faq: [
@@ -277,6 +302,9 @@ ${availability}`,
       { q: "Can I use Claude Code or Codex on my Mac mini while I'm away?", a: "Yes. MOTHERSHIP shows and controls your Mac's screen as it is, so Claude Code and Codex running in the terminal work the way they always do. To connect from away, install Tailscale on your Mac and your device. MOTHERSHIP has no AI features of its own." },
       { q: "Do I leave the Mac mini on while I'm out?", a: "Yes. If your Mac goes to sleep, you can't connect. Turn on \"Keep Mac awake while waiting\" in MOTHERSHIP HOST." },
       { q: "Does it work after the Mac mini restarts?", a: "You can't connect until someone logs in to the Mac, because MOTHERSHIP HOST isn't running yet. After login, it starts listening automatically (if \"Open at Login\" is on)." },
+      { q: "How is it different from Sidecar or Universal Control?", a: "Sidecar and Universal Control are Apple features for using an iPad next to your Mac. MOTHERSHIP is a remote desktop app: it shows your Mac mini's screen on your iPad and lets you control it from another room or away from home (away from home, you need Tailscale)." },
+      { q: "Is it free?", a: "Every feature is free for 14 days. After that, it's a one-time purchase, with no subscription. If you want something that stays free, macOS Screen Sharing and Chrome Remote Desktop are options, too." },
+      { q: "Do I need Tailscale to connect from away?", a: "Yes. To connect from away, install Tailscale (a VPN service that's free for personal use) on your Mac mini and your iPad, and sign in to the same account on both. You don't need it if you only connect on your home Wi-Fi." },
     ],
     store: STORE,
   },
