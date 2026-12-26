@@ -220,6 +220,10 @@ export const USE_CASES: UseCase[] = [
 <li><b>Macのキーボード</b>：アプリ内のキーボードとショートカットのバーで、⌘C・⌘V・⌘Tabもワンタップで送れます。</li>
 <li><b>画質の切り替え</b>：バランス（最大60fps）、文字優先、滑らかさ優先の3種類。</li>
 <li><b>ピンチで拡大</b>：見ている部分を、高い解像度で取り込み直します。</li>
+<li><b>外付けのキーボードとマウス</b>：iPadにつないだキーボードやマウスも、そのまま使えます。</li>
+<li><b>ファイルの受け渡し</b>：ファイルは、iPadからMacへ、MacからiPadへ送れます。Macの画面の上にドラッグ＆ドロップするだけです。</li>
+<li><b>コピーとペースト</b>：片方でコピーして、もう片方でペーストできます。文字も画像も共有できます。</li>
+<li><b>Macの音</b>：Macの音を、iPadで聞けます（設定でオンにします）。</li>
 </ul>
 <p>動きの激しいゲームには向きません。操作できるのはMacだけで、WindowsやLinuxのパソコンは操作できません。</p>
 <p>家に置いたMac miniをiPadから使うときの設定とコツは、<a href="/mac-mini-remote-desktop/">Mac miniをiPadから操作する</a>にまとめています。</p>`,
@@ -241,6 +245,7 @@ export const USE_CASES: UseCase[] = [
       { q: "iPadから、外出先でも家のMacを操作できますか？", a: "はい。MacとiPadにTailscale（個人なら無料で使えるVPNサービス）を入れておくと、外出先からも接続できます。ルーターの設定を変える必要はありません。" },
       { q: "iPadでも、Macの文字は読めますか？", a: "はい。iPadと同じ形の専用モニターをMacに用意するので、文字が縮みません。もっと大きく見たいときは、ピンチで拡大できます。" },
       { q: "月額料金はかかりますか？", a: "かかりません。14日間の試用のあとは、一度の購入（3,000円・税込）でずっと使えます。" },
+      { q: "iPadにつないだキーボードやマウスは使えますか？", a: "はい。iPadにつないだ外付けのキーボードやマウスも、そのまま使えます。" },
     ],
     store: { label: "App Storeでダウンロード", href: APP_STORE_URL },
   },
@@ -352,12 +357,12 @@ export const USE_CASES: UseCase[] = [
   {
     slug: "mac-mini-remote-desktop",
     // 2026-12-12：検索の実績（「mac mini リモートデスクトップ ipad」が最多）に合わせ、iPad を前に。ほかの方法とのちがいを足し、段を検索する人が知りたい順に
-    title: "Mac miniをiPadから操作するリモートデスクトップ｜iPhoneにも対応・外出先からも",
+    title: "Mac miniをiPadからリモートデスクトップで操作する方法（外出先・iPhoneも）",
     description:
-      "Mac miniを、iPadやiPhoneからリモートデスクトップで操作する方法。iPadと同じ形の専用モニターをMac miniに足すので、文字が縮まずくっきり読めます。外出先からはTailscaleで。Mac miniで動かすClaude CodeやCodexの確認と指示も手もとから。買い切り・月額なし、14日間無料。",
+      "Mac miniをiPadからリモートデスクトップで操作する方法を、用意するもの・手順・外出先からのつなぎ方までまとめました。iPadと同じ形の専用モニターをMac miniに足すので、文字が縮まずに読めます。Mac miniで動かすClaude CodeやCodexの確認と指示も、iPadやiPhoneから。14日間無料、そのあと買い切り3,000円・月額なし。",
     kicker: "Mac miniを、iPadから",
-    h1: "Mac miniを、iPadやiPhoneからリモートデスクトップで操作する",
-    lead: "家に置いたMac miniを、iPadやiPhoneから操作する方法をまとめました。MOTHERSHIPは、iPadと同じ形のモニターをMac miniの中に足して映すので、文字がそのままの大きさで読めます。外出先からもつながります。",
+    h1: "Mac miniを、iPadからリモートデスクトップで操作する方法",
+    lead: "家に置いたMac miniを、iPadからリモートデスクトップで操作する方法を、用意するものから外出先でのつなぎ方までまとめました。MOTHERSHIPは、iPadと同じ形のモニターをMac miniの中に足して映すので、文字がそのままの大きさで読めます。iPhoneからも、同じように使えます。",
     image: { src: "/images/usecases/mac-mini.jpg", alt: "家のMacで動くAIの確認待ちに、iPadから「許可する」をタップしているMOTHERSHIPの画面。", width: 1050, height: 1400, caption: "家のMac miniの画面を、iPadからそのまま操作できます。" },
     sections: [
       {
@@ -368,7 +373,33 @@ export const USE_CASES: UseCase[] = [
 <li><b>3本指のスワイプ</b>：上へスワイプでMission Control、左右でデスクトップの切り替え。</li>
 <li><b>Macのキーボード</b>：アプリ内のキーボードとショートカットのバーで、⌘C・⌘V・⌘Tabもワンタップで送れます。</li>
 </ul>
-<p>iPadでの使い方のくわしいことは、<a href="/mac-remote-desktop-ipad/">iPadからMacを操作する</a>にまとめています。iPhoneからは、<a href="/mac-remote-desktop-iphone/">iPhoneからMacを操作する</a>をご覧ください。</p>`,
+<p>iPadでは、つないだ外付けのキーボードやマウス、ファイルの受け渡し、Macの音も使えます。くわしくは、<a href="/mac-remote-desktop-ipad/">iPadからMacを操作する</a>にまとめています。iPhoneからは、<a href="/mac-remote-desktop-iphone/">iPhoneからMacを操作する</a>をご覧ください。</p>`,
+      },
+      {
+        h2: "用意するものと、はじめかた（3ステップ）",
+        html: `<p>用意するものは、次のとおりです。</p>
+<ul>
+<li><b>Mac miniとiPad</b>：iPhoneでも、同じように使えます。対応するOSは、下の手順に書いています。</li>
+<li><b>はじめの設定のとき</b>：Mac miniにつないだモニターと、キーボード・マウス。</li>
+<li><b>外出先から使うとき</b>：Tailscale（個人なら無料で使えるVPNサービス）のアカウント。家のWi-Fiの中だけで使うなら、要りません。</li>
+</ul>
+<ol>
+<li>Mac miniに、<a href="/#download">MOTHERSHIP HOST</a>を入れます（macOS 14以降。Appleシリコン・Intel搭載のMacに対応）。「画面収録」と「アクセシビリティ」の2つの許可をオンにします。</li>
+<li>iPad・iPhoneに、${A(APP_STORE_URL, "App Store")}からMOTHERSHIPを入れます（iOS 27・iPadOS 27以降）。</li>
+<li>Mac miniに出るQRコードを読み取って登録し、「接続」をタップします。</li>
+</ol>
+<p>図つきの手順は、<a href="/help/">ヘルプ</a>にあります。Android版は、Google Playで近日公開です（<a href="/mac-remote-desktop-android/">Androidから</a>）。</p>`,
+      },
+      outside("iPad・iPhone"),
+      {
+        h2: "置きっぱなしで使うための設定",
+        html: `<ul>
+<li><b>スリープさせない</b>：Macがスリープすると、任せた作業も、外からの接続も止まります。MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンにします。</li>
+<li><b>ログイン時に起動</b>：オンにしておくと、Macにログインしたあと、自動で待ち受けをはじめます。Macを再起動したあとは、ログインするまで接続できません。</li>
+<li><b>一度に1台</b>：1台のMacにつなげるのは、一度に1台です。別のデバイスからつなぐと、そちらに切り替わります。</li>
+<li><b>自動で切断</b>：操作がないまま時間がたつと、自動で切断します（はじめの設定は30分）。</li>
+</ul>
+<p>はじめの設定（2つの許可とQRコードの表示）は、Mac miniにつないだモニターを見ながら行います。くわしくは、<a href="/help/#keep-awake">ヘルプの「Macを起こしておく」</a>にあります。</p>`,
       },
       {
         h2: "ほかの方法とのちがい",
@@ -385,16 +416,19 @@ export const USE_CASES: UseCase[] = [
 <p>MOTHERSHIPのちがいは、<b>つなぐたびに、iPad・iPhoneと同じ形のモニターを自動で足して、切ると消す</b>ことと、<b>長い文を声で入れられる</b>ことです。まず無料で手軽に試したいなら、Macの画面共有やChromeリモートデスクトップでも十分です。小さな文字まで読みたい、AIへの指示を声で出したいときに、MOTHERSHIPを選んでください。</p>
 <p>（2026年12月時点。ほかのアプリの最新の機能と料金は、それぞれの公式サイトで確かめてください。）</p>`,
       },
-      outside("iPad・iPhone"),
       {
-        h2: "置きっぱなしで使うための設定",
-        html: `<ul>
-<li><b>スリープさせない</b>：Macがスリープすると、任せた作業も、外からの接続も止まります。MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンにします。</li>
-<li><b>ログイン時に起動</b>：オンにしておくと、Macにログインしたあと、自動で待ち受けをはじめます。Macを再起動したあとは、ログインするまで接続できません。</li>
-<li><b>一度に1台</b>：1台のMacにつなげるのは、一度に1台です。別のデバイスからつなぐと、そちらに切り替わります。</li>
-<li><b>自動で切断</b>：操作がないまま時間がたつと、自動で切断します（はじめの設定は30分）。</li>
-</ul>
-<p>はじめの設定（2つの許可とQRコードの表示）は、Mac miniにつないだモニターを見ながら行います。くわしくは、<a href="/help/#keep-awake">ヘルプの「Macを起こしておく」</a>にあります。</p>`,
+        h2: "Sidecar・ユニバーサルコントロールとのちがい",
+        html: `<p>iPadとMacをつなぐAppleの機能に、Sidecarとユニバーサルコントロールがあります。名前は似ていますが、できることがちがいます。</p>
+<table>
+<thead><tr><th>方法</th><th>できること</th><th>向いている場面</th></tr></thead>
+<tbody>
+<tr><th>Sidecar（Appleの機能）</th><td>iPadを、Macの2台目のディスプレイにします（画面を広げる、または同じ画面を映す）</td><td>Mac miniの画面を、もう1枚増やしたいとき</td></tr>
+<tr><th>ユニバーサルコントロール（Appleの機能）</th><td>1組のキーボードとマウスで、MacとiPadを行き来します。iPadに映るのは、iPadの画面です</td><td>MacとiPadを、机に並べて使うとき</td></tr>
+<tr><th>MOTHERSHIP</th><td>Mac miniの画面をiPadに映して、指やキーボードで操作します</td><td>別の部屋や外出先から、Mac miniを使いたいとき</td></tr>
+</tbody>
+</table>
+<p>SidecarとユニバーサルコントロールはAppleの機能で、MacとiPadで同じApple Accountにサインインし、近く（10メートル以内。Sidecarはケーブルでもつなげます）に置いて使います。Mac miniから離れた場所で使いたいときは、リモートデスクトップのアプリを使います。</p>
+<p>（2026年12月時点。くわしい条件は、Appleのサポートページ（${A("https://support.apple.com/ja-jp/102597", "Sidecar")}・${A("https://support.apple.com/ja-jp/102459", "ユニバーサルコントロール")}）で確かめてください。）</p>`,
       },
       {
         h2: "Mac miniを、AIのための1台に",
@@ -403,15 +437,6 @@ export const USE_CASES: UseCase[] = [
 <p>MOTHERSHIPに、AIの機能は入っていません。作業の終わりを知らせる機能もありません。</p>`,
       },
       voice("iPad・iPhone"),
-      {
-        h2: "はじめかた（3ステップ）",
-        html: `<ol>
-<li>Mac miniに、<a href="/#download">MOTHERSHIP HOST</a>を入れます（macOS 14以降。Appleシリコン・Intel搭載のMacに対応）。「画面収録」と「アクセシビリティ」の2つの許可をオンにします。</li>
-<li>iPad・iPhoneに、${A(APP_STORE_URL, "App Store")}からMOTHERSHIPを入れます（iOS 27・iPadOS 27以降）。</li>
-<li>Mac miniに出るQRコードを読み取って登録し、「接続」をタップします。</li>
-</ol>
-<p>図つきの手順は、<a href="/help/">ヘルプ</a>にあります。Android版は、Google Playで近日公開です（<a href="/mac-remote-desktop-android/">Androidから</a>）。</p>`,
-      },
       pricing,
     ],
     faq: [
@@ -421,6 +446,9 @@ export const USE_CASES: UseCase[] = [
       { q: "Mac miniで動かしているClaude CodeやCodexを、外から操作できますか？", a: "はい。MOTHERSHIPはMacの画面をそのまま映して動かすので、ターミナルで動くClaude CodeやCodexも、いつもどおり操作できます。外出先から使うには、MacとデバイスにTailscaleを入れておきます。MOTHERSHIPに、AIの機能は入っていません。" },
       { q: "出かけている間、Mac miniはつけたままにするのですか？", a: "はい。Macがスリープすると、外からつなげません。MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンにしておきます。" },
       { q: "Mac miniを再起動したあとは使えますか？", a: "Macにログインするまでは、MOTHERSHIP HOSTが動かないため接続できません。ログインしたあとは、自動で待ち受けをはじめます（「ログイン時に起動」をオンにした場合）。" },
+      { q: "iPadのSidecarやユニバーサルコントロールと、どうちがいますか？", a: "Sidecarとユニバーサルコントロールは、MacのそばでiPadを使うためのAppleの機能です。MOTHERSHIPは、Mac miniの画面をiPadに映して操作するリモートデスクトップアプリで、別の部屋や外出先からも使えます（外出先ではTailscaleが必要です）。" },
+      { q: "無料で使えますか？", a: "14日間は、すべての機能を無料で試せます。そのあとは買い切り3,000円（税込）で、月額料金はかかりません。ずっと無料で使いたいときは、Macの画面共有やChromeリモートデスクトップも選べます。" },
+      { q: "外出先から使うのに、Tailscaleは必要ですか？", a: "はい。外出先からつなぐときは、Mac miniとiPadにTailscale（個人なら無料で使えるVPNサービス）を入れて、同じアカウントでログインしておきます。家のWi-Fiの中だけで使うなら、要りません。" },
     ],
     store: { label: "App Storeでダウンロード", href: APP_STORE_URL },
   },
@@ -437,7 +465,7 @@ export const USE_CASE_LINKS = [
   { href: "/mac-remote-desktop-iphone/", label: "iPhoneからMacを操作" },
   { href: "/mac-remote-desktop-ipad/", label: "iPadからMacを操作" },
   { href: "/mac-remote-desktop-android/", label: "AndroidからMacを操作" },
-  { href: "/mac-mini-remote-desktop/", label: "Mac miniを手もとから" },
+  { href: "/mac-mini-remote-desktop/", label: "Mac miniをiPadから操作" },
   { href: "/claude-code-from-phone/", label: "Claude Codeをスマホから" },
   { href: "/codex-from-phone/", label: "Codexをスマホから" },
 ] as const;
