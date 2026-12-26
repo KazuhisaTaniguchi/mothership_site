@@ -313,16 +313,16 @@ window.initPromoVideo = () => document.querySelectorAll('figure[data-promo-video
   if (!player || !frame || !video || !poster || player.hasAttribute('data-ready')) return;
   const T = document.documentElement.lang === 'en' ? {
     title: { h: 'Promo video (English, landscape)', v: 'Promo video (English, portrait)' },
-    start: 'Play video: a tour of MOTHERSHIP (64 seconds, with sound)', watch: 'Watch the video', length: '64 sec · With sound', loading: 'Loading…', again: 'Play again', failed: 'Couldn’t load the video',
+    start: 'Play video: a tour of MOTHERSHIP (60 seconds, with sound)', watch: 'Watch the video', length: '60 sec · With sound', loading: 'Loading…', again: 'Play again', failed: 'Couldn’t load the video',
     play: 'Play', pause: 'Pause', position: 'Playback position', mute: 'Mute', full: 'Full screen', unfull: 'Exit full screen', of: ' of ',
     spoken: (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${Math.floor(s % 60)} sec` : `${Math.floor(s)} sec`),
   } : {
     title: { h: '紹介動画（日本語・横）', v: '紹介動画（日本語・縦）' },
-    start: '動画を再生：MOTHERSHIPの紹介動画（64秒・音が出ます）', watch: '動画を見る', length: '64秒・音が出ます', loading: '読み込んでいます…', again: 'もう一度再生', failed: '読み込めませんでした',
+    start: '動画を再生：MOTHERSHIPの紹介動画（60秒・音が出ます）', watch: '動画を見る', length: '60秒・音が出ます', loading: '読み込んでいます…', again: 'もう一度再生', failed: '読み込めませんでした',
     play: '再生', pause: '一時停止', position: '再生位置', mute: '音を消す', full: '全画面で見る', unfull: '全画面をやめる', of: '／',
     spoken: (s) => (s >= 60 ? `${Math.floor(s / 60)}分${Math.floor(s % 60)}秒` : `${Math.floor(s)}秒`),
   };
-  const PORTRAIT = '(max-width: 640px) and (orientation: portrait)', DURATION = 64;   // 条件は styles.css の .promo と同じ
+  const PORTRAIT = '(max-width: 640px) and (orientation: portrait)', DURATION = 60;   // 条件は styles.css の .promo と同じ
   const file = { v: video.querySelector('source[media]').getAttribute('src'), h: video.querySelector('source:not([media])').getAttribute('src') };
   const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const el = (tag, cls, attrs = {}) => { const e = document.createElement(tag); if (cls) e.className = cls; Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
