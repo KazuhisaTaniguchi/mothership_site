@@ -1959,7 +1959,8 @@ h2.faq-group { font-size: var(--text-subheading); }
     width: var(--promo-portrait-width);
   }
 }
-.promo-video .sv-frame { aspect-ratio: var(--promo-ratio); }
+/* 枠の幅に端数が出ると、動画の右端に枠の色が 1 画素のぞく。明るい絵に合わせて明るくする */
+.promo-video .sv-frame { aspect-ratio: var(--promo-ratio); background: var(--line); }
 .promo-video video,
 .promo-video .promo-poster {
   position: absolute;
