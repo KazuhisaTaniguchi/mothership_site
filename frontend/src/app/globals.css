@@ -6,6 +6,8 @@
 @import "../styles/lp.css";
 /* HERO のアニメ（Fold7。mock/design/hero-fold.css の写し） */
 @import "../styles/hero-fold.css";
+/* HERO の見出しの書体（mock/design/tools/hero-title/build.py が書き出したもの） */
+@import "../styles/hero-title.css";
 /* お知らせ・固定ページの本文（WordPress から来る HTML） */
 @import "../styles/content.css";
 /* 利用規約など（mock/design/legal.css の写し） */
