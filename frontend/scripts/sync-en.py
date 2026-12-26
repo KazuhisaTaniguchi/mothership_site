@@ -4,7 +4,7 @@
 #   書き出すもの（手で直さない。モックを直してから、もう一度実行する）：
 #     src/content/en/pages.ts   各ページの <main> の HTML・タイトル・説明、フッターの商標の文
 #     src/styles/en.css         英語のときだけ効かせる CSS（文字組み、図の幅、英語版だけのカード）
-#     public/en/en.js           英語ページの動き（HERO の一時停止、お問い合わせフォーム、セットアップ動画のプレーヤー）
+#     public/en/en.js           英語ページの動き（HERO の一時停止、お問い合わせフォーム、セットアップ動画と紹介動画のプレーヤー）
 #     public/og-en.png          英語の OGP 画像
 # 英語のページは、HTML をそのまま出す（React の部品には直さない）。リンクはここで本番の URL に書き換える。
 import re, os, json, shutil, html as H
@@ -32,6 +32,7 @@ def clean(html):
     html = html.replace('poster="../design/media/', 'poster="/videos/')
     # LP の画像（2026-12-11）：モックは frontend/public/images/ を相対パスで見ている。本番は /images/
     html = html.replace('src="../../frontend/public/', 'src="/')
+    html = html.replace('srcset="../../frontend/public/', 'srcset="/')   # 紹介動画の表紙（2026-12-27）
     assert '../../frontend/' not in html
     assert '../design/media/' not in html
     return re.sub(r'\n\s*\n+', '\n', html).strip()
@@ -138,6 +139,8 @@ document.querySelectorAll('[data-hx-pause]').forEach((btn) => {
 sj = rd('script.js')
 sv = sj[sj.index('// ---- setup-video:start ----'):sj.index('// ---- setup-video:end ----')]
 js += '\n' + sv
+# 紹介動画のプレーヤー（mock/design_en/script.js の promo-video:start〜end。2026-12-27）
+js += '\n' + sj[sj.index('// ---- promo-video:start ----'):sj.index('// ---- promo-video:end ----')]
 open(os.path.join(FRONT, 'public/en/en.js'), 'w', encoding='utf-8').write(js)
 # en.js の中身が変わったら、読み込む URL も変える（ブラウザーが古いファイルを使い続けないように）。src/content/en/pages.ts に足す
 import hashlib

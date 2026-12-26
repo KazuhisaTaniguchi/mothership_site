@@ -51,7 +51,7 @@
           <p class="hero-lead"><span class="nb">iPhone・iPad・別のMac・</span><span class="nb">Windows PCから、</span><span class="nb">家のMacを操作できます。</span><br><span class="nb">出先でAIの進み具合を確かめて、</span><span class="nb">次の指示は話すだけ。</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#download">14日間無料で試す <span aria-hidden="true">→</span></a>
-            <a class="hero-textlink" href="#features">操作例を見る <span aria-hidden="true">↓</span></a>
+            <a class="hero-textlink" href="#movie" data-promo-play><span class="sv-ico-play" aria-hidden="true"></span>64秒の動画で見る</a>
           </div>
           <p class="hero-note">買い切り3,000円・月額なし。<br><b>iPhone・iPad・Mac・Windows版を配信中。</b><span class="nb">Android版は近日公開。</span></p>
         </div>
@@ -69,6 +69,36 @@
         </figure>
         <!-- 折りたたみスマホ：閉じた → 開いた を、見えたときに 1 回だけ（2026-12-12、案B） -->
         <script>(function(){var el=document.querySelector('.hero-shot .hshot');if(!el||!('IntersectionObserver' in window))return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('mothership-motion-paused')==='1')return;}catch(e){}el.classList.add('is-armed');var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){el.classList.add('is-play');io.disconnect();}},{threshold:.5});io.observe(el);})();</script>
+      </div>
+    </section>
+
+    <!-- 紹介動画（2026-12-27）：PC は横長、スマホは縦長。1 画面目の動画のリンクの行き先。動画のすぐ下に試すボタン。動きは script.js の「promo-video」 -->
+    <section class="section promo" id="movie" aria-labelledby="movie-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker">紹介動画</p>
+          <h2 class="section-title" id="movie-title"><span class="nb">家のMacを、</span><span class="nb">外から動かす64秒。</span></h2>
+          <p class="section-lead">AIの確認に答えて、声で次を頼む。<span class="nb">はじめ方まで、1本で分かります。</span></p>
+        </div>
+        <figure class="promo-video" data-promo-video>
+          <div class="sv-player">
+            <div class="sv-frame">
+              <video controls playsinline preload="none" aria-label="MOTHERSHIPの紹介動画。家のMacで待っているAIの確認に、手もとの端末から「許可する」を押し、声で次の指示を出す。はじめ方の3ステップ、使える端末、料金まで。ナレーションと字幕つき">
+                <source src="../../frontend/public/videos/promo-v-v1.mp4" type="video/mp4" media="(max-width: 640px) and (orientation: portrait)">
+                <source src="../../frontend/public/videos/promo-h-v1.mp4" type="video/mp4">
+              </video>
+              <picture class="promo-poster">
+                <source media="(max-width: 640px) and (orientation: portrait)" srcset="../../frontend/public/videos/promo-v-v1-poster.jpg" width="900" height="1600">
+                <img src="../../frontend/public/videos/promo-h-v1-poster.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+        </figure>
+        <div class="promo-cta">
+          <a class="btn btn-primary" href="#download" data-promo-cta>14日間無料で試す <span aria-hidden="true">→</span></a>
+          <p class="promo-price">買い切り3,000円・月額なし</p>
+        </div>
+        <p class="promo-note">画面はイメージです。ナレーションはAI音声です。</p>
       </div>
     </section>
 

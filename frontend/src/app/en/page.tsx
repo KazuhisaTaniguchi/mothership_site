@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { EnMain } from "@/components/EnMain";
+import { EnPromoInit } from "@/components/EnPromoInit";
 import { TOP, TOP_FAQ } from "@/content/en/pages";
-import { faqLd, pageMeta, siteLd } from "@/lib/seo";
+import { faqLd, pageMeta, promoVideoLd, siteLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { getAllPostsEn } from "@/lib/wordpress";
 
@@ -23,6 +24,7 @@ const STRUCTURED_DATA = [
     "inLanguage": "en",
     "offers": { "@type": "Offer", "price": "19.99", "priceCurrency": "USD" },
   },
+  promoVideoLd("en"),
   faqLd(TOP_FAQ, "en"),
 ];
 
@@ -37,6 +39,7 @@ export default async function Page() {
     <>
       <JsonLd data={STRUCTURED_DATA} />
       <EnMain page={TOP} html={TOP.html.replace("%%NEWS%%", news)} />
+      <EnPromoInit />
     </>
   );
 }

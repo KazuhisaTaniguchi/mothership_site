@@ -1882,6 +1882,122 @@ h2.faq-group { font-size: var(--text-subheading); }
   .usecase-links a, .hero-textlink { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
+/* ---- 紹介動画（2026-12-27） ---- */
+/* 幅は画面の高さにも合わせる。縦長は、ヘッダー・動画・操作バー・下の試すボタン（合わせて 210px）が 1 画面に入る幅。
+   横長は、ヘッダーと操作バー（140px）を引いた高さに入る幅（スマホを横に持ったとき、動画が画面からはみ出さない） */
+.promo-video { margin: 0; }
+.promo-video .sv-player {
+  --promo-portrait-width: min(100%, max(220px, min(340px, calc((100svh - 210px) * 9 / 16))));
+  --promo-ratio: 16 / 9;
+  --promo-pill-top: 70%;
+  width: min(100%, max(232px, min(960px, calc((100svh - 140px) * 16 / 9))));
+  margin-inline: auto;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  container: promo-player / inline-size;
+}
+
+/* 再生前は画面の向き、再生後は選んだ動画の形に合わせる */
+.promo-video .sv-player[data-shape="v"] {
+  --promo-ratio: 9 / 16;
+  --promo-pill-top: 89%;
+  width: var(--promo-portrait-width);
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .promo-video .sv-player:not([data-shape]) {
+    --promo-ratio: 9 / 16;
+    --promo-pill-top: 89%;
+    width: var(--promo-portrait-width);
+  }
+}
+.promo-video .sv-frame { aspect-ratio: var(--promo-ratio); }
+.promo-video video,
+.promo-video .promo-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.promo-video video,
+.promo-video .promo-poster img { object-fit: cover; }
+.promo-video .promo-poster img {
+  width: 100%;
+  height: 100%;
+}
+/* JavaScript が無いときはブラウザーの再生バーを出す */
+.promo-video .sv-player:not([data-ready]) .promo-poster { display: none; }
+.promo-video .sv-player:not([data-ready]) video { object-fit: contain; }
+.promo-video .sv-bar :disabled { opacity: .4; cursor: default; }
+.promo-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 表紙の文字を避けて再生の札を置く */
+.promo-video .sv-start-pill {
+  top: var(--promo-pill-top);
+  min-height: 54px;
+  gap: .5em;
+  padding-inline: clamp(var(--space-3), 6cqi, var(--space-8));
+  background: var(--surface);                    /* 紺の絵の上で、いちばん目立つ白 */
+  color: var(--ink);
+  font-size: clamp(var(--text-caption), 4.4cqi, var(--text-lead));
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, .22), var(--shadow-button);
+}
+.promo-video .sv-start-pill .sv-ico-play { color: var(--blue); }
+.promo-video .sv-start-pill small { color: var(--ink-2); opacity: 1; }
+.promo-video .sv-start:hover:not(:disabled) .sv-start-pill { box-shadow: 0 0 0 9px rgba(255, 255, 255, .3), var(--shadow-button); }
+.promo-video .sv-start:disabled { cursor: wait; }
+.promo-video .sv-start:disabled .sv-start-pill {
+  background: var(--surface);
+  transform: translate(-50%, -50%);
+}
+
+/* 狭い枠：操作バーは時刻を隠し、再生位置を指で動かせる幅を残す（長さは表紙の札に出ている） */
+@container promo-player (max-width: 320px) {
+  .promo-video .sv-time { display: none; }
+}
+/* もっと狭い枠：再生の札を 2 段にして枠に収める */
+@container promo-player (max-width: 260px) {
+  .promo-video .sv-start-pill { flex-wrap: wrap; justify-content: center; gap: 0 .5em; width: 190px; padding-block: 6px; }
+  .promo-video .sv-start-pill small { flex-basis: 100%; text-align: center; }
+}
+
+.promo .promo-cta {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+.promo .promo-cta .btn { max-width: min(100%, 340px); }
+.promo .promo-price {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+.promo .promo-note {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: var(--text-caption);
+  color: var(--ink-3);
+}
+
+/* 全画面は操作バーと上下の余白に 60px を取る */
+.promo-video .sv-player:fullscreen {
+  --promo-full-width: calc((100vh - 60px) * (var(--promo-ratio)));
+  width: 100%;
+  padding: var(--space-1) 0;
+  border-radius: 0;
+  background: var(--navy-2);
+}
+.promo-video .sv-player:fullscreen .sv-frame {
+  flex: none;
+  width: min(100%, var(--promo-full-width));
+}
+.promo-video .sv-player:fullscreen .sv-bar { width: min(100%, max(262px, var(--promo-full-width))); }
+
+.hero-textlink[data-promo-play] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-textlink .sv-ico-play { display: inline-block; }
+
 /* ==========================================================================
    英語版だけ（mock/design_en）
    ========================================================================== */
