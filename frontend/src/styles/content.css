@@ -77,9 +77,9 @@
 .entry-body .wp-block-embed iframe, .entry-body iframe { max-width: 100%; }
 
 /* 用途別のページ（2026-11-25。src/components/UseCasePage.tsx）。お知らせの記事の組み方に、リード・画面の絵・ボタンを足す */
-/* 日本語の h1 の「リモートデスクトップ」（UseCasePage.tsx の keepWords）。全体を 1 行に置き、入りきらないときは間でだけ折る */
+/* 日本語の h1 の「リモートデスクトップ」と「iPadから」など（UseCasePage.tsx の keepWords）。言葉の途中で折らない */
 .page-hero .h1-keep { display: inline-block; }
-.page-hero .h1-keep > span { white-space: nowrap; }
+.page-hero .h1-keep > span, .page-hero .h1-nobr { white-space: nowrap; }
 .usecase-lead { margin-top: 18px; font-size: var(--text-body); line-height: var(--leading-body, 1.9); color: var(--ink-2); }
 .usecase-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .usecase-hero-cta p { font-size: var(--text-small); color: var(--ink-3); }
