@@ -25,7 +25,7 @@ export default function PrivacyPolicy() {
           <p className="legal-hero-lead">あなたのMacの画面は、あなたのデバイスにだけ。<br />MOTHERSHIPが、どんな情報を、どう扱うかをまとめました。</p>
           <dl className="legal-dates">
             <div><dt>制定日</dt><dd>2026年11月21日</dd></div>
-            <div><dt>最終更新日</dt><dd>2026年12月12日</dd></div>
+            <div><dt>最終更新日</dt><dd>2026年12月30日</dd></div>
           </dl>
         </div>
       </section>
@@ -109,7 +109,8 @@ export default function PrivacyPolicy() {
             </ul>
       
             <h3>運営者に送られる情報</h3>
-            <p>本アプリには、アカウントの登録、利用状況の分析、広告、クラッシュの報告のための仕組みを入れていません。<b>本アプリから運営者に、情報が送られることはありません。</b></p>
+            <p>本アプリには、アカウントの登録、利用状況の分析、広告、クラッシュの報告のための仕組みを入れていません。<b>Macの画面、操作、ファイルなどの中身が、運営者に送られることはありません。</b></p>
+            <p>例外は、MOTHERSHIP HOSTの新しいバージョンの確認です。MOTHERSHIP HOSTは、1日に1回ほどと、利用者が「更新を確認」を選んだときに、ウェブサイト（mothershipremote.com）にあるバージョンの情報を読み込みます。更新するときは、新しいMOTHERSHIP HOSTもウェブサイトからダウンロードします。このとき、IPアドレス、アプリの名前、日時などが、ウェブサイトのサーバーにアクセスの記録として残ります（6.の「アクセスの記録」と同じ扱いです）。Macの機種や使い方などの情報は送りません。</p>
           </section>
       
           <section className="article" id="pp-4" aria-labelledby="pp-4-title">
@@ -199,8 +200,9 @@ export default function PrivacyPolicy() {
               <table className="legal-table">
                 <thead><tr><th scope="col">サービス</th><th scope="col">提供元</th><th scope="col">関わる場面</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">App Store</th><td data-label="提供元">Apple Inc.</td><td data-label="関わる場面">iPhone・iPad版の入手と、ライセンスの購入</td></tr>
+                  <tr><th scope="row">App Store</th><td data-label="提供元">Apple Inc.</td><td data-label="関わる場面">iPhone・iPad版と、Mac App Store版の「MOTHERSHIP」の入手、ライセンスの購入、新しいバージョンの確認</td></tr>
                   <tr><th scope="row">Google Play</th><td data-label="提供元">Google LLC</td><td data-label="関わる場面">Android版の入手と、ライセンスの購入</td></tr>
+                  <tr><th scope="row">Microsoft Store</th><td data-label="提供元">Microsoft Corporation</td><td data-label="関わる場面">Windows版の入手と、ライセンスの購入、新しいバージョンの確認</td></tr>
                   <tr><th scope="row">iCloud</th><td data-label="提供元">Apple Inc.</td><td data-label="関わる場面">iPhone・iPadで、ライセンスに加えたMacの一覧を、同じApple IDの端末で共有するとき</td></tr>
                   <tr><th scope="row">Google Play 開発者サービスのコードスキャナー</th><td data-label="提供元">Google LLC</td><td data-label="関わる場面">Android版で、QRコードを読み取るとき</td></tr>
                   <tr><th scope="row">Tailscale</th><td data-label="提供元">Tailscale Inc.</td><td data-label="関わる場面">外出先から接続するとき（利用者が自分で入れて、ログインします）</td></tr>
@@ -313,7 +315,7 @@ export default function PrivacyPolicy() {
           </section>
       
           <div className="legal-end">
-            <p>本ポリシーは、2026年11月21日から適用します（2026年12月12日改定）。</p>
+            <p>本ポリシーは、2026年11月21日から適用します（2026年12月30日改定）。</p>
             <p><Link href="/terms-of-service/">利用規約</Link>もあわせてご覧ください。</p>
             <p><Link href="/">← トップページへ</Link></p>
           </div>
