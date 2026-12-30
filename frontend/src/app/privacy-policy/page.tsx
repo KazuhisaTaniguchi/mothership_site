@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy-policy/",
   title: "プライバシーポリシー",
   description:
-    "MOTHERSHIP（MOTHERSHIP HOST と、iPhone・iPad・Android・Mac の MOTHERSHIP）と、このウェブサイトのプライバシーポリシーです。画面や操作はMOTHERSHIPのサーバーを通らず、アカウントの登録もありません。",
+    "MOTHERSHIP（MOTHERSHIP HOST と、iPhone・iPad・Android・Mac・Windows の MOTHERSHIP）と、このウェブサイトのプライバシーポリシーです。画面や操作はMOTHERSHIPのサーバーを通らず、アカウントの登録もありません。",
 });
 
 export default function PrivacyPolicy() {
@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
               <li>画面・操作・クリップボード・ファイル・音・声は、Macとデバイスの間で暗号化して直接やり取りします。<b>MOTHERSHIPのサーバーは通りません。</b>運営者は、その中身を受け取りません。</li>
               <li><b>アカウントの登録はありません。</b>名前やメールアドレスを、アプリに入力する必要はありません。</li>
               <li>アプリには、<b>利用状況の分析や広告のための仕組みを入れていません。</b></li>
-              <li>代金の支払いは、App Store・Google Playが行います。運営者は、クレジットカードなどの情報を受け取りません。</li>
+              <li>代金の支払いは、App Store・Google Play・Microsoft Storeが行います。運営者は、クレジットカードなどの情報を受け取りません。</li>
               <li>運営者が受け取るのは、お問い合わせのときにお寄せいただいた内容だけです。お返事のために使います。</li>
             </ul>
             <p className="fine">このまとめは、読みやすくするためのものです。正式な内容は、以下の各項目のとおりです。</p>
@@ -78,7 +78,7 @@ export default function PrivacyPolicy() {
             <p>本ポリシーは、次のものに適用されます。</p>
             <ol className="items">
               <li>操作されるMacに入れる「MOTHERSHIP HOST」</li>
-              <li>操作する側のiPhone・iPad・Android・Macに入れる「MOTHERSHIP」</li>
+              <li>操作する側のiPhone・iPad・Android・Mac・Windowsに入れる「MOTHERSHIP」</li>
               <li>ウェブサイト「mothershipremote.com」と、そのお問い合わせフォーム</li>
             </ol>
             <p>以下、1と2をまとめて「本アプリ」と呼びます。本アプリと組み合わせて使う、ほかの会社のサービスの情報の扱いは、それぞれの会社の定めによります（9.）。</p>
@@ -136,11 +136,11 @@ export default function PrivacyPolicy() {
           <section className="article" id="pp-5" aria-labelledby="pp-5-title">
             <h2 id="pp-5-title"><span className="no">5.</span>購入の情報</h2>
             <ol className="clauses">
-              <li>ライセンスの購入と代金の支払いは、App Store・Google Playが行います。運営者は、利用者の名前、住所、クレジットカードなどの支払いの情報を受け取りません。</li>
-              <li>購入したあと、ストアが署名した「購入の証明」を、デバイスからホストのMacに送り、<b>Macの中で</b>確かめます。確かめるために、運営者のサーバーやインターネットは使いません。</li>
+              <li>ライセンスの購入と代金の支払いは、App Store・Google Play・Microsoft Storeが行います。運営者は、利用者の名前、住所、クレジットカードなどの支払いの情報を受け取りません。</li>
+              <li>購入したあと、ストアが署名した「購入の証明」を、デバイスからホストのMacに送り、<b>Macの中で</b>確かめます。確かめるために、運営者のサーバーやインターネットは使いません。Windows版では、証明を送る代わりに、アプリがMicrosoft Storeに購入済みかを問い合わせ、購入済みであることをホストのMacに知らせます。このときも、運営者のサーバーは使いません。</li>
               <li>MOTHERSHIP HOSTは、購入済みであることの印と、取引の番号を変換した値（ハッシュ）だけを保存します。個人を特定できる情報は保存しません。</li>
               <li>1回の購入で使えるMac（3台まで）を数えるため、デバイスは、購入ごとに、ライセンスに加えたMacの一覧を保存します（3.）。数えるのはデバイスの中で、運営者のサーバーは使いません。</li>
-              <li>ストアでの購入の情報の扱いは、Apple・Googleのプライバシーポリシーによります。</li>
+              <li>ストアでの購入の情報の扱いは、Apple・Google・Microsoftのプライバシーポリシーによります。</li>
             </ol>
           </section>
       
@@ -166,7 +166,7 @@ export default function PrivacyPolicy() {
       
             <h3>クッキーとアクセス解析</h3>
             <p>ウェブサイトの使われ方を調べて改善するために、Googleの「Google Analytics」を使っています。画面の下の確認で「同意する」を選んだ場合にだけ、解析のためのクッキーを使い、見たページ、おおよその地域、ブラウザーや端末の種類などを記録します。この情報で、個人を特定することはしません。同意しない場合、解析のクッキーは使いません。選んだ内容は、フッターの「クッキーの設定」からいつでも変えられます。広告のためのクッキーは使っていません。</p>
-            <p>App Store・Google Playへのボタンを押したときは、どこから来たか（「x」「google」などのサイトの名前と、リンクに付いていたキャンペーンの名前だけ）をストアへのリンクに付けて、Apple・Googleがまとめる数字で、来た元ごとのダウンロードの数を確かめます。この名前は、ブラウザーのタブを閉じると消える場所（セッションストレージ）に一時的に覚えるもので、クッキーは使わず、個人を特定することもしません。</p>
+            <p>App Store・Google Play・Microsoft Storeへのボタンを押したときは、どこから来たか（「x」「google」などのサイトの名前と、リンクに付いていたキャンペーンの名前だけ）をストアへのリンクに付けて、Apple・Google・Microsoftがまとめる数字で、来た元ごとのダウンロードの数を確かめます。この名前は、ブラウザーのタブを閉じると消える場所（セッションストレージ）に一時的に覚えるもので、クッキーは使わず、個人を特定することもしません。</p>
             <p>お問い合わせのページでは、機械による送信（迷惑メール）を防ぐために、Googleの「reCAPTCHA」を使っています。このページを開くと、IPアドレス、ブラウザーの情報、ページの中での操作、Googleのクッキーなどが、Googleに送られます。これらの情報は、Googleのプライバシーポリシーと利用規約にしたがって扱われます。お問い合わせのページ以外では、reCAPTCHAを読み込みません。</p>
           </section>
       
