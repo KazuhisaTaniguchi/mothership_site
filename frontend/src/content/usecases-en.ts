@@ -34,7 +34,7 @@ const pricing = {
 const voice = (device: string) => ({
   h2: "Say the long parts",
   html: `<p>Hold the mic button on your ${device} and talk. Your voice goes to your Mac, and the words are typed into whatever app is open. The on-screen keyboard stays out of the way, so you keep the whole screen.</p>
-<p>Voice input needs two things on your Mac: Aqua Voice (a dictation app from another company) and BlackHole 2ch (a free virtual audio device). Setup is covered in <a href="/en/help/#voice">Help: Set up voice input</a>. Without Aqua Voice, you can still type with the in-app keyboard or your ${device}'s keyboard.</p>`,
+<p>Voice input needs two things on your Mac: a dictation app and BlackHole 2ch (a free virtual audio device). For the dictation app, you can use Aqua Voice, Wispr Flow, Handy, VoiceInk, Superwhisper, or the Mac's built-in Dictation. Setup is covered in <a href="/en/help/#voice">Help: Set up voice input</a>. Without a dictation app, you can still type with the in-app keyboard or your ${device}'s keyboard.</p>`,
   video: "voice" as const,
 });
 
@@ -56,7 +56,7 @@ const aiSetup = {
 <li>Install MOTHERSHIP on your iPhone or iPad from the ${A(APP_STORE_URL_EN, "App Store")}.</li>
 <li>Scan the QR code shown on your Mac to register your device, then tap Connect.</li>
 </ol>
-<p>To use it away from home, install Tailscale on your Mac and your phone (<a href="/en/help/#outside">Use it away from home</a>). To give instructions by voice, install Aqua Voice and BlackHole 2ch on your Mac (<a href="/en/help/#voice">Set up voice input</a>).</p>
+<p>To use it away from home, install Tailscale on your Mac and your phone (<a href="/en/help/#outside">Use it away from home</a>). To give instructions by voice, set up a dictation app such as Aqua Voice, plus BlackHole 2ch, on your Mac (<a href="/en/help/#voice">Set up voice input</a>).</p>
 ${availability}`,
 };
 
@@ -348,7 +348,7 @@ ${availability}`,
 <li><b>You want to see beyond the terminal</b>: the browser preview, a simulator, your editor, a design app. Look at what Claude Code built with your own eyes.</li>
 <li><b>You're running several AIs or tools at once</b>: Claude Code, Codex, whatever else. Switching is just switching windows, with nothing to set up on the AI side.</li>
 <li><b>You want to carry on in your usual terminal</b>: you control the session that's already open on your Mac.</li>
-<li><b>You want to give long instructions by voice</b>: hold the mic and talk, and the words are typed into your Mac (Aqua Voice required on the Mac).</li>
+<li><b>You want to give long instructions by voice</b>: hold the mic and talk, and the words are typed into your Mac (requires a dictation app such as Aqua Voice on the Mac).</li>
 </ul>
 <p>To keep text readable on a phone, MOTHERSHIP gives your Mac a dedicated display in the same shape as your phone. It doesn't shrink your Mac's monitor, so terminal text stays sharp.</p>`,
       },
@@ -411,7 +411,7 @@ ${availability}`,
 <li><b>You want to see beyond Codex</b>: the browser preview, a simulator, your editor. Look at what Codex built with your own eyes.</li>
 <li><b>You want to carry on with Codex in your terminal</b>: you control the screen that's already open on your Mac.</li>
 <li><b>You're running several AIs or tools at once</b>: Codex, Claude Code, whatever else. Switching is just switching windows.</li>
-<li><b>You want to give long instructions by voice</b>: hold the mic and talk, and the words are typed into your Mac (Aqua Voice required on the Mac).</li>
+<li><b>You want to give long instructions by voice</b>: hold the mic and talk, and the words are typed into your Mac (requires a dictation app such as Aqua Voice on the Mac).</li>
 </ul>
 <p>To keep text readable on a phone, MOTHERSHIP gives your Mac a dedicated display in the same shape as your phone, so nothing is shrunk to fit.</p>`,
       },

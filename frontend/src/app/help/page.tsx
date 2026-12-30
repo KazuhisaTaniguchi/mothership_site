@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: "/help/",
   title: "使い方ガイド｜Macへの接続・声で入力・外出先からの接続",
   description:
-    "MOTHERSHIPの使い方ガイド。MacにMOTHERSHIP HOSTを入れてスマホ・タブレットとつなぐ手順、声で入力する準備（Aqua Voice・BlackHole 2ch・Homebrew）、外出先から使う設定（Tailscale）、Macをスリープさせない設定、つながらないときの確かめ方を、図つきで説明します。",
+    "MOTHERSHIPの使い方ガイド。MacにMOTHERSHIP HOSTを入れてスマホ・タブレットとつなぐ手順、声で入力する準備（Aqua Voiceなどの音声入力アプリ・BlackHole 2ch・Homebrew）、外出先から使う設定（Tailscale）、Macをスリープさせない設定、つながらないときの確かめ方を、図つきで説明します。",
 });
 
 export default function Help() {
@@ -33,7 +33,7 @@ export default function Help() {
           {/* 2026-11-21：目的から探す を、目次と記事より前に（広い画面では記事の列の上、狭い画面では目次より上） */}
           <nav className="help-jump" aria-label="目的から探す">
             <a href="#setup"><b>はじめてつなぐ</b><span>Macに入れて、QRコードで登録して、つなぐまで</span></a>
-            <a href="#voice"><b>声で書く準備をする</b><span>Aqua Voice と BlackHole 2ch の入れ方と設定</span></a>
+            <a href="#voice"><b>声で書く準備をする</b><span>音声入力アプリ（Aqua Voiceなど）と BlackHole 2ch の設定</span></a>
             <a href="#outside"><b>外から使う</b><span>Tailscaleの準備と、出かける前の確認</span></a>
             <a href="#trouble"><b>うまくいかないとき</b><span>つながらない、映らない、声が入らない</span></a>
           </nav>
@@ -58,10 +58,10 @@ export default function Help() {
                 <li>MacにMOTHERSHIP HOSTを入れて、<b>2つの許可</b>をオンにします。</li>
                 <li>デバイスにMOTHERSHIPを入れて、<b>MacのQRコード</b>を読み取ります。</li>
                 <li>「接続」をタップすると、Macの画面が手もとに映ります。ここまでで、家の中で使えます。</li>
-                <li>声で書くには、Macに<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を入れて、Aqua Voiceのマイクを「BlackHole 2ch」にします。</li>
+                <li>声で書くには、Macに<b>音声入力アプリ</b>（Aqua Voiceなど6つから選べます）と<b>BlackHole 2ch</b>を用意して、アプリのマイクを「BlackHole 2ch」にします。</li>
                 <li>外から使うには、Macとデバイスに<b>Tailscale</b>を入れます。</li>
               </ul>
-            {/* fig:17 */}<div className="hf hf17" role="img" aria-label="かんたんにまとめた流れの図。1 Macに入れて2つの許可をオンにする。2 デバイスでMacのQRコードを読み取る。3 「接続」でMacの画面が手もとに映る。4 声で書くには、Aqua VoiceとBlackHole 2chを入れる。デバイスの🎤を押して話すと、Macに文字が入る。5 外から使うには、Tailscaleを入れる"><div className="hf-in" aria-hidden="true"><div className="hf-lap hf17-lap"><div className="hf-scr"><div className="hf-lbar"><i></i><b></b><b></b><span className="hf-tray"><svg viewBox="0 0 128 128"><use href="#hs-mark"/></svg></span></div><span className="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span className="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span><div className="hf-pop hf17-pop"><div className="hf-r"><b>MOTHERSHIP HOST</b><small>接続を待っています</small></div><div className="hf-r"><i className="hf-dot hf17-d1"></i><span>画面収録</span></div><div className="hf-r"><i className="hf-dot hf17-d2"></i><span>アクセシビリティ</span></div></div><div className="hf-win hf17-qr"><div className="hf-wbar"><i></i><i></i><i></i><b>端末を追加</b></div><div className="hf-wbody"><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg></div></div><span className="hf17-said">次は、グラフを直して</span></div><div className="hf-base"></div></div><div className="hf17-tun"><b>Tailscale</b><i></i></div><span className="hf17-away"><i>外出先</i></span><div className="hf-ph hf17-ph"><div className="hf17-cam"><span><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg><b>✓</b></span></div><div className="hfm-desk"><span className="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span className="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span></div><div className="hf17-bar"><b>🎤</b><span className="hf-wave"><i></i><i></i><i></i><i></i><i></i></span></div></div><span className="hf-tag hf17-t hf17-t1"><i>1 Macに入れて、2つの許可をオン</i></span><span className="hf-tag hf17-t hf17-t2"><i>2 MacのQRコードを読み取る</i></span><span className="hf-tag hf17-t hf17-t3"><i>3 「接続」で、画面が手もとに</i></span><span className="hf-tag hf17-t hf17-t4"><i>4 声で書く：Aqua Voice・BlackHole 2ch</i></span><span className="hf-tag hf17-t hf17-t5"><i>5 外から使う：Tailscale</i></span></div></div>{/* /fig:17 */}
+            {/* fig:17 */}<div className="hf hf17" role="img" aria-label="かんたんにまとめた流れの図。1 Macに入れて2つの許可をオンにする。2 デバイスでMacのQRコードを読み取る。3 「接続」でMacの画面が手もとに映る。4 声で書くには、音声入力アプリとBlackHole 2chを入れる。デバイスの🎤を押して話すと、Macに文字が入る。5 外から使うには、Tailscaleを入れる"><div className="hf-in" aria-hidden="true"><div className="hf-lap hf17-lap"><div className="hf-scr"><div className="hf-lbar"><i></i><b></b><b></b><span className="hf-tray"><svg viewBox="0 0 128 128"><use href="#hs-mark"/></svg></span></div><span className="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span className="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span><div className="hf-pop hf17-pop"><div className="hf-r"><b>MOTHERSHIP HOST</b><small>接続を待っています</small></div><div className="hf-r"><i className="hf-dot hf17-d1"></i><span>画面収録</span></div><div className="hf-r"><i className="hf-dot hf17-d2"></i><span>アクセシビリティ</span></div></div><div className="hf-win hf17-qr"><div className="hf-wbar"><i></i><i></i><i></i><b>端末を追加</b></div><div className="hf-wbody"><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg></div></div><span className="hf17-said">次は、グラフを直して</span></div><div className="hf-base"></div></div><div className="hf17-tun"><b>Tailscale</b><i></i></div><span className="hf17-away"><i>外出先</i></span><div className="hf-ph hf17-ph"><div className="hf17-cam"><span><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg><b>✓</b></span></div><div className="hfm-desk"><span className="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span className="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span></div><div className="hf17-bar"><b>🎤</b><span className="hf-wave"><i></i><i></i><i></i><i></i><i></i></span></div></div><span className="hf-tag hf17-t hf17-t1"><i>1 Macに入れて、2つの許可をオン</i></span><span className="hf-tag hf17-t hf17-t2"><i>2 MacのQRコードを読み取る</i></span><span className="hf-tag hf17-t hf17-t3"><i>3 「接続」で、画面が手もとに</i></span><span className="hf-tag hf17-t hf17-t4"><i>4 声で書く：Aqua Voice・BlackHole 2ch</i></span><span className="hf-tag hf17-t hf17-t5"><i>5 外から使う：Tailscale</i></span></div></div>{/* /fig:17 */}
             </aside>
   
             {/* 1 用意するもの */}
@@ -71,7 +71,7 @@ export default function Help() {
                 <div><dt>Mac</dt><dd>macOS 14以降のMac（Appleシリコン・Intel搭載のMacに対応）。「MOTHERSHIP HOST」を入れます。</dd></div>
                 <div><dt>デバイス</dt><dd>{`iPhone・iPad・Android（スマホ・タブレット）${MICROSOFT_STORE_URL && "・Windows 11 PC（x64・Arm64）"}のどれか。「MOTHERSHIP」を入れます。`}</dd></div>
                 <div><dt>家のWi-Fi</dt><dd>はじめの登録は、Macとデバイスを同じWi-Fiにつないで行います。</dd></div>
-                <div><dt>声で書くなら</dt><dd>「Aqua Voice」と「BlackHole 2ch」。どちらもMacに入れます（<a href="#voice">3 声で書く準備</a>）。</dd></div>
+                <div><dt>声で書くなら</dt><dd>音声入力アプリ（Aqua Voiceなど）と「BlackHole 2ch」。どちらもMacに用意します（<a href="#voice">3 声で書く準備</a>）。</dd></div>
                 <div><dt>外から使うなら</dt><dd>「Tailscale」。Macとデバイスの両方に入れます（<a href="#outside">4 外から使う</a>）。</dd></div>
               </dl>
               <p className="fine">使える端末の一覧は、<Link href="/features/#devices">機能一覧の「対応デバイス」</Link>に。対応するOSとダウンロードは、トップページの<Link href="/#download">「試す・料金・ダウンロード」</Link>にあります。</p>
@@ -83,7 +83,7 @@ export default function Help() {
                 </ol>
                 <p className="hflow-opt-title">ここから先は、必要な人だけ</p>
                 <ul className="hflow-opt">
-                  <li><a href="#voice"><span>声で書く準備</span><small>Aqua Voice と BlackHole 2ch</small></a></li>
+                  <li><a href="#voice"><span>声で書く準備</span><small>音声入力アプリと BlackHole 2ch</small></a></li>
                   <li><a href="#outside"><span>外から使う準備</span><small>Tailscale</small></a></li>
                 </ul>
               </nav>{/* /fig:1 */}
@@ -158,7 +158,7 @@ export default function Help() {
   
             {/* 3 声で書く準備 */}
             <section className="article" id="voice" aria-labelledby="voice-title">
-              <h2 id="voice-title"><span className="no">3</span>声で書く準備（Aqua Voice）</h2>
+              <h2 id="voice-title"><span className="no">3</span>声で書く準備</h2>
               <p>デバイスに話しかけた声を、Macで文字にするための準備です。<b>作業は、すべてMacで行います。</b>デバイスの側に、準備は要りません。</p>
               <SetupVideo id="voice" />
   
@@ -167,11 +167,11 @@ export default function Help() {
               <ol className="vn-steps">
                 <li className="vn-s vn-s1">
                   <div className="vn-fig" aria-hidden="true">
-                    <div className="vn-app"><i className="vn-ico">あ</i><b>Aqua Voice</b><u className="vn-prog"><i></i></u></div>
+                    <div className="vn-app"><i className="vn-ico">あ</i><b>音声入力アプリ</b><u className="vn-prog"><i></i></u></div>
                     <span className="vn-done">✓ 入れた</span>
                   </div>
-                  <h4><span className="vn-n">1</span>「Aqua Voice」を入れる</h4>
-                  <p>声を文字にする、音声入力のアプリです。MOTHERSHIPとは別の会社のアプリです。</p>
+                  <h4><span className="vn-n">1</span>音声入力アプリを選ぶ</h4>
+                  <p>声を文字にするアプリです。Aqua Voiceなど6つから選べます。</p>
                   <a className="vn-more" href="#voice-aqua">3-1 で入れる →</a>
                 </li>
                 <li className="vn-s vn-s2">
@@ -180,23 +180,36 @@ export default function Help() {
                     <span className="vn-done">✓ 入れた</span>
                   </div>
                   <h4><span className="vn-n">2</span>「BlackHole 2ch」を入れる</h4>
-                  <p>声をAqua Voiceへ渡す、仮想のマイクです。無料で使えます。</p>
+                  <p>声を音声入力アプリへ渡す、仮想のマイクです。無料で使えます。</p>
                   <a className="vn-more" href="#voice-terminal">3-2〜3-4 で入れる →</a>
                 </li>
                 <li className="vn-s vn-s3">
                   <div className="vn-fig" aria-hidden="true">
-                    <div className="vn-set"><p>Aqua Voiceの設定</p><div className="vn-row"><span>マイク</span><span className="vn-sel"><em className="vn-old">Macのマイク</em><em className="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
+                    <div className="vn-set"><p>音声入力アプリの設定</p><div className="vn-row"><span>マイク</span><span className="vn-sel"><em className="vn-old">Macのマイク</em><em className="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
                     <span className="vn-tap"></span>
                     <span className="vn-done">✓ 選んだ</span>
                   </div>
                   <h4><span className="vn-n">3</span>マイクを「BlackHole 2ch」にする</h4>
-                  <p>Aqua Voiceの設定で、聞き取るマイクを選びます。</p>
+                  <p>音声入力アプリの設定で、聞き取るマイクを選びます。</p>
                   <a className="vn-more" href="#voice-mic">3-5 で選ぶ →</a>
                 </li>
               </ol>
+              <h3 id="voice-apps">使える音声入力アプリ</h3>
+              <p>次の6つから選べます（MOTHERSHIP HOST 1.1.4以降）。<b>MOTHERSHIP HOSTの設定の「音声入力アプリ」で、使うアプリを選びます。</b>どのアプリでも、マイクは「BlackHole 2ch」にします。はじめに選ばれているのは、Aqua Voiceです。</p>
+              <dl className="help-qa">
+                <div><dt>Aqua Voice</dt><dd>マイクを「BlackHole 2ch」にします。キーは <kbd>fn</kbd> のままです。</dd></div>
+                <div><dt>Wispr Flow</dt><dd>「Settings」›「General」›「Microphone」で「BlackHole 2ch」を選びます（出ないときは「Show other devices」を押します）。キーは <kbd>fn</kbd> のままです。</dd></div>
+                <div><dt>Handy</dt><dd>マイクを「BlackHole 2ch」、キーを <kbd>fn</kbd> にして、「Push To Talk」をオンにします。</dd></div>
+                <div><dt>VoiceInk</dt><dd>マイクを「BlackHole 2ch」、キーを <kbd>fn</kbd>（Push to Talk）、録音の取り消しを <kbd>esc</kbd> にします。日本語で話すときは、日本語に対応したモデル（Apple Speechなど）を選びます。</dd></div>
+                <div><dt>Superwhisper</dt><dd>「Settings」›「Sound」でマイクを「BlackHole 2ch」にします。キーは、右の <kbd>⌘</kbd> のままです。</dd></div>
+                <div><dt>Mac標準の音声入力</dt><dd>追加のアプリは要りません。「システム設定」›「キーボード」›「音声入力」で、マイクの音源を「BlackHole 2ch」、ショートカットを「Controlキーを2回押す」にします。Macの前で使うときは、マイクの音源をいつものマイクに戻します。</dd></div>
+              </dl>
+              <div className="help-warn"><b>fnを使うアプリは、1つだけ動かします。</b>Aqua Voice・Wispr Flow・Handy・VoiceInkは、同じ <kbd>fn</kbd> キーを使います。同時に動いていると、どれが聞き取るか決まりません。使わないほうは終了しておきます。</div>
+              <p>上の動画と、このあとの図つきの手順は、<b>Aqua Voiceを例に</b>説明します。ほかのアプリを使うときは、3-1と3-5を、上の設定に置きかえてください。BlackHole 2chの入れ方（3-2〜3-4）は、どのアプリでも同じです。</p>
+
               <h3 id="voice-how">しくみと、やること</h3>
-              <p>声を文字にするのは、Macの音声入力アプリ「Aqua Voice」です。Aqua Voiceは、Macのマイクの音を聞いて文字にします。そこで、デバイスから届いた声を「マイクの音」としてAqua Voiceに渡すための、仮想のマイクが要ります。それが「BlackHole 2ch」です。</p>
-              {/* fig:7 */}<div className="hfv" role="img" aria-label="声の通り道の図。デバイスで話した声は、MacのMOTHERSHIP HOSTに届く。MOTHERSHIP HOSTは、その声を仮想のマイク「BlackHole 2ch」に流す。Aqua VoiceがBlackHole 2chの声を聞いて文字にし、開いているアプリに入力する。Macに入れるのは、BlackHole 2chとAqua Voiceの2つ">
+              <p>声を文字にするのは、Macの音声入力アプリです。音声入力アプリは、Macのマイクの音を聞いて文字にします。そこで、デバイスから届いた声を「マイクの音」として渡すための、仮想のマイクが要ります。それが「BlackHole 2ch」です。</p>
+              {/* fig:7 */}<div className="hfv" role="img" aria-label="声の通り道の図。デバイスで話した声は、MacのMOTHERSHIP HOSTに届く。MOTHERSHIP HOSTは、その声を仮想のマイク「BlackHole 2ch」に流す。音声入力アプリがBlackHole 2chの声を聞いて文字にし、開いているアプリに入力する。Macに用意するのは、BlackHole 2chと音声入力アプリの2つ">
                 <div className="hfv-row" aria-hidden="true">
                   <div className="hfv-node hfv-n1"><b>デバイス</b><span>🎤を押して話す</span></div>
                   <i className="hfv-link hfv-l1"></i>
@@ -206,13 +219,13 @@ export default function Help() {
                     <i className="hfv-link hfv-l2"></i>
                     <div className="hfv-node hfv-n3 is-need"><em>入れる</em><b>BlackHole 2ch</b><span>仮想のマイク</span></div>
                     <i className="hfv-link hfv-l3"></i>
-                    <div className="hfv-node hfv-n4 is-need"><em>入れる</em><b>Aqua Voice</b><span>声を文字にする</span></div>
+                    <div className="hfv-node hfv-n4 is-need"><em>入れる</em><b>音声入力アプリ</b><span>声を文字にする</span></div>
                     <i className="hfv-link hfv-l4"></i>
                     <div className="hfv-node hfv-n5"><b>開いているアプリ</b><span>文字が入る</span></div>
                   </div>
                 </div>
               </div>{/* /fig:7 */}
-              <p>やることは、次の6つです。</p>
+              <p>やることは、次の6つです（Aqua Voiceの例）。</p>
               <ol className="help-steps">
                 <li><p><a href="#voice-aqua">Aqua Voiceを入れる</a></p></li>
                 <li><p><a href="#voice-terminal">ターミナルを開く</a></p></li>
@@ -223,7 +236,7 @@ export default function Help() {
               </ol>
               <div className="help-note"><b>別の会社などのソフトです。</b>Aqua Voice・Homebrew・BlackHoleは、MOTHERSHIPとは別の会社や人たちが作っているソフトです（MOTHERSHIPには含まれません）。入れ方や画面の表記は、変わることがあります。</div>
   
-              <h3 id="voice-aqua"><span className="no">3-1</span>Aqua Voiceを入れる</h3>
+              <h3 id="voice-aqua"><span className="no">3-1</span>音声入力アプリを入れる（例：Aqua Voice）</h3>
               <p>Aqua Voiceの公式サイト（<a href="https://aquavoice.com/mac" rel="noopener noreferrer" target="_blank">aquavoice.com</a>）から、Mac版をダウンロードして入れます。Apple シリコンのMacにも、IntelのMacにも対応しています。</p>
               <p>入れたら、まず<b>Macの前でふつうに使えること</b>を確かめます。メモなど、文字を打てる場所をクリックします。キーボードの <kbd>fn</kbd> キーを押している間だけ話して、離します。話した文が入れば、大丈夫です。</p>
               {/* fig:8 */}<div className="hf hf8" role="img" aria-label="Macの前で、キーボードのfnキーを押している間だけ話す。キーを離すと、話した文がメモに入る様子"><div className="hf-in" aria-hidden="true"><div className="hf-win hf8-note"><div className="hf-wbar"><i></i><i></i><i></i><b>メモ</b></div><div className="hf-wbody"><p className="hf8-text"><span>明日の会議は、10時からです。</span><i className="hf-caret"></i></p></div></div><p className="hf8-bubble"><b>話す</b>「明日の会議は、10時からです」</p><p className="hf8-pill"><span className="hf-wave"><i></i><i></i><i></i><i></i><i></i></span>聞き取り中</p><div className="hf8-deck"></div><div className="hf8-keys"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span></span><span>⌘</span><span>⌥</span></div><i className="hf-fin hf8-fin"></i></div></div>{/* /fig:8 */}
@@ -288,10 +301,10 @@ export default function Help() {
                   {/* fig:11 */}<div className="hf hf11" role="img" aria-label="Macの「システム設定」の「サウンド」の「入力」の画面。一覧に「BlackHole 2ch」が増えている。選ばれているのは、いつものマイクのまま"><div className="hf-in" aria-hidden="true"><div className="hf-win hf-set"><div className="hf-wbar"><i></i><i></i><i></i><b>システム設定</b></div><div className="hf-wbody"><div className="hf-side"><div className="hf-skel"></div><div className="hf-skel"></div><span className="is-sel">サウンド</span><div className="hf-skel"></div><div className="hf-skel"></div></div><div className="hf-main"><h4>サウンド</h4><div className="hf11-seg"><span>出力</span><span>入力</span></div><div className="hf11-th"><span>名前</span><span>種類</span></div><div className="hf11-row hf11-r1 is-sel"><b>MacBookのマイク</b><small>内蔵</small><span className="hf-tag"><i>選ぶのは、こちら</i></span></div><div className="hf11-row hf11-r2"><b>BlackHole 2ch</b><small>仮想</small><span className="hf-tag"><i>入っています</i></span></div><div className="hf11-level"><span>入力レベル</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div></div>{/* /fig:11 */}
                 </li>
               </ol>
-              <div className="help-warn"><b>ここでは、BlackHole 2chを選ばないでください。</b>「サウンド」の入力は、いつものマイク（内蔵マイクなど）のままにします。BlackHole 2chを選ぶのは、次の「Aqua Voiceの設定」の中だけです。</div>
+              <div className="help-warn"><b>ここでは、BlackHole 2chを選ばないでください。</b>「サウンド」の入力は、いつものマイク（内蔵マイクなど）のままにします。BlackHole 2chを選ぶのは、次の「音声入力アプリの設定」の中だけです。</div>
               <div className="help-note"><b>いま再起動できないとき</b>AIの作業の途中などで再起動できないときは、ターミナルで次のコマンドを実行すると、再起動しなくても使えるようになることがあります（Macの音が一瞬とぎれます）。一覧に出てこないときは、再起動してください。<pre className="help-code"><code>{"sudo killall coreaudiod"}</code></pre></div>
   
-              <h3 id="voice-mic"><span className="no">3-5</span>Aqua Voiceのマイクを「BlackHole 2ch」にする</h3>
+              <h3 id="voice-mic"><span className="no">3-5</span>マイクを「BlackHole 2ch」にする（例：Aqua Voice）</h3>
               <ol className="help-steps">
                 <li><p>Aqua Voiceの設定（Settings）を開きます。</p></li>
                 <li><p>「Audio」を開き、使うマイクに<b>「BlackHole 2ch」</b>を選びます。</p></li>
@@ -331,6 +344,7 @@ export default function Help() {
                   <li><b>「サウンド」の入力：</b>「システム設定」の入力を「BlackHole 2ch」にしていると、Macの前の声は渡されません。入力は、いつものマイクにしておきます。</li>
                 </ul>
               </div>
+              <div className="help-note"><b>Mac標準の音声入力を使うとき：</b>この切り替えは自動では行われません。Macの前で話すときは、音声入力のマイクの音源をいつものマイクに戻します。</div>
   
               <h3 id="voice-try"><span className="no">3-6</span>デバイスから話してみる</h3>
               <ol className="help-steps">

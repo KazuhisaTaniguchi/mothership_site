@@ -31,7 +31,7 @@ const STRUCTURED_DATA = [
     "inLanguage": "ja",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+, Windows 11",
-    "description": "iPhone・iPad・Android・別のMac・Windows PCから、家のMacを操作するリモートデスクトップアプリ。端末と同じ形の画面をMacに足すので、文字が縮まずに読めます。声の入力にも対応（Aqua Voiceを使用）。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
+    "description": "iPhone・iPad・Android・別のMac・Windows PCから、家のMacを操作するリモートデスクトップアプリ。端末と同じ形の画面をMacに足すので、文字が縮まずに読めます。声の入力にも対応（Aqua Voice・Wispr Flowなどの音声入力アプリを使用）。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
     "url": "https://mothershipremote.com/",
     "image": "https://mothershipremote.com/og.png",
     "offers": {
@@ -129,7 +129,7 @@ export default async function Home() {
             <p className="step-no">3　話す</p>
             <h3>声で書く</h3>
             <p>🎤を押しながら話すと、Macの入力欄に文字が入ります。長い指示も、キーボードを出さずに送れます。</p>
-            <p className="step-need">声の入力には、Macに別の会社のアプリ「Aqua Voice」と、無料の「BlackHole 2ch」が要ります。</p>
+            <p className="step-need">声の入力には、Aqua Voice・Wispr FlowなどのMacの音声入力アプリ（Mac標準の音声入力も可）と、無料の「BlackHole 2ch」が要ります。</p>
           </article>
         </div>
         <aside className="callout promise-callout">
@@ -304,7 +304,7 @@ export default async function Home() {
           </ol>
           <p className="how-note">イメージです（実際の画面とは異なります）</p>
           <p className="how-more"><Link className="btn btn-ghost" href="/help/">くわしい手順は、ヘルプへ <span aria-hidden="true">→</span></Link></p>
-        <p className="how-prep-line">外から使うには<b>Tailscale</b>（個人なら無料）を、声で書くには<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を入れます。出かける前に、MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンに。<Link href="/help/#outside">準備の動画と手順を見る</Link></p>
+        <p className="how-prep-line">外から使うには<b>Tailscale</b>（個人なら無料）を、声で書くには<b>音声入力アプリ</b>（Aqua Voiceなど6つから選べます）と<b>BlackHole 2ch</b>を用意します。出かける前に、MOTHERSHIP HOSTの「待機中もMacをスリープさせない」をオンに。<Link href="/help/#outside">準備の動画と手順を見る</Link></p>
 
         </div>
       </section>
@@ -338,7 +338,7 @@ export default async function Home() {
               <li>Microsoft Storeでの購入は、Windows版からつなぐときに使えます。</li>
             </ul>
           </div>
-          <p className="dl-req">外出先からつなぐには、Macと手もとの端末に<b>Tailscale</b>が要ります。声で入力するには、Macに<b>Aqua Voice</b>と<b>BlackHole 2ch</b>を用意します。</p>
+          <p className="dl-req">外出先からつなぐには、Macと手もとの端末に<b>Tailscale</b>が要ります。声で入力するには、Macに<b>音声入力アプリ</b>（Aqua Voice・Wispr Flow・Handy・VoiceInk・Superwhisper・Mac標準の音声入力のどれか）と<b>BlackHole 2ch</b>を用意します。</p>
           <div className="dl-groups">
             <div className="dl-group is-host">
               <h3 className="dl-gtitle"><span className="dl-num">1</span>家のMacに<small>操作されるMacに入れます</small></h3>

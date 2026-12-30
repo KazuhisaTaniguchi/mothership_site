@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   path: "/features/",
   title: "機能一覧｜見え方・指での操作・声で入力・外出先での安心",
   description:
-    "MOTHERSHIPの機能を、図でくわしく説明します。デバイスと同じ形の画面で文字がくっきり読める仕組み、指での操作、Aqua Voiceでの声の入力、外出先でMacの画面を隠す機能、Mac配列のキーボードと日本語入力、コピー・ファイル・音、対応デバイス。",
+    "MOTHERSHIPの機能を、図でくわしく説明します。デバイスと同じ形の画面で文字がくっきり読める仕組み、指での操作、Aqua Voiceなどを使う声の入力、外出先でMacの画面を隠す機能、Mac配列のキーボードと日本語入力、コピー・ファイル・音、対応デバイス。",
 });
 
 export default function Features() {
@@ -139,11 +139,11 @@ export default function Features() {
           <div className="voice-copy">
             <p className="kicker light">3　声で書く</p>
             <h2 className="section-title" id="voice-title"><span className="nb">話すだけで、</span><span className="nb">文字になる。</span><br /><span className="nb">キーボードは、</span><span className="nb">しまったままで。</span></h2>
-            <p className="section-lead">AIへの指示は、文章です。小さな画面のキーボードで打つには長く、キーボードを出せば画面が隠れます。MOTHERSHIPは、Macの音声入力アプリ「Aqua Voice」とつながります。手もとのデバイスに話しかけると、その声がMacに届き、開いているアプリに文字が入ります。AIへの指示も、メールの返信も、メモも、声だけで。</p>
+            <p className="section-lead">AIへの指示は、文章です。小さな画面のキーボードで打つには長く、キーボードを出せば画面が隠れます。MOTHERSHIPは、Aqua Voice・Wispr Flowなど、Macの音声入力アプリとつながります。手もとのデバイスに話しかけると、その声がMacに届き、開いているアプリに文字が入ります。AIへの指示も、メールの返信も、メモも、声だけで。</p>
             <ol className="voice-steps">
               <li><b>押す</b><span>🎤ボタンを押している間だけ、声を送ります。</span></li>
               <li><b>話す</b><span>デバイスのマイクに向かって、ふつうに話します。</span></li>
-              <li><b>離す</b><span>MacのAqua Voiceが文字にして、カーソルの位置に入力します。</span></li>
+              <li><b>離す</b><span>Macの音声入力アプリが文字にして、カーソルの位置に入力します。</span></li>
             </ol>
           </div>
 
@@ -233,11 +233,11 @@ export default function Features() {
             <ol className="vn-steps">
               <li className="vn-s vn-s1">
                 <div className="vn-fig" aria-hidden="true">
-                  <div className="vn-app"><i className="vn-ico">あ</i><b>Aqua Voice</b><u className="vn-prog"><i></i></u></div>
+                  <div className="vn-app"><i className="vn-ico">あ</i><b>音声入力アプリ</b><u className="vn-prog"><i></i></u></div>
                   <span className="vn-done">✓ 入れた</span>
                 </div>
-                <h4><span className="vn-n">1</span>「Aqua Voice」を入れる</h4>
-                <p>声を文字にする、音声入力のアプリです。MOTHERSHIPとは別の会社のアプリです。</p>
+                <h4><span className="vn-n">1</span>音声入力アプリを選ぶ</h4>
+                <p>Aqua Voice・Wispr Flow・Handy・VoiceInk・Superwhisper・Mac標準の音声入力から選べます。Mac標準のもの以外は、別の会社などのアプリです。</p>
               </li>
               <li className="vn-s vn-s2">
                 <div className="vn-fig" aria-hidden="true">
@@ -245,21 +245,21 @@ export default function Features() {
                   <span className="vn-done">✓ 入れた</span>
                 </div>
                 <h4><span className="vn-n">2</span>「BlackHole 2ch」を入れる</h4>
-                <p>声をAqua Voiceへ渡す、仮想のマイクです。無料で使えます。</p>
+                <p>声を音声入力アプリへ渡す、仮想のマイクです。無料で使えます。</p>
               </li>
               <li className="vn-s vn-s3">
                 <div className="vn-fig" aria-hidden="true">
-                  <div className="vn-set"><p>Aqua Voiceの設定</p><div className="vn-row"><span>マイク</span><span className="vn-sel"><em className="vn-old">Macのマイク</em><em className="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
+                  <div className="vn-set"><p>音声入力アプリの設定</p><div className="vn-row"><span>マイク</span><span className="vn-sel"><em className="vn-old">Macのマイク</em><em className="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
                   <span className="vn-tap"></span>
                   <span className="vn-done">✓ 選んだ</span>
                 </div>
                 <h4><span className="vn-n">3</span>マイクを「BlackHole 2ch」にする</h4>
-                <p>Aqua Voiceの設定で、聞き取るマイクを選びます。</p>
+                <p>音声入力アプリの設定で、聞き取るマイクを選びます。</p>
               </li>
             </ol>
-            <p className="voice-need-sub">文字にする精度は、Aqua Voiceによります（Aqua Voiceは、MOTHERSHIPには含まれません）。準備の流れは<Link href="/help/#voice">動画（1分25秒）</Link>で、くわしい手順は<Link href="/help/#voice">ヘルプ</Link>で見られます。</p>
+            <p className="voice-need-sub">文字にする精度は、選んだ音声入力アプリによります（音声入力アプリは、MOTHERSHIPには含まれません）。準備の流れは<Link href="/help/#voice">動画（1分25秒）</Link>で、くわしい手順は<Link href="/help/#voice">ヘルプ</Link>で見られます。</p>
             {/* 図 4：声の通り道（6 秒で 1 周。左から順に明るくなる） */}
-            <div className="voice-flow" role="img" aria-label="声の通り道の図。手もとのデバイスで話した声は、MacのMOTHERSHIP HOSTに届く。MOTHERSHIP HOSTは、その声を仮想のマイク「BlackHole 2ch」に流す。Aqua VoiceがBlackHole 2chの声を聞いて文字にし、開いているアプリのカーソルの位置に入力する。Macに入れておくのは、BlackHole 2chとAqua Voiceの2つ。">
+            <div className="voice-flow" role="img" aria-label="声の通り道の図。手もとのデバイスで話した声は、MacのMOTHERSHIP HOSTに届く。MOTHERSHIP HOSTは、その声を仮想のマイク「BlackHole 2ch」に流す。音声入力アプリがBlackHole 2chの声を聞いて文字にし、開いているアプリのカーソルの位置に入力する。Macに用意しておくのは、BlackHole 2chと音声入力アプリの2つ。">
               <p className="vf-title" aria-hidden="true">しくみ：声の通り道</p>
               <div className="vf-row" aria-hidden="true">
                 <div className="vf-node vf-n1"><b>手もとのデバイス</b><span>🎤を押している間、声を送る</span></div>
@@ -270,13 +270,13 @@ export default function Features() {
                   <i className="vf-link vf-l2"></i>
                   <div className="vf-node vf-n3 is-need"><em>入れておく</em><b>BlackHole 2ch</b><span>声を渡す、仮想のマイク</span></div>
                   <i className="vf-link vf-l3"></i>
-                  <div className="vf-node vf-n4 is-need"><em>入れておく</em><b>Aqua Voice</b><span>声を文字にする</span></div>
+                  <div className="vf-node vf-n4 is-need"><em>入れておく</em><b>音声入力アプリ</b><span>声を文字にする</span></div>
                   <i className="vf-link vf-l4"></i>
                   <div className="vf-node vf-n5"><b>開いているアプリ</b><span>カーソルの位置に入る</span></div>
                 </div>
               </div>
             </div>
-            <p className="voice-need-sub">Aqua Voiceを使わないときは、アプリ内のキーボードか、スマホのキーボード（フリック入力など）で文字を入力できます。</p>
+            <p className="voice-need-sub">音声入力アプリを使わないときは、アプリ内のキーボードか、スマホのキーボード（フリック入力など）で文字を入力できます。</p>
           </aside>
         </div>
       </section>
