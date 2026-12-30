@@ -155,12 +155,12 @@ export const ALL_FAQ: FaqItem[] = FAQ_GROUPS.flatMap((g) => g.items);
 
 // トップに出す 6 問（この順で出す）
 export const TOP_FAQ_QUESTIONS = [
-  "どのAIで使えますか？",
-  "AIの作業が終わったら、知らせてくれますか？",
-  "スマホの小さな画面でも、ターミナルの文字は読めますか？",
   "外出先からも使えますか？",
+  "スマホの小さな画面でも、ターミナルの文字は読めますか？",
+  "画面や操作の内容は、どこかのサーバーを通りますか？",
   "声で入力するには、何が必要ですか？",
-  "画面や操作の内容は、どこかのサーバーを通りますか？"
+  "どのAIで使えますか？",
+  "AIの作業が終わったら、知らせてくれますか？"
 ];
 export const TOP_FAQ: FaqItem[] = TOP_FAQ_QUESTIONS.map((q) => {
   const item = ALL_FAQ.find((f) => f.q === q);

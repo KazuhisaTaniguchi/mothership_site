@@ -31,7 +31,7 @@ const STRUCTURED_DATA = [
     "inLanguage": "ja",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Android 13+, iOS 27+, iPadOS 27+, macOS 15+, Windows 11",
-    "description": "Galaxy Z Foldなどの折りたたみスマホから、家のMacをリモート操作。端末の形に合わせた画面で文字がそのまま読め、直しは声で（Aqua Voiceに対応）。Claude CodeやCodexなど、MacのAIの進み具合も手もとで。iPhone・iPad・Mac・Windows PCからも使えます。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
+    "description": "iPhone・iPad・Android・別のMac・Windows PCから、家のMacを操作するリモートデスクトップアプリ。端末と同じ形の画面をMacに足すので、文字が縮まずに読めます。声の入力にも対応（Aqua Voiceを使用）。買い切り・月額なし。14日間、すべての機能を無料で試せます。",
     "url": "https://mothershipremote.com/",
     "image": "https://mothershipremote.com/og.png",
     "offers": {
@@ -60,9 +60,9 @@ export default async function Home() {
       <div className="hero-bg" aria-hidden="true"></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="pill pill-glass hero-label">Macのリモートデスクトップアプリ</p>
-          <h1 id="hero-title">指で動かす。<br /><span className="grad-text">声で書く。</span></h1>
-          <p className="hero-lead"><span className="nb">iPhone・iPad・別のMac・</span><span className="nb">Windows PCから、</span><span className="nb">家のMacを操作できます。</span><br /><span className="nb">出先でAIの進み具合を確かめて、</span><span className="nb">次の指示は話すだけ。</span></p>
+          <p className="pill pill-glass hero-label">リモートデスクトップアプリ</p>
+          <h1 id="hero-title">スマホでも読める、<br /><span className="grad-text">リモートデスクトップ。</span></h1>
+          <p className="hero-lead"><span className="nb">iPhone・iPad・別のMac・</span><span className="nb">Windows PCから、</span><span className="nb">家のMacを操作できます。</span><br /><span className="nb">端末と同じ形の画面をMacに足すので、</span><span className="nb">文字が縮みません。</span></p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#download">14日間無料で試す <span aria-hidden="true">→</span></a>
             <a className="hero-textlink" href="#movie" data-promo-play=""><span className="sv-ico-play" aria-hidden="true"></span>60秒の動画で見る</a>
@@ -107,9 +107,9 @@ export default async function Home() {
     <section className="section promise" id="features" aria-labelledby="promise-title">
       <div className="wrap">
         <div className="section-head center">
-          <p className="kicker">AIが働くMacを、手もとから。</p>
+          <p className="kicker">MOTHERSHIPでできること</p>
           <h2 className="section-title" id="promise-title">見て、動かして、<br className="sp" />話すだけ。</h2>
-          <p className="section-lead">家のMacで、AIが作業中。<span className="nb">出先からは、こう使います。</span></p>
+          <p className="section-lead">家のMacの画面が、そのまま手もとに。<span className="nb">出先からは、こう使います。</span></p>
         </div>
         <div className="promise-grid">
           <article className="card step-card">
@@ -133,7 +133,7 @@ export default async function Home() {
           </article>
         </div>
         <aside className="callout promise-callout">
-          <h3>どのAIでも、いつものまま。</h3>
+          <h3>AIの作業を見守るのにも。</h3>
           <p>MOTHERSHIPは、Macの画面をそのまま映して動かすアプリです。Claude CodeやCodexなどターミナルで動くAIも、エディターのAIも、ブラウザーのAIも、いつもの画面のまま使えます。AIの側の設定や、アカウントの連携は要りません。</p>
         </aside>
         <p className="note center">AIが止まったことを知らせる機能はありません。気になったときに開いて、確かめる使い方です。</p>

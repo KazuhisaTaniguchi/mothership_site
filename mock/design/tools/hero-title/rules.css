@@ -1,7 +1,7 @@
 /* すべての端末（iPhone・Mac・Android・Windows）で同じ書体にする（2026-12-27、オーナーの決定）。日本語は LINE Seed JP、英語は Nunito */
 .hero #hero-title {
   font-family: "MS Hero JA", var(--font-sans);
-  font-size: clamp(43px, 5.6vw, 72px);
+  font-size: clamp(26px, 8.1vw, 56px);   /* 2 行目の「リモートデスクトップ。」が 1 行に収まる大きさ */
   font-weight: 800;
   line-height: 1.24;
   letter-spacing: -.04em;
@@ -10,12 +10,13 @@
 }
 html[lang="en"] .hero #hero-title {
   font-family: "MS Hero EN", var(--font-sans);
-  font-size: clamp(38px, 11.6vw, 48px);
+  font-size: clamp(35px, 11.2vw, 48px);
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -.03em;
 }
 @media (min-width: 861px) {
+  .hero #hero-title { font-size: clamp(35px, 4.25vw, 54px); }
   html[lang="en"] .hero #hero-title { font-size: clamp(50px, 5.8vw, 74px); }
 }
 /* 中央ぞろえのとき、行の終わりの「。」の分だけ左に寄って見えるのを直す */

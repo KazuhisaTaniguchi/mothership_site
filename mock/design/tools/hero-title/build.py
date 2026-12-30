@@ -6,8 +6,8 @@ import base64, os, re, urllib.parse, urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 UA = {'User-Agent': 'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'}
 FONTS = [   # CSS での名前、Google Fonts の指定、太さ、TEXT、著作権
-    ('MS Hero JA', 'LINE Seed JP:wght@800', 800, '指で動かす。声で書く。', '© LY Corporation'),
-    ('MS Hero EN', 'Nunito:wght@900', 900, 'Tap to move. Talk to write.', 'Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)'),
+    ('MS Hero JA', 'LINE Seed JP:wght@800', 800, 'スマホでも読める、リモートデスクトップ。', '© LY Corporation'),
+    ('MS Hero EN', 'Nunito:wght@900', 900, 'Remote desktop you can read.', 'Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)'),
 ]
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA)).read()
 faces, notes = [], []
