@@ -1925,6 +1925,16 @@ h2.faq-group { font-size: var(--text-subheading); }
   .brief-list span { font-size: 12.5px; }
 }
 
+/* 3 つの柱：カードが 1 列に広がる幅では、画像を左・説明を右に（2026-12-30）。
+   幅いっぱいの画像を高さ 220px で切ると、800px 前後で帯のように細くなり、中身が読めなかった */
+@media (min-width: 481px) and (max-width: 860px) {
+  .step-card { display: grid; grid-template-columns: minmax(180px, 38%) minmax(0, 1fr); grid-template-rows: 1fr repeat(4, auto) 1fr; column-gap: clamp(20px, 3.5vw, 30px); padding-bottom: 20px; }
+  .step-card::before { content: ""; grid-area: 1 / 2; }   /* 説明を、画像の高さの真ん中にそろえる */
+  .step-card > * { grid-column: 2; }
+  .step-card > .step-shot { grid-area: 1 / 1 / -1 / 2; align-self: center; height: auto; aspect-ratio: 10 / 11; margin-bottom: 0; }
+  .step-card > .step-no { justify-self: start; }
+}
+
 /* ---- スマホ・タブレット：指で押すリンクは高さ 44px 以上に（2026-12-12） ---- */
 @media (max-width: 900px) {
   .usecase-links { gap: 0 20px; align-items: center; }
