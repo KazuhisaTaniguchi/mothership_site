@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- 共有したときの画像（OGP）。日英とも、このファイルから作る（2026-12-31。看板を「リモートデスクトップ」に合わせた）。
+     Chrome で 1200×630 にして開き、撮る：og.html#ja → mock/design/og.png と frontend/public/og.png、og.html#en → mock/design_en/og.png（frontend/public/og-en.png は sync-en.py が写す） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&family=Nunito:wght@900&display=block"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;color:#142651;position:relative;
+ background:radial-gradient(60% 70% at 88% 18%,rgba(56,175,238,.45),transparent 70%),radial-gradient(50% 60% at 10% 100%,rgba(56,92,244,.18),transparent 70%),linear-gradient(160deg,#e9eefa 0%,#cde3fb 60%,#e5ebf4 100%)}
+.brand{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:30px;letter-spacing:.14em}
+.brand svg{width:56px;height:56px}
+h1{position:absolute;left:62px;top:164px;font:800 60px/1.26 "LINE Seed JP";letter-spacing:-.04em;font-feature-settings:"palt" 1;white-space:nowrap}
+:lang(en) h1{font:900 84px/1.06 Nunito;letter-spacing:-.03em;top:158px}
+h1 span{background:linear-gradient(100deg,#1e3ec0,#385cf4 45%,#38afee);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}
+.lead{position:absolute;left:66px;top:362px;font-size:26px;line-height:1.55;font-weight:600;color:#2b3a5e}
+.chips{position:absolute;left:64px;top:474px;display:flex;gap:12px}
+.chips b{padding:9px 20px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid #d3dced;font-size:21px;font-weight:700;color:#3a4766}
+.url{position:absolute;left:66px;bottom:42px;font-size:20px;font-weight:700;color:#5a6785;letter-spacing:.04em}
+.mac{position:absolute;left:716px;top:120px;width:430px;border:9px solid #10162a;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,38,81,.55)}
+.ph{position:absolute;left:946px;top:176px;width:186px;border:9px solid #10162a;border-radius:32px;overflow:hidden;background:#000;box-shadow:0 34px 60px -18px rgba(20,38,81,.7)}
+img{display:block;width:100%}
+</style></head><body><div class="brand"><svg viewBox="0 0 128 128"><defs><linearGradient id="bm" x2="1" y2="1"><stop stop-color="#1e3ec0"/><stop offset=".55" stop-color="#385cf4"/><stop offset="1" stop-color="#38afee"/></linearGradient></defs><rect width="128" height="128" rx="27" fill="url(#bm)"/><path d="M60 28 22 86 49 80 60 91 60 75 48 70 60 54Z" fill="#fff"/><path d="M68 28 106 86 79 80 68 91 68 75 80 70 68 54Z" fill="#a8f8ff"/><path d="M64 86 72 98 64 105 56 98Z" fill="#fff"/></svg>MOTHERSHIP</div>
+<h1></h1><p class="lead"></p><div class="chips"></div><p class="url">mothershipremote.com</p>
+<div class="mac"><img id="m"></div><div class="ph"><img id="p"></div>
+<script>
+const en=location.hash==='#en',L=en?'en':'ja',q=s=>document.querySelector(s);document.documentElement.lang=L;
+q('h1').innerHTML=en?'Remote desktop<br><span>you can read.</span>':'スマホでも読める、<br><span>リモートデスクトップ。</span>';
+q('.lead').innerHTML=en?'Control your Mac from your iPhone, iPad,<br>another Mac, or a Windows PC.':'iPhone・iPad・別のMac・Windows PCから、<br>家のMacを操作できます。';
+q('.chips').innerHTML=(en?['One-time purchase','Free for 14 days']:['買い切り・月額なし','14日間無料']).map(x=>'<b>'+x+'</b>').join('');
+for(const [i,n] of [['m','mac'],['p','iphone-approve']])q('#'+i).src='../../../../frontend/public/images/lp/'+n+'-'+L+'.jpg';
+</script></body></html>

@@ -21,7 +21,7 @@ HTML の構造・クラス名・CSS・図の作り方は日本語版と同じで
 | `designSystem/` | `tokens.css`・`base.css`・`components.css`（日本語版の写し＋英語向けの調整）。見本帳（`index.html`）は作っていない |
 | `hero-fold.css`・`tools/hero-fold/` | HERO のアニメ。**2026-11-21 に C 案で作り直し**（縦に持ち替える・指で拡大・閉じてカバー画面まで。1 周 19.4 秒）。下の「HERO のアニメ」を参照。日本語版とは流れがちがう |
 | `help-figs.css`・`tools/help-figs/` | ヘルプの図。`tools/help-figs/build.py` の文言を英語にして書き出したもの |
-| `og.png`・`tools/og/og.html` | 英語の OGP 画像（1200×630）と、そのもとの HTML |
+| `og.png` | 英語の OGP 画像（1200×630）。もとの HTML は日英共通の `../design/tools/og/og.html`（2026-12-31 から） |
 | `script.js` | メニュー、ヘッダー、HERO の一時停止ボタン（日本語版にあった、前の HERO の再生の仕組みは外した） |
 
 作っていないもの：特定商取引法のページ（日本語版 `../design/commercial-transactions.html` へリンク）、デザインシステムの見本帳、`media/`。
@@ -41,7 +41,7 @@ python3 -m http.server 8787 --bind 127.0.0.1
 
 | 項目 | 決定 |
 |---|---|
-| HERO の見出し | **2026-11-23 に「Tap to move. Talk to write.」へ変更**（日本語版「指で動かす。声で書く。」に合わせた。組み方も日本語版と同じ：2 行、2 行目だけグラデーション、文字の大きさは `--text-display`。`.is-fold` は外した）。以前は「mission control」の案。Kicker「Your Mac's AI, within reach.」／H1「Your foldable is mission control for your Mac's AI.」／リード「Unfold it, and your Mac's screen is right there, sharp and readable. Need a change? Just say it.」 |
+| HERO の見出し | **2026-12-31 に「Remote desktop you can read.」へ変更**（日本語版「スマホでも読める、リモートデスクトップ。」に合わせた。看板を「リモートデスクトップ」に。オーナーの決定）。その前は 2026-11-23 に「Tap to move. Talk to write.」へ変更（日本語版「指で動かす。声で書く。」に合わせた。組み方も日本語版と同じ：2 行、2 行目だけグラデーション、文字の大きさは `--text-display`。`.is-fold` は外した）。以前は「mission control」の案。Kicker「Your Mac's AI, within reach.」／H1「Your foldable is mission control for your Mac's AI.」／リード「Unfold it, and your Mac's screen is right there, sharp and readable. Need a change? Just say it.」 |
 | 図・ヘルプの中の、アプリの画面の文言 | 英語で書く（下の「画面の文言」） |
 | 範囲 | 全ページ（トップ・ヘルプ・お問い合わせ・お知らせ・404・利用規約・プライバシーポリシー） |
 | 利用規約・プライバシーポリシー | 全文を英訳し、「日本語版が正」と書く。特定商取引法は日本語のページへリンク（フッターの「Legal Notice (Japan, in Japanese)」） |
@@ -144,7 +144,7 @@ python3 tools/help-figs/build.py    # → help.html の <!-- fig:番号 --> の�
 ```
 
 - 日本語版の図を直したら、英語版の `tools/` にも同じ変更を入れてから書き出す（文言だけが英語で、動きとレイアウトは同じ）
-- OGP 画像：`tools/og/og.html` を 1200×630 で撮ったもの
+- OGP 画像：`../design/tools/og/og.html#en` を 1200×630 で撮ったもの
 - ページの文言は、日本語版の HTML を「訳す単位」に分けて当てはめる方法で作った（作業用のスクリプトと訳の表は、リポジトリには入れていない）。**これ以降は、`design_en` の HTML を直接直す**
 
 ## HERO のアニメ（2026-11-21：C 案を採用して、作り直した）
