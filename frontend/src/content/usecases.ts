@@ -52,7 +52,7 @@ const pricing = {
 const voice = (device: string) => ({
   h2: "長い文は、声で",
   html: `<p>${device}の🎤ボタンを押している間に話すと、その声がMacに届き、開いているアプリに文字が入ります。画面のキーボードを出さないので、Macの画面は広いままです。</p>
-<p>声で入力するには、Macに音声入力アプリ「Aqua Voice」（別の会社の製品です）と、無料の仮想オーディオ「BlackHole 2ch」を入れておきます。準備の流れは下の動画で、くわしい手順は<a href="/help/#voice">ヘルプの「声で書く準備」</a>で見られます。Aqua Voiceを使わないときは、アプリ内のキーボードか、${device}のキーボードで入力できます。</p>`,
+<p>声で入力するには、Macに音声入力アプリと、無料の仮想オーディオ「BlackHole 2ch」を用意しておきます。音声入力アプリは、Aqua Voice・Wispr Flow・Handy・VoiceInk・Superwhisper・Mac標準の音声入力から選べます。準備の流れは下の動画で、くわしい手順は<a href="/help/#voice">ヘルプの「声で書く準備」</a>で見られます。音声入力アプリを使わないときは、アプリ内のキーボードか、${device}のキーボードで入力できます。</p>`,
   video: "voice" as const,
 });
 
@@ -65,7 +65,7 @@ const aiSetup = {
 <li>Macに出るQRコードを読み取って登録し、「接続」をタップします。</li>
 </ol>
 <p>Windows PCからも使えます。${A(MICROSOFT_STORE_URL, "Microsoft Store")}からMOTHERSHIPを入れ、QRコードの代わりに、MacのMOTHERSHIP HOSTでコピーしたリンクを貼り付けて登録します（<a href="/help/#setup-pair">ヘルプ</a>）。</p>
-<p>外出先から使うには、MacとスマホにTailscaleを入れておきます（<a href="/help/#outside">外から使う</a>）。声で指示するには、MacにAqua VoiceとBlackHole 2chを入れておきます（<a href="/help/#voice">声で書く準備</a>）。</p>`,
+<p>外出先から使うには、MacとスマホにTailscaleを入れておきます（<a href="/help/#outside">外から使う</a>）。声で指示するには、MacにAqua Voiceなどの音声入力アプリとBlackHole 2chを用意しておきます（<a href="/help/#voice">声で書く準備</a>）。</p>`,
 };
 
 const AI_PAGES: UseCase[] = [
@@ -108,7 +108,7 @@ const AI_PAGES: UseCase[] = [
 <li><b>ターミナルの外も見たいとき</b>：ブラウザーのプレビュー、シミュレーター、エディター、デザインのアプリなど、Claude Codeが作ったものを、その目で確かめられます。</li>
 <li><b>いくつものAIや道具を、同時に使っているとき</b>：Claude CodeもCodexも、ターミナルの窓を切り替えるだけです。AIの側の設定は要りません。</li>
 <li><b>いつものターミナルの画面のまま、続けたいとき</b>：Macで開いているセッションを、そのまま操作します。</li>
-<li><b>長い指示を、声で出したいとき</b>：🎤を押して話すと、Macの入力欄に文字が入ります（MacにAqua Voiceが必要です）。</li>
+<li><b>長い指示を、声で出したいとき</b>：🎤を押して話すと、Macの入力欄に文字が入ります（MacにAqua Voiceなどの音声入力アプリが必要です）。</li>
 </ul>
 <p>スマホでも文字が読めるように、MOTHERSHIPはスマホと同じ形の専用モニターをMacに用意します。Macのモニターを縮めて映すのではないので、ターミナルの文字がくっきり読めます。</p>`,
       },
@@ -170,7 +170,7 @@ const AI_PAGES: UseCase[] = [
 <li><b>Codexの外も見たいとき</b>：ブラウザーのプレビュー、シミュレーター、エディターなど、Codexが作ったものを、その目で確かめられます。</li>
 <li><b>ターミナルで動かしているCodexを、そのまま続けたいとき</b>：Macで開いている画面を、そのまま操作します。</li>
 <li><b>いくつものAIや道具を、同時に使っているとき</b>：CodexもClaude Codeも、窓を切り替えるだけです。AIの側の設定は要りません。</li>
-<li><b>長い指示を、声で出したいとき</b>：🎤を押して話すと、Macの入力欄に文字が入ります（MacにAqua Voiceが必要です）。</li>
+<li><b>長い指示を、声で出したいとき</b>：🎤を押して話すと、Macの入力欄に文字が入ります（MacにAqua Voiceなどの音声入力アプリが必要です）。</li>
 </ul>
 <p>スマホでも文字が読めるように、MOTHERSHIPはスマホと同じ形の専用モニターをMacに用意します。Macのモニターを縮めて映すのではないので、文字がくっきり読めます。</p>`,
       },

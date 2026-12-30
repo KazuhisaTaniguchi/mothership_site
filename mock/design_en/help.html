@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9eefa">
-  <meta name="description" content="Set up MOTHERSHIP step by step: install MOTHERSHIP HOST on your Mac, pair an iPhone, iPad, or another Mac, add voice input (Aqua Voice and BlackHole 2ch), and connect from away with Tailscale.">
+  <meta name="description" content="Set up MOTHERSHIP step by step: install MOTHERSHIP HOST on your Mac, pair an iPhone, iPad, or another Mac, add voice input (Aqua Voice or another dictation app, plus BlackHole 2ch), and connect from away with Tailscale.">
   <title>Setup Guide: Connect, Voice Input &amp; Remote Access | MOTHERSHIP</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- 言語ごとのページ（モックなので相対パス。本番では絶対 URL にして、x-default も付ける） -->
@@ -73,7 +73,7 @@
 
         <nav class="help-jump" aria-label="Find what you need">
           <a href="#setup"><b>Connect for the first time</b><span>Install on your Mac, register with a QR code, and connect</span></a>
-          <a href="#voice"><b>Set up voice input</b><span>Installing and setting up Aqua Voice and BlackHole 2ch</span></a>
+          <a href="#voice"><b>Set up voice input</b><span>Setting up a dictation app (such as Aqua Voice) and BlackHole 2ch</span></a>
           <a href="#outside"><b>Use it away from home</b><span>Setting up Tailscale, and what to check before you leave</span></a>
           <a href="#trouble"><b>Troubleshooting</b><span>Can't connect, no picture, voice not working</span></a>
         </nav>
@@ -84,7 +84,7 @@
             <li>Install MOTHERSHIP HOST on your Mac and turn on <b>two permissions</b>.</li>
             <li>Install MOTHERSHIP on your device and scan <b>the QR code on your Mac</b>.</li>
             <li>Tap Connect, and your Mac's screen appears in your hand. That's all it takes to use it at home.</li>
-            <li>To write by voice, install <b>Aqua Voice</b> and <b>BlackHole 2ch</b> on your Mac, then set Aqua Voice's microphone to BlackHole 2ch.</li>
+            <li>To write by voice, set up a <b>dictation app</b> (choose from six, including Aqua Voice) and <b>BlackHole 2ch</b> on your Mac, then set the app's microphone to BlackHole 2ch.</li>
             <li>To use it away from home, install <b>Tailscale</b> on your Mac and your device.</li>
           </ul>
           <!-- fig:17 --><div class="hf hf17" role="img" aria-label="Illustration of the steps in a nutshell. 1: Install on your Mac and turn on two permissions. 2: Scan the QR code on your Mac with your device. 3: Tap Connect, and your Mac's screen appears in your hand. 4: To write by voice, install Aqua Voice and BlackHole 2ch; hold 🎤 on your device and speak, and the text lands on your Mac. 5: To use it away from home, install Tailscale."><div class="hf-in" aria-hidden="true"><div class="hf-lap hf17-lap"><div class="hf-scr"><div class="hf-lbar"><i></i><b></b><b></b><span class="hf-tray"><svg viewBox="0 0 128 128"><use href="#hs-mark"/></svg></span></div><span class="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span class="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span><div class="hf-pop hf17-pop"><div class="hf-r"><b>MOTHERSHIP HOST</b><small>Waiting for connection</small></div><div class="hf-r"><i class="hf-dot hf17-d1"></i><span>Screen Recording</span></div><div class="hf-r"><i class="hf-dot hf17-d2"></i><span>Accessibility</span></div></div><div class="hf-win hf17-qr"><div class="hf-wbar"><i></i><i></i><i></i><b>Add Device</b></div><div class="hf-wbody"><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg></div></div><span class="hf17-said">Next, fix the chart</span></div><div class="hf-base"></div></div><div class="hf17-tun"><b>Tailscale</b><i></i></div><span class="hf17-away"><i>Away</i></span><div class="hf-ph hf17-ph"><div class="hf17-cam"><span><svg viewBox="0 0 19 19"><use href="#hs-qr"/></svg><b>✓</b></span></div><div class="hfm-desk"><span class="hf-w hf-w1"><b></b><i></i><i></i><i></i></span><span class="hf-w hf-w2"><b></b><em><i></i><i></i><i></i><i></i></em></span></div><div class="hf17-bar"><b>🎤</b><span class="hf-wave"><i></i><i></i><i></i><i></i><i></i></span></div></div><span class="hf-tag hf17-t hf17-t1"><i>1 Install on your Mac, allow 2 permissions</i></span><span class="hf-tag hf17-t hf17-t2"><i>2 Scan the QR code on your Mac</i></span><span class="hf-tag hf17-t hf17-t3"><i>3 Tap Connect to see your Mac</i></span><span class="hf-tag hf17-t hf17-t4"><i>4 Voice: Aqua Voice + BlackHole 2ch</i></span><span class="hf-tag hf17-t hf17-t5"><i>5 Away from home: Tailscale</i></span></div></div><!-- /fig:17 -->
@@ -97,7 +97,7 @@
             <div><dt>Mac</dt><dd>A Mac running macOS 14 or later (Apple silicon or Intel). This is where you install MOTHERSHIP HOST.</dd></div>
             <div><dt>Device</dt><dd>An iPhone, iPad, or Android phone or tablet<template data-windows>, or a PC running Windows 11 (x64 or Arm64)</template>. This is where you install MOTHERSHIP.</dd></div>
             <div><dt>Home Wi-Fi</dt><dd>For the initial registration, connect your Mac and your device to the same Wi-Fi network.</dd></div>
-            <div><dt>For voice input</dt><dd>Aqua Voice and BlackHole 2ch. Both go on your Mac (<a href="#voice">3 Set up voice input</a>).</dd></div>
+            <div><dt>For voice input</dt><dd>A dictation app (such as Aqua Voice) and BlackHole 2ch. Both go on your Mac (<a href="#voice">3 Set up voice input</a>).</dd></div>
             <div><dt>For use away from home</dt><dd>Tailscale. It goes on both your Mac and your device (<a href="#outside">4 Use it away from home</a>).</dd></div>
           </dl>
           <p class="fine">For supported OS versions and other requirements, see <a href="index.html#download">Try · Pricing · Download on the home page</a>.</p>
@@ -109,7 +109,7 @@
             </ol>
             <p class="hflow-opt-title">From here on, only if you need it</p>
             <ul class="hflow-opt">
-              <li><a href="#voice"><span>Set up voice input</span><small>Aqua Voice and BlackHole 2ch</small></a></li>
+              <li><a href="#voice"><span>Set up voice input</span><small>Dictation app and BlackHole 2ch</small></a></li>
               <li><a href="#outside"><span>Set up for use away from home</span><small>Tailscale</small></a></li>
             </ul>
           </nav><!-- /fig:1 -->
@@ -184,7 +184,7 @@
 
         <!-- 3 声で書く準備 -->
         <section class="article" id="voice" aria-labelledby="voice-title">
-          <h2 id="voice-title"><span class="no">3</span>Set up voice input (Aqua Voice)</h2>
+          <h2 id="voice-title"><span class="no">3</span>Set up voice input</h2>
           <p>This setup lets your Mac turn what you say to your device into text. <b>Everything is done on your Mac.</b> There's nothing to set up on your device.</p>
           <figure class="setup-video" data-setup-video data-title="Voice input setup (Aqua Voice, BlackHole 2ch)" data-length="1 min 25 sec" data-duration="84.5" data-chapters="4.5:How it works|12:1 Aqua Voice|26.5:2 BlackHole 2ch|63:3 Choose the mic|70.5:Try talking"><div class="sv-player"><div class="sv-frame"><video controls playsinline preload="none" poster="../design/media/setup-voice-en-poster.jpg" width="1280" height="720" aria-label="Video: setting up voice input. Install Aqua Voice, install Homebrew and BlackHole 2ch in Terminal and restart your Mac, set Aqua Voice's microphone to BlackHole 2ch, then talk from your device to check. No sound."><source src="../design/media/setup-voice-en.mp4" type="video/mp4"></video></div></div><figcaption><b>Watch: Voice input setup (Aqua Voice, BlackHole 2ch)</b>1 min 25 sec · No sound<span class="sv-link">Official site for Homebrew, used in Step 2: <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">brew.sh</a></span></figcaption></figure>
 
@@ -193,11 +193,11 @@
           <ol class="vn-steps">
             <li class="vn-s vn-s1">
               <div class="vn-fig" aria-hidden="true">
-                <div class="vn-app"><i class="vn-ico">A</i><b>Aqua Voice</b><u class="vn-prog"><i></i></u></div>
+                <div class="vn-app"><i class="vn-ico">A</i><b>Dictation app</b><u class="vn-prog"><i></i></u></div>
                 <span class="vn-done">✓ Installed</span>
               </div>
-              <h4><span class="vn-n">1</span>Install Aqua Voice</h4>
-              <p>A dictation app that turns your voice into text. It's made by a different company than MOTHERSHIP.</p>
+              <h4><span class="vn-n">1</span>Choose a dictation app</h4>
+              <p>The app that turns your voice into text. Choose from six, including Aqua Voice.</p>
               <a class="vn-more" href="#voice-aqua">Install it in 3-1 →</a>
             </li>
             <li class="vn-s vn-s2">
@@ -206,24 +206,37 @@
                 <span class="vn-done">✓ Installed</span>
               </div>
               <h4><span class="vn-n">2</span>Install BlackHole 2ch</h4>
-              <p>A virtual microphone that hands your voice to Aqua Voice. It's free.</p>
+              <p>A virtual microphone that hands your voice to the dictation app. It's free.</p>
               <a class="vn-more" href="#voice-terminal">Install it in 3-2 to 3-4 →</a>
             </li>
             <li class="vn-s vn-s3">
               <div class="vn-fig" aria-hidden="true">
-                <div class="vn-set"><p>Aqua Voice settings</p><div class="vn-row"><span>Mic</span><span class="vn-sel"><em class="vn-old">Built-in mic</em><em class="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
+                <div class="vn-set"><p>Dictation app settings</p><div class="vn-row"><span>Mic</span><span class="vn-sel"><em class="vn-old">Built-in mic</em><em class="vn-new">BlackHole 2ch</em><i>▾</i></span></div></div>
                 <span class="vn-tap"></span>
                 <span class="vn-done">✓ Selected</span>
               </div>
               <h4><span class="vn-n">3</span>Set the mic to BlackHole 2ch</h4>
-              <p>In Aqua Voice's settings, choose which microphone it listens to.</p>
+              <p>In the dictation app's settings, choose which microphone it listens to.</p>
               <a class="vn-more" href="#voice-mic">Choose it in 3-5 →</a>
             </li>
           </ol>
 
+          <h3 id="voice-apps">Dictation apps you can use</h3>
+          <p>You can choose from these six (MOTHERSHIP HOST 1.1.4 or later). <b>Pick the one you use under “voice input app” in MOTHERSHIP HOST's settings.</b> Whichever you choose, set its microphone to BlackHole 2ch. Aqua Voice is selected to begin with.</p>
+          <dl class="help-qa">
+            <div><dt>Aqua Voice</dt><dd>Set the microphone to BlackHole 2ch. Keep the <kbd>fn</kbd> key.</dd></div>
+            <div><dt>Wispr Flow</dt><dd>Go to Settings › General › Microphone and choose BlackHole 2ch (use Show other devices if it isn't listed). Keep the <kbd>fn</kbd> key.</dd></div>
+            <div><dt>Handy</dt><dd>Set the microphone to BlackHole 2ch and the shortcut to <kbd>fn</kbd>, and turn on Push To Talk.</dd></div>
+            <div><dt>VoiceInk</dt><dd>Set the microphone to BlackHole 2ch, the shortcut to <kbd>fn</kbd> (Push to Talk), and Cancel Recording to <kbd>esc</kbd>. Choose a model that supports the language you speak.</dd></div>
+            <div><dt>Superwhisper</dt><dd>Go to Settings › Sound and set the microphone to BlackHole 2ch. Keep the right <kbd>⌘</kbd> key.</dd></div>
+            <div><dt>The Mac's built-in Dictation</dt><dd>No extra app needed. In System Settings › Keyboard › Dictation, set the microphone source to BlackHole 2ch and the shortcut to Press Control Key Twice. To dictate at your Mac, switch the microphone source back to your usual microphone.</dd></div>
+          </dl>
+          <div class="help-warn"><b>Run only one app that uses fn.</b> Aqua Voice, Wispr Flow, Handy, and VoiceInk all use the same <kbd>fn</kbd> key. If more than one is running, there's no telling which will listen. Quit the ones you aren't using.</div>
+          <p>The video above and the illustrated steps below use <b>Aqua Voice as the example</b>. For another app, replace 3-1 and 3-5 with the settings above. Installing BlackHole 2ch (3-2 to 3-4) is the same for every app.</p>
+
           <h3 id="voice-how">How it works, and what to do</h3>
-          <p>The app that turns your voice into text is Aqua Voice, a dictation app for Mac. Aqua Voice listens to your Mac's microphone and transcribes what it hears. So the voice arriving from your device has to be handed to Aqua Voice as if it were microphone audio, and that takes a virtual microphone. That's BlackHole 2ch.</p>
-          <!-- fig:7 --><div class="hfv" role="img" aria-label="Diagram of the path your voice takes. What you say into your device reaches MOTHERSHIP HOST on your Mac. MOTHERSHIP HOST feeds that audio into BlackHole 2ch, a virtual microphone. Aqua Voice listens to BlackHole 2ch, turns the audio into text, and types it into the open app. The two things to install on your Mac are BlackHole 2ch and Aqua Voice.">
+          <p>Your voice is turned into text by a dictation app on your Mac. It listens to your Mac's microphone and transcribes what it hears. So the voice arriving from your device has to be handed to it as if it were microphone audio, and that takes a virtual microphone. That's BlackHole 2ch.</p>
+          <!-- fig:7 --><div class="hfv" role="img" aria-label="Diagram of the path your voice takes. What you say into your device reaches MOTHERSHIP HOST on your Mac. MOTHERSHIP HOST feeds that audio into BlackHole 2ch, a virtual microphone. The dictation app listens to BlackHole 2ch, turns the audio into text, and types it into the open app. The two things to set up on your Mac are BlackHole 2ch and a dictation app.">
             <div class="hfv-row" aria-hidden="true">
               <div class="hfv-node hfv-n1"><b>Your device</b><span>Hold 🎤 and speak</span></div>
               <i class="hfv-link hfv-l1"></i>
@@ -233,7 +246,7 @@
                 <i class="hfv-link hfv-l2"></i>
                 <div class="hfv-node hfv-n3 is-need"><em>Install</em><b>BlackHole 2ch</b><span>Virtual microphone</span></div>
                 <i class="hfv-link hfv-l3"></i>
-                <div class="hfv-node hfv-n4 is-need"><em>Install</em><b>Aqua Voice</b><span>Turns voice into text</span></div>
+                <div class="hfv-node hfv-n4 is-need"><em>Install</em><b>Dictation app</b><span>Turns voice into text</span></div>
                 <i class="hfv-link hfv-l4"></i>
                 <div class="hfv-node hfv-n5"><b>The open app</b><span>Text is typed in</span></div>
               </div>
@@ -250,7 +263,7 @@
           </ol>
           <div class="help-note"><b>These are third-party products.</b> Aqua Voice, Homebrew, and BlackHole are made by companies and people other than MOTHERSHIP (they're not included with MOTHERSHIP). How you install them, and what their screens say, may change.</div>
 
-          <h3 id="voice-aqua"><span class="no">3-1</span>Install Aqua Voice</h3>
+          <h3 id="voice-aqua"><span class="no">3-1</span>Install a dictation app (example: Aqua Voice)</h3>
           <p>Download the Mac version from the official Aqua Voice site (<a href="https://aquavoice.com/mac" rel="noopener">aquavoice.com</a>) and install it. It supports both Apple silicon and Intel-based Macs.</p>
           <p>Once it's installed, first <b>make sure it works normally at your Mac</b>. Click somewhere you can type, such as a note. Hold the <kbd>fn</kbd> key on your keyboard, speak, then let go. If what you said is typed in, you're all set.</p>
           <!-- fig:8 --><div class="hf hf8" role="img" aria-label="At the Mac, you speak only while holding the fn key on the keyboard. When you release the key, what you said is typed into a note."><div class="hf-in" aria-hidden="true"><div class="hf-win hf8-note"><div class="hf-wbar"><i></i><i></i><i></i><b>Notes</b></div><div class="hf-wbody"><p class="hf8-text"><span>Tomorrow's meeting starts at 10.</span><i class="hf-caret"></i></p></div></div><p class="hf8-bubble"><b>Say</b>“Tomorrow's meeting starts at 10”</p><p class="hf8-pill"><span class="hf-wave"><i></i><i></i><i></i><i></i><i></i></span>Listening</p><div class="hf8-deck"></div><div class="hf8-keys"><span>fn</span><span>⌃</span><span>⌥</span><span>⌘</span><span></span><span>⌘</span><span>⌥</span></div><i class="hf-fin hf8-fin"></i></div></div><!-- /fig:8 -->
@@ -317,10 +330,10 @@ eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
               <!-- fig:11 --><div class="hf hf11" role="img" aria-label="The Input tab under Sound in the Mac's System Settings. BlackHole 2ch now appears in the list. The selected input is still the usual microphone."><div class="hf-in" aria-hidden="true"><div class="hf-win hf-set"><div class="hf-wbar"><i></i><i></i><i></i><b>System Settings</b></div><div class="hf-wbody"><div class="hf-side"><div class="hf-skel"></div><div class="hf-skel"></div><span class="is-sel">Sound</span><div class="hf-skel"></div><div class="hf-skel"></div></div><div class="hf-main"><h4>Sound</h4><div class="hf11-seg"><span>Output</span><span>Input</span></div><div class="hf11-th"><span>Name</span><span>Type</span></div><div class="hf11-row hf11-r1 is-sel"><b>MacBook Microphone</b><small>Built-in</small><span class="hf-tag"><i>Use this one</i></span></div><div class="hf11-row hf11-r2"><b>BlackHole 2ch</b><small>Virtual</small><span class="hf-tag"><i>Installed</i></span></div><div class="hf11-level"><span>Input level</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div></div><!-- /fig:11 -->
             </li>
           </ol>
-          <div class="help-warn"><b>Don't select BlackHole 2ch here.</b> Leave the Sound input set to your usual microphone (such as the built-in mic). The only place you select BlackHole 2ch is in Aqua Voice's settings, in the next step.</div>
+          <div class="help-warn"><b>Don't select BlackHole 2ch here.</b> Leave the Sound input set to your usual microphone (such as the built-in mic). The only place you select BlackHole 2ch is in the dictation app's settings, in the next step.</div>
           <div class="help-note"><b>If you can't restart right now</b> If you can't restart because, say, your AI is in the middle of a job, running this command in Terminal may make BlackHole 2ch available without a restart (your Mac's audio will cut out for a moment). If it still doesn't show up in the list, restart your Mac.<pre class="help-code"><code>sudo killall coreaudiod</code></pre></div>
 
-          <h3 id="voice-mic"><span class="no">3-5</span>Set Aqua Voice's microphone to BlackHole 2ch</h3>
+          <h3 id="voice-mic"><span class="no">3-5</span>Set the microphone to BlackHole 2ch (example: Aqua Voice)</h3>
           <ol class="help-steps">
             <li><p>Open Aqua Voice's Settings.</p></li>
             <li><p>Open Audio and choose <b>BlackHole 2ch</b> as the microphone.</p></li>
@@ -360,6 +373,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
               <li><b>Sound input:</b> If the input in System Settings is set to BlackHole 2ch, your voice at the Mac isn't passed along. Keep the input set to your usual microphone.</li>
             </ul>
           </div>
+              <div class="help-note"><b>If you use the Mac's built-in Dictation:</b> This switching isn't automatic. To speak at your Mac, set Dictation's microphone source back to your usual microphone.</div>
 
           <h3 id="voice-try"><span class="no">3-6</span>Try talking from your device</h3>
           <ol class="help-steps">
@@ -457,8 +471,8 @@ eval "$(/opt/homebrew/bin/brew shellenv)"</code></pre>
         <nav aria-label="Footer navigation"><a href="index.html#features">Features</a><a href="features.html">All features</a><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="index.html#download">Download</a><a href="help.html" aria-current="page">Help</a><a href="news.html">News</a><a href="terms-of-service.html">Terms of Service</a><a href="privacy-policy.html">Privacy Policy</a><a href="../design/commercial-transactions.html" hreflang="ja">Legal Notice (Japan, in Japanese)</a><a href="contact.html">Contact</a><a class="nav-lang" href="../design/help.html" lang="ja" hreflang="ja">日本語</a></nav>
       </div>
       <p class="footer-tagline">MOTHERSHIP is a Mac remote desktop app for foldable phones, iPhone, iPad, and Android.</p>
-      <p class="trademark">Mac, macOS, iPhone, iPad, iPadOS, App Store, Face ID, Touch ID, and Mission Control are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The iPhone trademark is used in Japan under license from Aiphone K.K. Android and Google Play are trademarks of Google LLC. Galaxy Z Fold and Samsung DeX are trademarks or registered trademarks of Samsung Electronics Co., Ltd. Tailscale is a trademark of Tailscale Inc. Claude Code is a trademark of Anthropic PBC, and Codex is a trademark of OpenAI. Aqua Voice and BlackHole are trademarks or product names of their respective owners.</p>
-      <p class="trademark">MOTHERSHIP is an independently developed app. It is not certified, sponsored, or endorsed by Apple Inc., Google LLC, Samsung Electronics Co., Ltd., Anthropic PBC, OpenAI, Tailscale Inc., or the maker of Aqua Voice.</p>
+      <p class="trademark">Mac, macOS, iPhone, iPad, iPadOS, App Store, Face ID, Touch ID, and Mission Control are trademarks of Apple Inc., registered in the U.S. and other countries and regions. The iPhone trademark is used in Japan under license from Aiphone K.K. Android and Google Play are trademarks of Google LLC. Galaxy Z Fold and Samsung DeX are trademarks or registered trademarks of Samsung Electronics Co., Ltd. Tailscale is a trademark of Tailscale Inc. Claude Code is a trademark of Anthropic PBC, and Codex is a trademark of OpenAI. Aqua Voice, Wispr Flow, Handy, VoiceInk, Superwhisper, and BlackHole are trademarks or product names of their respective owners.</p>
+      <p class="trademark">MOTHERSHIP is an independently developed app. It is not certified, sponsored, or endorsed by Apple Inc., Google LLC, Samsung Electronics Co., Ltd., Anthropic PBC, OpenAI, Tailscale Inc., or the makers of the dictation apps mentioned.</p>
       <div class="footer-bottom"><small>© 2026 MOTHERSHIP</small><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
